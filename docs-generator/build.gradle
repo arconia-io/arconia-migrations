@@ -16,7 +16,12 @@ java {
 }
 
 dependencies {
+    // Declared first so that it takes precedence over the core version managed by the recipe BOM.
+    implementation platform("org.openrewrite:rewrite-bom:${openRewriteCoreVersion}")
     implementation platform("org.openrewrite.recipe:rewrite-recipe-bom:${openRewriteVersion}")
+    constraints {
+        implementation "org.openrewrite.recipe:rewrite-jackson:${openRewriteJacksonVersion}"
+    }
     implementation "org.openrewrite:rewrite-core"
     implementation "org.openrewrite:rewrite-java"
     

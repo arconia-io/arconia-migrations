@@ -21,7 +21,12 @@ dependencies {
         api project(":rewrite-testing")
     }
 
+    // Declared first so that it takes precedence over the core version managed by the recipe BOM.
+    api platform("org.openrewrite:rewrite-bom:${openRewriteCoreVersion}")
     api platform("org.openrewrite.recipe:rewrite-recipe-bom:${openRewriteVersion}")
+    constraints {
+        api "org.openrewrite.recipe:rewrite-jackson:${openRewriteJacksonVersion}"
+    }
 }
 
 publishing {
