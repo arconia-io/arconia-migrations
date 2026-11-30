@@ -83,4 +83,40 @@ class UpgradeSpringBootModulesWebServer_4_2_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void forwardHeadersStrategyGetter() {
+        rewriteRun(
+                //language=java
+                java(
+                        """
+                        import org.springframework.boot.web.server.autoconfigure.ServerProperties;
+
+                        class Demo {
+                            boolean framework(ServerProperties serverProperties) {
+                                return serverProperties.getForwardHeadersStrategy() == ServerProperties.ForwardHeadersStrategy.FRAMEWORK;
+                            }
+
+                            String address(ServerProperties serverProperties) {
+                                return String.valueOf(serverProperties.getAddress());
+                            }
+                        }
+                        """,
+                        """
+                        import org.springframework.boot.web.server.autoconfigure.ServerProperties;
+
+                        class Demo {
+                            boolean framework(ServerProperties serverProperties) {
+                                // getForwardHeadersStrategy() only reflects the deprecated server.forward-headers-strategy property. Use getRequest().getHeader().getForwarded().getStrategy() to read server.request.header.forwarded.strategy.
+                                return serverProperties.getForwardHeadersStrategy() == ServerProperties.ForwardHeadersStrategy.FRAMEWORK;
+                            }
+
+                            String address(ServerProperties serverProperties) {
+                                return String.valueOf(serverProperties.getAddress());
+                            }
+                        }
+                        """
+                )
+        );
+    }
+
 }

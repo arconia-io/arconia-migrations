@@ -63,20 +63,11 @@ recipeList:
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.framework7.MigrateSpringWeb_7_1
 displayName: Migrate the Spring Web module to Spring Framework 7.1
-description: Update usages of Spring Web APIs that were deprecated or replaced in Spring Framework 7.1. The forwarded-header filter and transformer are switched to the explicit constructor that selects the "X-Forwarded" header family, matching the Spring Boot default. Applications relying on the standard "Forwarded" header or on "X-Forwarded-Prefix" need to adjust the result.
+description: Update usages of Spring Web APIs that were deprecated or replaced in Spring Framework 7.1. The forwarded-header filter and transformer are switched to the explicit constructor that selects the "X-Forwarded" header family, matching the Spring Boot default. A comment above each replacement describes what is no longer read, since applications relying on the standard "Forwarded" header or on "X-Forwarded-Prefix" need to adjust the result.
 preconditions:
   - org.openrewrite.Singleton
 recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.http.converter.support.AllEncompassingFormHttpMessageConverter
       newFullyQualifiedTypeName: org.springframework.http.converter.multipart.MultipartHttpMessageConverter
-  - org.openrewrite.java.AddLiteralMethodArgument:
-      methodPattern: org.springframework.web.filter.ForwardedHeaderFilter <constructor>()
-      argumentIndex: 0
-      literal: false
-      primitiveType: boolean
-  - org.openrewrite.java.AddLiteralMethodArgument:
-      methodPattern: org.springframework.web.server.adapter.ForwardedHeaderTransformer <constructor>()
-      argumentIndex: 0
-      literal: false
-      primitiveType: boolean
+  - io.arconia.rewrite.spring.framework7.UseExplicitForwardedHeaderConstructors

@@ -261,4 +261,59 @@ class AddAutoConfigureRestTestClientAnnotationTests implements RewriteTest {
         );
     }
 
+    @Test
+    void springBootTestBuildingItsOwnRestTestClient() {
+        rewriteRun(
+            //language=java
+            java(
+                """
+                import org.springframework.boot.test.context.SpringBootTest;
+                import org.springframework.test.web.servlet.client.RestTestClient;
+
+                @SpringBootTest
+                class MyControllerTest {
+                  private final RestTestClient fieldClient = RestTestClient.bindToServer().build();
+
+                  void testSomething() {
+                    RestTestClient restTestClient = RestTestClient.bindToServer().build();
+                  }
+                }
+                """
+            )
+        );
+    }
+
+    @Test
+    void springBootTestWithRestTestClientParameter() {
+        rewriteRun(
+            //language=java
+            java(
+                """
+                import org.springframework.beans.factory.annotation.Autowired;
+                import org.springframework.boot.test.context.SpringBootTest;
+                import org.springframework.test.web.servlet.client.RestTestClient;
+
+                @SpringBootTest
+                class MyControllerTest {
+                  void testSomething(@Autowired RestTestClient restTestClient) {
+                  }
+                }
+                """,
+                """
+                import org.springframework.beans.factory.annotation.Autowired;
+                import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
+                import org.springframework.boot.test.context.SpringBootTest;
+                import org.springframework.test.web.servlet.client.RestTestClient;
+
+                @AutoConfigureRestTestClient
+                @SpringBootTest
+                class MyControllerTest {
+                  void testSomething(@Autowired RestTestClient restTestClient) {
+                  }
+                }
+                """
+            )
+        );
+    }
+
 }

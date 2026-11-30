@@ -47,10 +47,12 @@ class UpgradeSpringFramework_7_1_Tests implements RewriteTest {
 
                         class Demo {
                             ForwardedHeaderFilter filter() {
+                                // Only the X-Forwarded headers are read, and X-Forwarded-Prefix is ignored. Pass true to read the Forwarded header instead. Call setUseForwardedPrefix(true) to use the prefix.
                                 return new ForwardedHeaderFilter(false);
                             }
 
                             ForwardedHeaderTransformer transformer() {
+                                // Only the X-Forwarded headers are read, and X-Forwarded-Prefix is ignored. Pass true to read the Forwarded header instead. Call setUseForwardedPrefix(true) to use the prefix.
                                 return new ForwardedHeaderTransformer(false);
                             }
                         }

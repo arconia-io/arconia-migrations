@@ -15,6 +15,8 @@ import org.openrewrite.java.tree.J;
 import org.openrewrite.java.tree.JavaType;
 import org.openrewrite.java.tree.TypeUtils;
 
+import io.arconia.rewrite.spring.trait.InjectionPoint;
+
 /**
  * In Spring Boot 3, many projects using Spring Web MVC rely on TestRestTemplate
  * in @SpringBootTest or @WebMvcTest integration tests, which it's automatically configured
@@ -43,7 +45,7 @@ public class AddAutoConfigureTestRestTemplateAnnotation extends Recipe {
     @Override
     public String getDescription() {
         return "Add missing `@AutoConfigureTestRestTemplate` annotation to classes annotated with " +
-                "`@SpringBootTest` or `@WebMvcTest` that use `TestRestTemplate`.";
+                "`@SpringBootTest` or `@WebMvcTest` that have a `TestRestTemplate` injected through a field or a parameter.";
     }
 
     @Override
@@ -54,7 +56,7 @@ public class AddAutoConfigureTestRestTemplateAnnotation extends Recipe {
                     @Override
                     public J.ClassDeclaration visitClassDeclaration(J.ClassDeclaration classDecl, ExecutionContext ctx) {
                         J.ClassDeclaration c = super.visitClassDeclaration(classDecl, ctx);
-                        if (isApplicableClass(c)) {
+                        if (isApplicableClass(c) && new InjectionPoint.Matcher(FQN_TEST_REST_TEMPLATE).lower(getCursor()).findAny().isPresent()) {
                             c = addMissingAnnotation(c, ctx);
                         }
                         return c;

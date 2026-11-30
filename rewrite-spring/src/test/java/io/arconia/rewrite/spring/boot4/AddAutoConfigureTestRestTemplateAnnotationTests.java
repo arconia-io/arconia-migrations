@@ -261,4 +261,24 @@ class AddAutoConfigureTestRestTemplateAnnotationTests implements RewriteTest {
         );
     }
 
+    @Test
+    void springBootTestBuildingItsOwnTestRestTemplate() {
+        rewriteRun(
+            //language=java
+            java(
+                """
+                import org.springframework.boot.resttestclient.TestRestTemplate;
+                import org.springframework.boot.test.context.SpringBootTest;
+
+                @SpringBootTest
+                class MyControllerTest {
+                  void testSomething() {
+                    TestRestTemplate testRestTemplate = new TestRestTemplate();
+                  }
+                }
+                """
+            )
+        );
+    }
+
 }

@@ -15,6 +15,8 @@ import org.openrewrite.java.tree.J;
 import org.openrewrite.java.tree.JavaType;
 import org.openrewrite.java.tree.TypeUtils;
 
+import io.arconia.rewrite.spring.trait.InjectionPoint;
+
 /**
  * In Spring Boot 4, projects using RestTestClient in @SpringBootTest or @WebMvcTest
  * integration tests will need to explicitly add the @AutoConfigureTestRestTemplate
@@ -40,7 +42,7 @@ public class AddAutoConfigureRestTestClientAnnotation extends Recipe {
     @Override
     public String getDescription() {
         return "Add missing `@AutoConfigureRestTestClient` annotation to classes annotated with " +
-                "`@SpringBootTest` or `@WebMvcTest` that use `RestTestClient`.";
+                "`@SpringBootTest` or `@WebMvcTest` that have a `RestTestClient` injected through a field or a parameter.";
     }
 
     @Override
@@ -51,7 +53,7 @@ public class AddAutoConfigureRestTestClientAnnotation extends Recipe {
                     @Override
                     public J.ClassDeclaration visitClassDeclaration(J.ClassDeclaration classDecl, ExecutionContext ctx) {
                         J.ClassDeclaration c = super.visitClassDeclaration(classDecl, ctx);
-                        if (isApplicableClass(c)) {
+                        if (isApplicableClass(c) && new InjectionPoint.Matcher(FQN_REST_TEST_CLIENT).lower(getCursor()).findAny().isPresent()) {
                             c = addMissingAnnotation(c, ctx);
                         }
                         return c;

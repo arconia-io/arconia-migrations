@@ -3,7 +3,7 @@
 
 // AUTO-GENERATED from the OpenRewrite recipe model. Do not edit by hand.
 
-The `rewrite-spring` module publishes 325 recipes across 13 categories.
+The `rewrite-spring` module publishes 327 recipes across 13 categories.
 
 [#family-spring-ai1]
 == spring › ai1
@@ -7944,7 +7944,7 @@ class Demo {
 === Migrate the Spring Boot Web Server modules to Spring Boot 4.2
 `io.arconia.rewrite.spring.boot4.MigrateSpringBootWebServer_4_2`
 
-Update usages of Spring Boot Web Server module APIs that were deprecated or replaced in Spring Boot 4.2. The `setUseForwardHeaders(boolean)` method of the Jetty and Reactor Netty web server factories is replaced with `setForwardedRequestHeaders(ForwardedRequestHeaders)`, selecting the "X-Forwarded" header family without prefix handling to keep the previous behavior.
+Update usages of Spring Boot Web Server module APIs that were deprecated or replaced in Spring Boot 4.2. The `setUseForwardHeaders(boolean)` method of the Jetty and Reactor Netty web server factories is replaced with `setForwardedRequestHeaders(ForwardedRequestHeaders)`, selecting the "X-Forwarded" header family without prefix handling to keep the previous behavior. Usages of the deprecated `ServerProperties.getForwardHeadersStrategy()` method get a comment, since it does not reflect the new `server.request.header.forwarded.strategy` property.
 
 _Tags: spring, boot_
 
@@ -7952,6 +7952,7 @@ _Tags: spring, boot_
 [%collapsible]
 ====
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UseForwardedRequestHeaders[Use `setForwardedRequestHeaders` on web server factories] (`io.arconia.rewrite.spring.boot4.UseForwardedRequestHeaders`)
+* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_CommentForwardHeadersStrategyGetter[Comment usages of `ServerProperties.getForwardHeadersStrategy()`] (`io.arconia.rewrite.spring.boot4.CommentForwardHeadersStrategyGetter`)
 ====
 
 *Example*
@@ -8504,7 +8505,7 @@ _Tags: spring, boot_
 *** Change type (`org.openrewrite.java.ChangeType`)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_MigrateSpringWeb_7_1[Migrate the Spring Web module to Spring Framework 7.1] (`io.arconia.rewrite.spring.framework7.MigrateSpringWeb_7_1`)
 *** Change type (`org.openrewrite.java.ChangeType`)
-*** Add a literal method argument (`org.openrewrite.java.AddLiteralMethodArgument` ×2)
+*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_UseExplicitForwardedHeaderConstructors[Use the explicit constructors of `ForwardedHeaderFilter` and `ForwardedHeaderTransformer`] (`io.arconia.rewrite.spring.framework7.UseExplicitForwardedHeaderConstructors`)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootProperties_4_2[Migrate Spring Boot properties to 4.2] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootProperties_4_2`)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootPropertiesGenerated_4_2[Migrate Spring Boot properties to 4.2 (generated)] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootPropertiesGenerated_4_2`)
@@ -8585,6 +8586,7 @@ _Tags: spring, boot_
 ** Rename package name (`org.openrewrite.java.ChangePackage` ×5)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_MigrateSpringBootWebServer_4_2[Migrate the Spring Boot Web Server modules to Spring Boot 4.2] (`io.arconia.rewrite.spring.boot4.MigrateSpringBootWebServer_4_2`)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UseForwardedRequestHeaders[Use `setForwardedRequestHeaders` on web server factories] (`io.arconia.rewrite.spring.boot4.UseForwardedRequestHeaders`)
+** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_CommentForwardHeadersStrategyGetter[Comment usages of `ServerProperties.getForwardHeadersStrategy()`] (`io.arconia.rewrite.spring.boot4.CommentForwardHeadersStrategyGetter`)
 ====
 
 *Example*
@@ -8611,7 +8613,7 @@ spring.modulith.events.staleness.resubmitted=5m
 === Add missing `@AutoConfigureRestTestClient` annotation
 `io.arconia.rewrite.spring.boot4.AddAutoConfigureRestTestClientAnnotation`
 
-Add missing `@AutoConfigureRestTestClient` annotation to classes annotated with `@SpringBootTest` or `@WebMvcTest` that use `RestTestClient`.
+Add missing `@AutoConfigureRestTestClient` annotation to classes annotated with `@SpringBootTest` or `@WebMvcTest` that have a `RestTestClient` injected through a field or a parameter.
 
 *Example*
 
@@ -8649,7 +8651,7 @@ class MyControllerTest {
 === Add missing `@AutoConfigureTestRestTemplate` annotation
 `io.arconia.rewrite.spring.boot4.AddAutoConfigureTestRestTemplateAnnotation`
 
-Add missing `@AutoConfigureTestRestTemplate` annotation to classes annotated with `@SpringBootTest` or `@WebMvcTest` that use `TestRestTemplate`.
+Add missing `@AutoConfigureTestRestTemplate` annotation to classes annotated with `@SpringBootTest` or `@WebMvcTest` that have a `TestRestTemplate` injected through a field or a parameter.
 
 *Example*
 
@@ -8687,7 +8689,7 @@ class MyControllerTest {
 === Add missing `@AutoConfigureWebTestClient` annotation
 `io.arconia.rewrite.spring.boot4.AddAutoConfigureWebTestClientAnnotation`
 
-Add missing `@AutoConfigureWebTestClient` annotation to classes annotated with `@SpringBootTest` or `@WebMvcTest` that use `WebTestClient`.
+Add missing `@AutoConfigureWebTestClient` annotation to classes annotated with `@SpringBootTest` or `@WebMvcTest` that have a `WebTestClient` injected through a field or a parameter.
 
 *Example*
 
@@ -8720,6 +8722,12 @@ class MyControllerTest {
   private WebTestClient webTestClient;
 }
 ----
+
+[#io_arconia_rewrite_spring_boot4_CommentForwardHeadersStrategyGetter]
+=== Comment usages of `ServerProperties.getForwardHeadersStrategy()`
+`io.arconia.rewrite.spring.boot4.CommentForwardHeadersStrategyGetter`
+
+Add a comment above usages of `ServerProperties.getForwardHeadersStrategy()`, deprecated in Spring Boot 4.2. The getter only reflects the deprecated `server.forward-headers-strategy` property, so code relying on it does not see a strategy configured with `server.request.header.forwarded.strategy`.
 
 [#io_arconia_rewrite_spring_boot4_UseForwardedRequestHeaders]
 === Use `setForwardedRequestHeaders` on web server factories
@@ -9722,13 +9730,13 @@ Update usages of Spring Web APIs that were renamed or replaced in Spring Framewo
 === Migrate the Spring Web module to Spring Framework 7.1
 `io.arconia.rewrite.spring.framework7.MigrateSpringWeb_7_1`
 
-Update usages of Spring Web APIs that were deprecated or replaced in Spring Framework 7.1. The forwarded-header filter and transformer are switched to the explicit constructor that selects the "X-Forwarded" header family, matching the Spring Boot default. Applications relying on the standard "Forwarded" header or on "X-Forwarded-Prefix" need to adjust the result.
+Update usages of Spring Web APIs that were deprecated or replaced in Spring Framework 7.1. The forwarded-header filter and transformer are switched to the explicit constructor that selects the "X-Forwarded" header family, matching the Spring Boot default. A comment above each replacement describes what is no longer read, since applications relying on the standard "Forwarded" header or on "X-Forwarded-Prefix" need to adjust the result.
 
 .Recipes applied
 [%collapsible]
 ====
 * Change type (`org.openrewrite.java.ChangeType`)
-* Add a literal method argument (`org.openrewrite.java.AddLiteralMethodArgument` ×2)
+* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_UseExplicitForwardedHeaderConstructors[Use the explicit constructors of `ForwardedHeaderFilter` and `ForwardedHeaderTransformer`] (`io.arconia.rewrite.spring.framework7.UseExplicitForwardedHeaderConstructors`)
 ====
 
 [#io_arconia_rewrite_spring_framework7_MigrateSpringWebFlux_7_0]
@@ -9845,7 +9853,7 @@ _Tags: spring, framework_
 ** Change type (`org.openrewrite.java.ChangeType`)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_MigrateSpringWeb_7_1[Migrate the Spring Web module to Spring Framework 7.1] (`io.arconia.rewrite.spring.framework7.MigrateSpringWeb_7_1`)
 ** Change type (`org.openrewrite.java.ChangeType`)
-** Add a literal method argument (`org.openrewrite.java.AddLiteralMethodArgument` ×2)
+** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_UseExplicitForwardedHeaderConstructors[Use the explicit constructors of `ForwardedHeaderFilter` and `ForwardedHeaderTransformer`] (`io.arconia.rewrite.spring.framework7.UseExplicitForwardedHeaderConstructors`)
 ====
 
 *Example*
@@ -9875,10 +9883,12 @@ import org.springframework.web.server.adapter.ForwardedHeaderTransformer;
 
 class Demo {
     ForwardedHeaderFilter filter() {
+        // Only the X-Forwarded headers are read, and X-Forwarded-Prefix is ignored. Pass true to read the Forwarded header instead. Call setUseForwardedPrefix(true) to use the prefix.
         return new ForwardedHeaderFilter(false);
     }
 
     ForwardedHeaderTransformer transformer() {
+        // Only the X-Forwarded headers are read, and X-Forwarded-Prefix is ignored. Pass true to read the Forwarded header instead. Call setUseForwardedPrefix(true) to use the prefix.
         return new ForwardedHeaderTransformer(false);
     }
 }
@@ -9921,6 +9931,12 @@ Replace the `HttpMessageContentConverter.of(..)` factory methods, removed in Spr
 `io.arconia.rewrite.spring.framework7.UseSpelParserConfigurationBuilder`
 
 Replace the `SpelParserConfiguration` constructors, deprecated in Spring Framework 7.1, with `SpelParserConfiguration.withDefaults()` or the builder API, setting each constructor argument through its named builder method. Constructor calls whose auto-grow flags are not literals are left unchanged.
+
+[#io_arconia_rewrite_spring_framework7_UseExplicitForwardedHeaderConstructors]
+=== Use the explicit constructors of `ForwardedHeaderFilter` and `ForwardedHeaderTransformer`
+`io.arconia.rewrite.spring.framework7.UseExplicitForwardedHeaderConstructors`
+
+Replace the no-argument constructors of `ForwardedHeaderFilter` and `ForwardedHeaderTransformer`, deprecated in Spring Framework 7.1, with the constructor that selects the `X-Forwarded` header family, matching the Spring Boot default. The deprecated constructors also read the standard `Forwarded` header and used the `X-Forwarded-Prefix` header, so a comment above each replacement describes what is no longer read.
 
 [#family-spring-modulith2]
 == spring › modulith2

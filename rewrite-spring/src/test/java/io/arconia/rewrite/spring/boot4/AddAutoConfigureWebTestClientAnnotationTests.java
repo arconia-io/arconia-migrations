@@ -261,4 +261,24 @@ class AddAutoConfigureWebTestClientAnnotationTests implements RewriteTest {
         );
     }
 
+    @Test
+    void springBootTestBuildingItsOwnWebTestClient() {
+        rewriteRun(
+            //language=java
+            java(
+                """
+                import org.springframework.boot.test.context.SpringBootTest;
+                import org.springframework.test.web.reactive.server.WebTestClient;
+
+                @SpringBootTest
+                class MyControllerTest {
+                  void testSomething() {
+                    WebTestClient webTestClient = WebTestClient.bindToServer().build();
+                  }
+                }
+                """
+            )
+        );
+    }
+
 }
