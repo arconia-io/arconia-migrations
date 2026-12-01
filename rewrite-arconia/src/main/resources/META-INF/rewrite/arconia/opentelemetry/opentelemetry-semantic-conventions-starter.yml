@@ -1,0 +1,56 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.framework.opentelemetry.KeepMicrometerConventionsInArconiaOpenTelemetry
+displayName: Keep the Micrometer conventions with the Arconia OpenTelemetry Spring Boot Starter
+description: Set `management.observations.conventions` to `micrometer` in the modules that use the Arconia OpenTelemetry Spring Boot Starter before 0.34 without the Arconia OpenTelemetry Semantic Conventions module, so that their telemetry keeps the Micrometer names now that the starter applies the OpenTelemetry Semantic Conventions by default. Configuration files that already set the property are left unchanged.
+tags:
+  - arconia
+  - opentelemetry
+preconditions:
+  # Before 0.34, the starter didn't include the conventions module, so finding the module means it was added on purpose.
+  - org.openrewrite.java.dependencies.search.ModuleHasDependency:
+      groupIdPattern: io.arconia
+      artifactIdPattern: arconia-opentelemetry-spring-boot-starter
+      version: "[0,0.34)"
+  - org.openrewrite.java.dependencies.search.ModuleHasDependency:
+      groupIdPattern: io.arconia
+      artifactIdPattern: arconia-opentelemetry-semantic-conventions
+      invertMarking: true
+recipeList:
+  - io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty:
+      propertyKey: management.observations.conventions
+      propertyValue: micrometer
+      pathExpressions:
+        - "**/application.properties"
+        - "**/application.yml"
+        - "**/application.yaml"
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.framework.opentelemetry.RemoveArconiaOpenTelemetrySemanticConventionsDependency
+displayName: Remove the Arconia OpenTelemetry Semantic Conventions dependency included in the starter
+description: Remove the Arconia OpenTelemetry Semantic Conventions dependency from the modules that use the Arconia OpenTelemetry Spring Boot Starter before 0.34, which includes it from 0.34. The OpenTelemetry Semantic Conventions the module applied are kept by setting `management.observations.conventions` to `open-telemetry` in the configuration files that don't set it yet.
+tags:
+  - arconia
+  - opentelemetry
+preconditions:
+  # Before 0.34, the starter didn't include the conventions module, so finding the module means it was added on purpose.
+  - org.openrewrite.java.dependencies.search.ModuleHasDependency:
+      groupIdPattern: io.arconia
+      artifactIdPattern: arconia-opentelemetry-spring-boot-starter
+      version: "[0,0.34)"
+  - org.openrewrite.java.dependencies.search.ModuleHasDependency:
+      groupIdPattern: io.arconia
+      artifactIdPattern: arconia-opentelemetry-semantic-conventions
+recipeList:
+  # Recording the choice keeps KeepMicrometerConventionsInArconiaOpenTelemetry from switching to the Micrometer conventions
+  # once the dependency is gone.
+  - io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty:
+      propertyKey: management.observations.conventions
+      propertyValue: open-telemetry
+      pathExpressions:
+        - "**/application.properties"
+        - "**/application.yml"
+        - "**/application.yaml"
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: io.arconia
+      artifactId: arconia-opentelemetry-semantic-conventions

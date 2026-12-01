@@ -3,7 +3,7 @@
 
 // AUTO-GENERATED from the OpenRewrite recipe model. Do not edit by hand.
 
-The `rewrite-arconia` module publishes 59 recipes across 5 categories.
+The `rewrite-arconia` module publishes 65 recipes across 5 categories.
 
 [#family-framework]
 == framework
@@ -1303,6 +1303,118 @@ class DocumentKeys {
 }
 ----
 
+[#io_arconia_rewrite_framework_UpgradeArconia_0_34]
+=== Migrate to Arconia 0.34
+`io.arconia.rewrite.framework.UpgradeArconia_0_34`
+
+Migrate a Spring Boot application to the latest Arconia 0.34.x release.
+
+_Tags: arconia_
+
+.Recipes applied
+[%collapsible]
+====
+* xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_UpgradeArconia_0_33[Migrate to Arconia 0.33] (`io.arconia.rewrite.framework.UpgradeArconia_0_33`)
+** xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_UpgradeArconia_0_32[Migrate to Arconia 0.32] (`io.arconia.rewrite.framework.UpgradeArconia_0_32`)
+*** xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_UpgradeArconia_0_31[Migrate to Arconia 0.31] (`io.arconia.rewrite.framework.UpgradeArconia_0_31`)
+*** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
+*** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
+*** Rename package name (`org.openrewrite.java.ChangePackage` ×3)
+*** Change type (`org.openrewrite.java.ChangeType`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
+*** Change type (`org.openrewrite.java.ChangeType`)
+*** Change method name (`org.openrewrite.java.ChangeMethodName` ×13)
+*** Replace constant with another constant (`org.openrewrite.java.ReplaceConstantWithAnotherConstant`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×2)
+*** Rename package name (`org.openrewrite.java.ChangePackage` ×5)
+*** Change type (`org.openrewrite.java.ChangeType` ×8)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
+*** Change method name (`org.openrewrite.java.ChangeMethodName` ×15)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKeyIfValue[Rename a Spring Boot configuration property key if its value matches] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKeyIfValue`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+*** Change type (`org.openrewrite.java.ChangeType`)
+*** Change Maven dependency exclusion (`org.openrewrite.maven.ChangeExclusion`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
+*** … and 25 more
+** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
+** Change type (`org.openrewrite.java.ChangeType`)
+** Replace constant with another constant (`org.openrewrite.java.ReplaceConstantWithAnotherConstant`)
+** Change method name (`org.openrewrite.java.ChangeMethodName`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKeyIfValue[Rename a Spring Boot configuration property key if its value matches] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKeyIfValue`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_AddSpringBootProperty[Add a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty` ×3)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKeyIfValue[Rename a Spring Boot configuration property key if its value matches] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKeyIfValue`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_AddSpringBootProperty[Add a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty` ×3)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKeyIfValue[Rename a Spring Boot configuration property key if its value matches] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKeyIfValue`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_AddSpringBootProperty[Add a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty` ×3)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKeyIfValue[Rename a Spring Boot configuration property key if its value matches] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKeyIfValue`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_AddSpringBootProperty[Add a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty`)
+** … and 10 more
+* Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
+* xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_opentelemetry_KeepMicrometerConventionsInArconiaOpenTelemetry[Keep the Micrometer conventions with the Arconia OpenTelemetry Spring Boot Starter] (`io.arconia.rewrite.framework.opentelemetry.KeepMicrometerConventionsInArconiaOpenTelemetry`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_AddSpringBootProperty[Add a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty`)
+* xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_opentelemetry_RemoveArconiaOpenTelemetrySemanticConventionsDependency[Remove the Arconia OpenTelemetry Semantic Conventions dependency included in the starter] (`io.arconia.rewrite.framework.opentelemetry.RemoveArconiaOpenTelemetrySemanticConventionsDependency`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_AddSpringBootProperty[Add a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty`)
+** Remove a Gradle or Maven dependency (`org.openrewrite.java.dependencies.RemoveDependency`)
+* Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
+* Rename package name (`org.openrewrite.java.ChangePackage` ×5)
+====
+
+*Example*
+
+.Before
+[source,java]
+----
+package com.yourorg;
+
+import io.arconia.observation.openinference.ai.instrumentation.OpenInferenceOptions;
+import io.arconia.observation.opentelemetry.ai.instrumentation.GenAiConventionFlavor;
+import io.arconia.observation.opentelemetry.ai.instrumentation.langfuse.LangfuseAttributes;
+import io.arconia.observation.opentelemetry.instrumentation.http.OpenTelemetryHttpOptions;
+
+class ConventionsSettings {
+
+    OpenTelemetryHttpOptions httpOptions;
+
+    GenAiConventionFlavor flavor;
+
+    LangfuseAttributes langfuseAttributes;
+
+    OpenInferenceOptions openInferenceOptions;
+
+}
+----
+
+.After
+[source,java]
+----
+package com.yourorg;
+
+import io.arconia.observation.openinference.ai.OpenInferenceOptions;
+import io.arconia.observation.opentelemetry.ai.GenAiConventionFlavor;
+import io.arconia.observation.opentelemetry.ai.langfuse.LangfuseAttributes;
+import io.arconia.observation.opentelemetry.http.OpenTelemetryHttpOptions;
+
+class ConventionsSettings {
+
+    OpenTelemetryHttpOptions httpOptions;
+
+    GenAiConventionFlavor flavor;
+
+    LangfuseAttributes langfuseAttributes;
+
+    OpenInferenceOptions openInferenceOptions;
+
+}
+----
+
 [#family-framework-bootstrap]
 == framework › bootstrap
 
@@ -1674,6 +1786,79 @@ dependencies {
 }
 ----
 
+[#io_arconia_rewrite_framework_opentelemetry_KeepMicrometerConventionsFromSpringBootOtlp]
+=== Keep the Micrometer conventions when migrating from Spring Boot OTLP
+`io.arconia.rewrite.framework.opentelemetry.KeepMicrometerConventionsFromSpringBootOtlp`
+
+Set `management.observations.conventions` to `micrometer` in the modules migrating from the Spring Boot OpenTelemetry support without the Arconia OpenTelemetry Semantic Conventions module, so that their telemetry keeps the Micrometer names, which Spring Boot uses by default, with the Arconia OpenTelemetry Spring Boot Starter. Configuration files that already set the property are left unchanged.
+
+_Tags: arconia, opentelemetry_
+
+.Recipes applied
+[%collapsible]
+====
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_AddSpringBootProperty[Add a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty`)
+====
+
+*Example*
+
+.Before
+[source,properties]
+----
+spring.application.name=demo
+----
+
+.After
+[source,properties]
+----
+spring.application.name=demo
+management.observations.conventions=micrometer
+----
+
+[#io_arconia_rewrite_framework_opentelemetry_KeepMicrometerConventionsInArconiaOpenTelemetry]
+=== Keep the Micrometer conventions with the Arconia OpenTelemetry Spring Boot Starter
+`io.arconia.rewrite.framework.opentelemetry.KeepMicrometerConventionsInArconiaOpenTelemetry`
+
+Set `management.observations.conventions` to `micrometer` in the modules that use the Arconia OpenTelemetry Spring Boot Starter before 0.34 without the Arconia OpenTelemetry Semantic Conventions module, so that their telemetry keeps the Micrometer names now that the starter applies the OpenTelemetry Semantic Conventions by default. Configuration files that already set the property are left unchanged.
+
+_Tags: arconia, opentelemetry_
+
+.Recipes applied
+[%collapsible]
+====
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_AddSpringBootProperty[Add a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty`)
+====
+
+*Example*
+
+.Before
+[source,properties]
+----
+spring.application.name=demo
+----
+
+.After
+[source,properties]
+----
+spring.application.name=demo
+management.observations.conventions=micrometer
+----
+
+[#io_arconia_rewrite_framework_opentelemetry_KeepOpenTelemetryConventionsFromSpringBootOtlp]
+=== Keep the OpenTelemetry Semantic Conventions when migrating from Spring Boot OTLP
+`io.arconia.rewrite.framework.opentelemetry.KeepOpenTelemetryConventionsFromSpringBootOtlp`
+
+Set `management.observations.conventions` to `open-telemetry` in the modules migrating from the Spring Boot OpenTelemetry support with the Arconia OpenTelemetry Semantic Conventions module, and remove the module, which the Arconia OpenTelemetry Spring Boot Starter includes. Configuration files that already set the property are left unchanged.
+
+_Tags: arconia, opentelemetry_
+
+.Recipes applied
+[%collapsible]
+====
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_AddSpringBootProperty[Add a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty`)
+* Remove a Gradle or Maven dependency (`org.openrewrite.java.dependencies.RemoveDependency`)
+====
+
 [#io_arconia_rewrite_framework_opentelemetry_MigrateSpringBoot3OtlpToArconiaOpenTelemetry]
 === Migrate from Spring Boot 3 OTLP to Arconia OpenTelemetry
 `io.arconia.rewrite.framework.opentelemetry.MigrateSpringBoot3OtlpToArconiaOpenTelemetry`
@@ -1833,6 +2018,78 @@ arconia.otel.traces.limits.max-number-of-attributes-per-link=16
 arconia.otel.traces.limits.max-number-of-events=100
 arconia.otel.traces.limits.max-number-of-links=50
 ----
+
+[#io_arconia_rewrite_framework_opentelemetry_MigrateSpringBoot4_2_OtlpToArconiaOpenTelemetry]
+=== Migrate from Spring Boot 4.2 OTLP to Arconia OpenTelemetry
+`io.arconia.rewrite.framework.opentelemetry.MigrateSpringBoot4_2_OtlpToArconiaOpenTelemetry`
+
+Migrate a Spring Boot 4.2 application from the Spring Boot OpenTelemetry support to Arconia OpenTelemetry, including the properties added in Spring Boot 4.2. The telemetry keeps the semantic conventions it followed before the migration.
+
+_Tags: arconia, opentelemetry_
+
+.Recipes applied
+[%collapsible]
+====
+* xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_opentelemetry_MigrateSpringBoot4_1_OtlpToArconiaOpenTelemetry[Migrate from Spring Boot 4.1 OTLP to Arconia OpenTelemetry] (`io.arconia.rewrite.framework.opentelemetry.MigrateSpringBoot4_1_OtlpToArconiaOpenTelemetry`)
+** xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_opentelemetry_MigrateSpringBoot4_0_OtlpToArconiaOpenTelemetry[Migrate from Spring Boot 4 OTLP to Arconia OpenTelemetry] (`io.arconia.rewrite.framework.opentelemetry.MigrateSpringBoot4_0_OtlpToArconiaOpenTelemetry`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×8)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×19)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
+*** Change type (`org.openrewrite.java.ChangeType` ×2)
+*** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
+*** Remove a Gradle or Maven dependency (`org.openrewrite.java.dependencies.RemoveDependency`)
+*** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
+*** Remove a Gradle or Maven dependency (`org.openrewrite.java.dependencies.RemoveDependency` ×12)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×9)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×8)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×3)
+* xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_opentelemetry_KeepMicrometerConventionsFromSpringBootOtlp[Keep the Micrometer conventions when migrating from Spring Boot OTLP] (`io.arconia.rewrite.framework.opentelemetry.KeepMicrometerConventionsFromSpringBootOtlp`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_AddSpringBootProperty[Add a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty`)
+* xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_opentelemetry_KeepOpenTelemetryConventionsFromSpringBootOtlp[Keep the OpenTelemetry Semantic Conventions when migrating from Spring Boot OTLP] (`io.arconia.rewrite.framework.opentelemetry.KeepOpenTelemetryConventionsFromSpringBootOtlp`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_AddSpringBootProperty[Add a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty`)
+** Remove a Gradle or Maven dependency (`org.openrewrite.java.dependencies.RemoveDependency`)
+====
+
+*Example*
+
+.Before
+[source,properties]
+----
+management.opentelemetry.otlp.endpoint=http://collector:4318
+management.opentelemetry.otlp.headers=Authorization=Bearer token
+management.opentelemetry.otlp.compression=gzip
+----
+
+.After
+[source,properties]
+----
+arconia.otel.exporter.otlp.endpoint=http://collector:4318
+arconia.otel.exporter.otlp.headers=Authorization=Bearer token
+arconia.otel.exporter.otlp.compression=gzip
+management.observations.conventions=micrometer
+----
+
+[#io_arconia_rewrite_framework_opentelemetry_RemoveArconiaOpenTelemetrySemanticConventionsDependency]
+=== Remove the Arconia OpenTelemetry Semantic Conventions dependency included in the starter
+`io.arconia.rewrite.framework.opentelemetry.RemoveArconiaOpenTelemetrySemanticConventionsDependency`
+
+Remove the Arconia OpenTelemetry Semantic Conventions dependency from the modules that use the Arconia OpenTelemetry Spring Boot Starter before 0.34, which includes it from 0.34. The OpenTelemetry Semantic Conventions the module applied are kept by setting `management.observations.conventions` to `open-telemetry` in the configuration files that don't set it yet.
+
+_Tags: arconia, opentelemetry_
+
+.Recipes applied
+[%collapsible]
+====
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_AddSpringBootProperty[Add a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty`)
+* Remove a Gradle or Maven dependency (`org.openrewrite.java.dependencies.RemoveDependency`)
+====
 
 == Deprecated recipes
 

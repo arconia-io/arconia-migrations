@@ -99,6 +99,10 @@ recipeDependencies {
     testParserClasspath "io.arconia:arconia-ai-docling-document-reader:0.32.+"
     testParserClasspath "io.arconia:arconia-testcontainers-phoenix:0.32.+"
 
+    testParserClasspath "io.arconia:arconia-openinference-ai-semantic-conventions:0.33.+"
+    testParserClasspath "io.arconia:arconia-opentelemetry-ai-semantic-conventions:0.33.+"
+    testParserClasspath "io.arconia:arconia-opentelemetry-semantic-conventions:0.33.+"
+
     testParserClasspath "org.springframework.boot:spring-boot-actuator-autoconfigure:3.5.+"
     testParserClasspath "org.springframework.boot:spring-boot-micrometer-tracing-opentelemetry:4.0.+"
     testParserClasspath "org.springframework.boot:spring-boot-opentelemetry:4.0.+"

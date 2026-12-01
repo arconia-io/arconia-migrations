@@ -1,0 +1,50 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.framework.UpgradeArconia_0_34
+displayName: Migrate to Arconia 0.34
+description: Migrate a Spring Boot application to the latest Arconia 0.34.x release.
+tags:
+  - arconia
+preconditions:
+  - org.openrewrite.Singleton
+recipeList:
+  - io.arconia.rewrite.framework.UpgradeArconia_0_33
+
+  # Dependency Versions
+  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
+      groupId: io.arconia
+      artifactId: "*"
+      newVersion: 0.34.x
+
+  # OpenTelemetry - The starter includes the OpenTelemetry Semantic Conventions module and applies them by default
+  - io.arconia.rewrite.framework.opentelemetry.KeepMicrometerConventionsInArconiaOpenTelemetry
+  - io.arconia.rewrite.framework.opentelemetry.RemoveArconiaOpenTelemetrySemanticConventionsDependency
+
+  # Semantic Conventions - Rename Modules
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.arconia
+      oldArtifactId: arconia-observation
+      newGroupId: io.arconia
+      newArtifactId: arconia-ai-semantic-conventions
+
+  # Semantic Conventions - Rename Packages
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: io.arconia.observation.opentelemetry.instrumentation
+      newPackageName: io.arconia.observation.opentelemetry
+      recursive: true
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: io.arconia.observation.opentelemetry.ai.instrumentation
+      newPackageName: io.arconia.observation.opentelemetry.ai
+      recursive: true
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: io.arconia.observation.openinference.ai.instrumentation
+      newPackageName: io.arconia.observation.openinference.ai
+      recursive: false
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: io.arconia.observation.conventions
+      newPackageName: io.arconia.observation.ai
+      recursive: false
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: io.arconia.observation.autoconfigure
+      newPackageName: io.arconia.observation.ai.autoconfigure
+      recursive: false
