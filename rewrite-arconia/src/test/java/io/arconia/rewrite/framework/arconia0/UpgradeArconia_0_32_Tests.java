@@ -10,11 +10,30 @@ import org.openrewrite.test.RewriteTest;
 import static org.openrewrite.gradle.Assertions.buildGradle;
 import static org.openrewrite.gradle.toolingapi.Assertions.withToolingApi;
 import static org.openrewrite.java.Assertions.java;
+import static org.openrewrite.java.Assertions.mavenProject;
 import static org.openrewrite.maven.Assertions.pomXml;
 import static org.openrewrite.properties.Assertions.properties;
 import static org.openrewrite.yaml.Assertions.yaml;
 
 class UpgradeArconia_0_32_Tests implements RewriteTest {
+
+    /**
+     * A build depending on a release before 0.32, which the migration of the old {@code capture-content} property
+     * requires. The upgrade changes the version, so the tests don't check the build file.
+     */
+    private static final String BUILD_WITH_ARCONIA_0_31 = """
+            plugins {
+                id 'java-library'
+            }
+
+            repositories {
+                mavenCentral()
+            }
+
+            dependencies {
+                implementation "io.arconia:arconia-opentelemetry-ai-semantic-conventions:0.31.0"
+            }
+            """;
 
     @Override
     public void defaults(RecipeSpec spec) {
@@ -214,74 +233,90 @@ class UpgradeArconia_0_32_Tests implements RewriteTest {
     @Test
     void aiConventionsCaptureContentNoneMigrated() {
         rewriteRun(
-                //language=properties
-                properties(
-                        """
-                        arconia.observations.conventions.opentelemetry.ai.capture-content=none
-                        """,
-                        """
-                        arconia.observations.conventions.opentelemetry.ai.capture-message-content=false
-                        """,
-                        s -> s.path("src/main/resources/application.properties"))
+                spec -> spec.beforeRecipe(withToolingApi()),
+                mavenProject("project",
+                        //language=groovy
+                        buildGradle(BUILD_WITH_ARCONIA_0_31, s -> s.after(actual -> actual)),
+                        //language=properties
+                        properties(
+                                """
+                                arconia.observations.conventions.opentelemetry.ai.capture-content=none
+                                """,
+                                """
+                                arconia.observations.conventions.opentelemetry.ai.capture-message-content=false
+                                """,
+                                s -> s.path("src/main/resources/application.properties")))
         );
     }
 
     @Test
     void aiConventionsCaptureContentSpanAttributesMigrated() {
         rewriteRun(
-                //language=properties
-                properties(
-                        """
-                        arconia.observations.conventions.opentelemetry.ai.capture-content=SPAN_ATTRIBUTES
-                        """,
-                        """
-                        arconia.observations.conventions.opentelemetry.ai.capture-message-content=true
-                        """,
-                        s -> s.path("src/main/resources/application.properties"))
+                spec -> spec.beforeRecipe(withToolingApi()),
+                mavenProject("project",
+                        //language=groovy
+                        buildGradle(BUILD_WITH_ARCONIA_0_31, s -> s.after(actual -> actual)),
+                        //language=properties
+                        properties(
+                                """
+                                arconia.observations.conventions.opentelemetry.ai.capture-content=SPAN_ATTRIBUTES
+                                """,
+                                """
+                                arconia.observations.conventions.opentelemetry.ai.capture-message-content=true
+                                """,
+                                s -> s.path("src/main/resources/application.properties")))
         );
     }
 
     @Test
     void aiConventionsCaptureContentSpanEventsMigrated() {
         rewriteRun(
-                //language=properties
-                properties(
-                        """
-                        arconia.observations.conventions.opentelemetry.ai.capture-content=span-events
-                        """,
-                        """
-                        arconia.observations.conventions.opentelemetry.ai.inference-content-destination=span-events
-                        arconia.observations.conventions.opentelemetry.ai.capture-message-content=true
-                        """,
-                        s -> s.path("src/main/resources/application.properties"))
+                spec -> spec.beforeRecipe(withToolingApi()),
+                mavenProject("project",
+                        //language=groovy
+                        buildGradle(BUILD_WITH_ARCONIA_0_31, s -> s.after(actual -> actual)),
+                        //language=properties
+                        properties(
+                                """
+                                arconia.observations.conventions.opentelemetry.ai.capture-content=span-events
+                                """,
+                                """
+                                arconia.observations.conventions.opentelemetry.ai.inference-content-destination=span-events
+                                arconia.observations.conventions.opentelemetry.ai.capture-message-content=true
+                                """,
+                                s -> s.path("src/main/resources/application.properties")))
         );
     }
 
     @Test
     void aiConventionsCaptureContentSpanEventsMigratedInYaml() {
         rewriteRun(
-                //language=yaml
-                yaml(
-                        """
-                        arconia:
-                          observations:
-                            conventions:
-                              opentelemetry:
-                                ai:
-                                  capture-content: span-events
-                                  include-tool-definitions: true
-                        """,
-                        """
-                        arconia:
-                          observations:
-                            conventions:
-                              opentelemetry:
-                                ai:
-                                  capture-tool-definitions: true
-                                  inference-content-destination: span-events
-                                  capture-message-content: true
-                        """,
-                        s -> s.path("src/main/resources/application.yml"))
+                spec -> spec.beforeRecipe(withToolingApi()),
+                mavenProject("project",
+                        //language=groovy
+                        buildGradle(BUILD_WITH_ARCONIA_0_31, s -> s.after(actual -> actual)),
+                        //language=yaml
+                        yaml(
+                                """
+                                arconia:
+                                  observations:
+                                    conventions:
+                                      opentelemetry:
+                                        ai:
+                                          capture-content: span-events
+                                          include-tool-definitions: true
+                                """,
+                                """
+                                arconia:
+                                  observations:
+                                    conventions:
+                                      opentelemetry:
+                                        ai:
+                                          capture-tool-definitions: true
+                                          inference-content-destination: span-events
+                                          capture-message-content: true
+                                """,
+                                s -> s.path("src/main/resources/application.yml")))
         );
     }
 

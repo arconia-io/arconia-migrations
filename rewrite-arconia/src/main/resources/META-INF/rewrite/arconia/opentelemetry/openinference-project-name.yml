@@ -1,0 +1,43 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.framework.opentelemetry.MoveOpenInferenceProjectNameToResourceAttribute
+displayName: Set the OpenInference project as a resource attribute
+description: Replace the `arconia.observations.conventions.openinference.ai.project-name` property, removed in 0.34, with the `openinference.project.name` resource attribute of the Arconia OpenTelemetry Spring Boot Starter, which Phoenix reads to group the traces into projects.
+tags:
+  - arconia
+  - opentelemetry
+  - openinference
+preconditions:
+  - org.openrewrite.java.dependencies.search.ModuleHasDependency:
+      groupIdPattern: io.arconia
+      artifactIdPattern: arconia-openinference-ai-semantic-conventions
+      version: "[0,0.34)"
+  # The property only ever had an effect with the starter, whose resource support set the attribute.
+  - org.openrewrite.java.dependencies.search.ModuleHasDependency:
+      groupIdPattern: io.arconia
+      artifactIdPattern: arconia-opentelemetry-spring-boot-starter
+recipeList:
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.observations.conventions.openinference.ai.project-name"
+      newPropertyKey: "arconia.otel.resource.attributes.openinference.project.name"
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.framework.opentelemetry.RemoveUnusedOpenInferenceProjectName
+displayName: Remove the OpenInference project name property without the Arconia OpenTelemetry Spring Boot Starter
+description: Remove the `arconia.observations.conventions.openinference.ai.project-name` property, removed in 0.34, from the modules that don't use the Arconia OpenTelemetry Spring Boot Starter, where it never had an effect. With the Spring Boot OpenTelemetry support, the project is set with the `management.opentelemetry.resource-attributes.openinference.project.name` property.
+tags:
+  - arconia
+  - opentelemetry
+  - openinference
+preconditions:
+  - org.openrewrite.java.dependencies.search.ModuleHasDependency:
+      groupIdPattern: io.arconia
+      artifactIdPattern: arconia-openinference-ai-semantic-conventions
+      version: "[0,0.34)"
+  - org.openrewrite.java.dependencies.search.ModuleHasDependency:
+      groupIdPattern: io.arconia
+      artifactIdPattern: arconia-opentelemetry-spring-boot-starter
+      invertMarking: true
+recipeList:
+  - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
+      propertyKey: "arconia.observations.conventions.openinference.ai.project-name"

@@ -266,33 +266,7 @@ recipeList:
       newPropertyKey: arconia.observations.conventions.opentelemetry.ai.capture-tool-call-content
 
   # OpenTelemetry AI Semantic Conventions - Migrate Properties
-  # 'capture-content=span-events' becomes the destination, and enables message capturing
-  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKeyIfValue:
-      oldPropertyKey: arconia.observations.conventions.opentelemetry.ai.capture-content
-      propertyValue: span-events
-      newPropertyKey: arconia.observations.conventions.opentelemetry.ai.inference-content-destination
-  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKeyIfValue:
-      oldPropertyKey: arconia.observations.conventions.opentelemetry.ai.capture-content
-      propertyValue: SPAN_EVENTS
-      newPropertyKey: arconia.observations.conventions.opentelemetry.ai.inference-content-destination
-  - io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty:
-      propertyKey: arconia.observations.conventions.opentelemetry.ai.capture-message-content
-      propertyValue: "true"
-      requiredPropertyKey: arconia.observations.conventions.opentelemetry.ai.inference-content-destination
-  # 'none' and 'span-attributes' become the message capturing switch ('span-attributes' is the default destination)
-  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
-      oldPropertyKey: arconia.observations.conventions.opentelemetry.ai.capture-content
-      newPropertyKey: arconia.observations.conventions.opentelemetry.ai.capture-message-content
-  - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
-      propertyKey: arconia.observations.conventions.opentelemetry.ai.capture-message-content
-      oldPropertyValue: "(?i)^none$"
-      newPropertyValue: "false"
-      useRegex: true
-  - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
-      propertyKey: arconia.observations.conventions.opentelemetry.ai.capture-message-content
-      oldPropertyValue: "(?i)^span[-_]attributes$"
-      newPropertyValue: "true"
-      useRegex: true
+  - io.arconia.rewrite.framework.opentelemetry.MigrateCaptureContentToArconia_0_32
 
   # OpenTelemetry AI Semantic Conventions - Rename Types
   - org.openrewrite.java.DeleteMethodArgument:
@@ -346,3 +320,44 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
       propertyKey: "arconia.observations.conventions.openinference.ai.hide-choices"
       comment: "Removed. It hid the choices of the completions API, which Spring AI doesn't use, so it had no effect. Use 'arconia.observations.conventions.openinference.ai.hide-output-messages' to hide the output messages of the chat completions API."
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.framework.opentelemetry.MigrateCaptureContentToArconia_0_32
+displayName: Migrate the `capture-content` property of the OpenTelemetry AI Semantic Conventions to Arconia 0.32
+description: Replace the `arconia.observations.conventions.opentelemetry.ai.capture-content` property of the releases before 0.32 with the `capture-message-content` and `inference-content-destination` properties. It applies only to modules depending on a release before 0.32, since Arconia 0.34 brings back a `capture-content` property with another meaning.
+tags:
+  - arconia
+  - opentelemetry
+preconditions:
+  - org.openrewrite.java.dependencies.search.ModuleHasDependency:
+      groupIdPattern: io.arconia
+      artifactIdPattern: "*"
+      version: "[0,0.32)"
+recipeList:
+  # 'capture-content=span-events' becomes the destination, and enables message capturing
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKeyIfValue:
+      oldPropertyKey: arconia.observations.conventions.opentelemetry.ai.capture-content
+      propertyValue: span-events
+      newPropertyKey: arconia.observations.conventions.opentelemetry.ai.inference-content-destination
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKeyIfValue:
+      oldPropertyKey: arconia.observations.conventions.opentelemetry.ai.capture-content
+      propertyValue: SPAN_EVENTS
+      newPropertyKey: arconia.observations.conventions.opentelemetry.ai.inference-content-destination
+  - io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty:
+      propertyKey: arconia.observations.conventions.opentelemetry.ai.capture-message-content
+      propertyValue: "true"
+      requiredPropertyKey: arconia.observations.conventions.opentelemetry.ai.inference-content-destination
+  # 'none' and 'span-attributes' become the message capturing switch ('span-attributes' is the default destination)
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: arconia.observations.conventions.opentelemetry.ai.capture-content
+      newPropertyKey: arconia.observations.conventions.opentelemetry.ai.capture-message-content
+  - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
+      propertyKey: arconia.observations.conventions.opentelemetry.ai.capture-message-content
+      oldPropertyValue: "(?i)^none$"
+      newPropertyValue: "false"
+      useRegex: true
+  - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
+      propertyKey: arconia.observations.conventions.opentelemetry.ai.capture-message-content
+      oldPropertyValue: "(?i)^span[-_]attributes$"
+      newPropertyValue: "true"
+      useRegex: true

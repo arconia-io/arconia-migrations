@@ -3,7 +3,7 @@
 
 // AUTO-GENERATED from the OpenRewrite recipe model. Do not edit by hand.
 
-The `rewrite-arconia` module publishes 65 recipes across 5 categories.
+The `rewrite-arconia` module publishes 69 recipes across 5 categories.
 
 [#family-framework]
 == framework
@@ -1185,7 +1185,7 @@ _Tags: arconia_
 * Change type (`org.openrewrite.java.ChangeType`)
 * Change Maven dependency exclusion (`org.openrewrite.maven.ChangeExclusion`)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
-* … and 25 more
+* … and 20 more
 ====
 
 *Example*
@@ -1246,7 +1246,7 @@ _Tags: arconia_
 ** Change type (`org.openrewrite.java.ChangeType`)
 ** Change Maven dependency exclusion (`org.openrewrite.maven.ChangeExclusion`)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
-** … and 25 more
+** … and 20 more
 * Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 * Change type (`org.openrewrite.java.ChangeType`)
 * Replace constant with another constant (`org.openrewrite.java.ReplaceConstantWithAnotherConstant`)
@@ -1336,7 +1336,7 @@ _Tags: arconia_
 *** Change type (`org.openrewrite.java.ChangeType`)
 *** Change Maven dependency exclusion (`org.openrewrite.maven.ChangeExclusion`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
-*** … and 25 more
+*** … and 20 more
 ** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 ** Change type (`org.openrewrite.java.ChangeType`)
 ** Replace constant with another constant (`org.openrewrite.java.ReplaceConstantWithAnotherConstant`)
@@ -1363,6 +1363,11 @@ _Tags: arconia_
 * xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_opentelemetry_RemoveArconiaOpenTelemetrySemanticConventionsDependency[Remove the Arconia OpenTelemetry Semantic Conventions dependency included in the starter] (`io.arconia.rewrite.framework.opentelemetry.RemoveArconiaOpenTelemetrySemanticConventionsDependency`)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_AddSpringBootProperty[Add a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty`)
 ** Remove a Gradle or Maven dependency (`org.openrewrite.java.dependencies.RemoveDependency`)
+* xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_opentelemetry_MoveOpenInferenceProjectNameToResourceAttribute[Set the OpenInference project as a resource attribute] (`io.arconia.rewrite.framework.opentelemetry.MoveOpenInferenceProjectNameToResourceAttribute`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
+* xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_opentelemetry_RemoveUnusedOpenInferenceProjectName[Remove the OpenInference project name property without the Arconia OpenTelemetry Spring Boot Starter] (`io.arconia.rewrite.framework.opentelemetry.RemoveUnusedOpenInferenceProjectName`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+* xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_opentelemetry_MigrateGenAiContentCaptureProperties[Migrate the content capture properties of the OpenTelemetry AI Semantic Conventions] (`io.arconia.rewrite.framework.opentelemetry.MigrateGenAiContentCaptureProperties`)
 * Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
 * Rename package name (`org.openrewrite.java.ChangePackage` ×5)
 ====
@@ -2076,6 +2081,23 @@ arconia.otel.exporter.otlp.compression=gzip
 management.observations.conventions=micrometer
 ----
 
+[#io_arconia_rewrite_framework_opentelemetry_MigrateCaptureContentToArconia_0_32]
+=== Migrate the `capture-content` property of the OpenTelemetry AI Semantic Conventions to Arconia 0.32
+`io.arconia.rewrite.framework.opentelemetry.MigrateCaptureContentToArconia_0_32`
+
+Replace the `arconia.observations.conventions.opentelemetry.ai.capture-content` property of the releases before 0.32 with the `capture-message-content` and `inference-content-destination` properties. It applies only to modules depending on a release before 0.32, since Arconia 0.34 brings back a `capture-content` property with another meaning.
+
+_Tags: arconia, opentelemetry_
+
+.Recipes applied
+[%collapsible]
+====
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKeyIfValue[Rename a Spring Boot configuration property key if its value matches] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKeyIfValue` ×2)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_AddSpringBootProperty[Add a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue` ×2)
+====
+
 [#io_arconia_rewrite_framework_opentelemetry_RemoveArconiaOpenTelemetrySemanticConventionsDependency]
 === Remove the Arconia OpenTelemetry Semantic Conventions dependency included in the starter
 `io.arconia.rewrite.framework.opentelemetry.RemoveArconiaOpenTelemetrySemanticConventionsDependency`
@@ -2090,6 +2112,77 @@ _Tags: arconia, opentelemetry_
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_AddSpringBootProperty[Add a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.AddSpringBootProperty`)
 * Remove a Gradle or Maven dependency (`org.openrewrite.java.dependencies.RemoveDependency`)
 ====
+
+[#io_arconia_rewrite_framework_opentelemetry_RemoveUnusedOpenInferenceProjectName]
+=== Remove the OpenInference project name property without the Arconia OpenTelemetry Spring Boot Starter
+`io.arconia.rewrite.framework.opentelemetry.RemoveUnusedOpenInferenceProjectName`
+
+Remove the `arconia.observations.conventions.openinference.ai.project-name` property, removed in 0.34, from the modules that don't use the Arconia OpenTelemetry Spring Boot Starter, where it never had an effect. With the Spring Boot OpenTelemetry support, the project is set with the `management.opentelemetry.resource-attributes.openinference.project.name` property.
+
+_Tags: openinference, arconia, opentelemetry_
+
+.Recipes applied
+[%collapsible]
+====
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+====
+
+[#io_arconia_rewrite_framework_opentelemetry_MoveOpenInferenceProjectNameToResourceAttribute]
+=== Set the OpenInference project as a resource attribute
+`io.arconia.rewrite.framework.opentelemetry.MoveOpenInferenceProjectNameToResourceAttribute`
+
+Replace the `arconia.observations.conventions.openinference.ai.project-name` property, removed in 0.34, with the `openinference.project.name` resource attribute of the Arconia OpenTelemetry Spring Boot Starter, which Phoenix reads to group the traces into projects.
+
+_Tags: openinference, arconia, opentelemetry_
+
+.Recipes applied
+[%collapsible]
+====
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
+====
+
+*Example*
+
+.Before
+[source,properties]
+----
+spring.application.name=demo
+arconia.observations.conventions.openinference.ai.project-name=my-app
+----
+
+.After
+[source,properties]
+----
+spring.application.name=demo
+arconia.otel.resource.attributes.openinference.project.name=my-app
+----
+
+*Recipes*
+
+[#io_arconia_rewrite_framework_opentelemetry_MigrateGenAiContentCaptureProperties]
+=== Migrate the content capture properties of the OpenTelemetry AI Semantic Conventions
+`io.arconia.rewrite.framework.opentelemetry.MigrateGenAiContentCaptureProperties`
+
+Replace the `capture-message-content`, `capture-tool-definitions`, `capture-tool-call-content`, and `inference-content-destination` properties, removed in Arconia 0.34, with the `capture-content` property, which lists where to record the content and turns capturing off when empty. The content is captured when the messages were, and the cases the new property can't express exactly are marked with a comment for manual review.
+
+*Example*
+
+.Before
+[source,properties]
+----
+spring.application.name=demo
+arconia.observations.conventions.opentelemetry.ai.capture-message-content=true
+arconia.observations.conventions.opentelemetry.ai.capture-tool-definitions=true
+arconia.observations.conventions.opentelemetry.ai.capture-tool-call-content=true
+arconia.observations.conventions.opentelemetry.ai.inference-content-destination=log-events
+----
+
+.After
+[source,properties]
+----
+spring.application.name=demo
+arconia.observations.conventions.opentelemetry.ai.capture-content=log-events
+----
 
 == Deprecated recipes
 

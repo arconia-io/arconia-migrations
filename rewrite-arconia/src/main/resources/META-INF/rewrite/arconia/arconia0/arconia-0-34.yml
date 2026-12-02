@@ -20,6 +20,13 @@ recipeList:
   - io.arconia.rewrite.framework.opentelemetry.KeepMicrometerConventionsInArconiaOpenTelemetry
   - io.arconia.rewrite.framework.opentelemetry.RemoveArconiaOpenTelemetrySemanticConventionsDependency
 
+  # Semantic Conventions - The OpenInference project is set as a resource attribute
+  - io.arconia.rewrite.framework.opentelemetry.MoveOpenInferenceProjectNameToResourceAttribute
+  - io.arconia.rewrite.framework.opentelemetry.RemoveUnusedOpenInferenceProjectName
+
+  # Semantic Conventions - Content capturing is configured with a single property listing the destinations
+  - io.arconia.rewrite.framework.opentelemetry.MigrateGenAiContentCaptureProperties
+
   # Semantic Conventions - Rename Modules
   - org.openrewrite.java.dependencies.ChangeDependency:
       oldGroupId: io.arconia

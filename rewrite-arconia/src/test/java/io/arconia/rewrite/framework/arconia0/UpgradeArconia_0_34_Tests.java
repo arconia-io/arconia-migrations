@@ -7,7 +7,11 @@ import org.openrewrite.java.JavaParser;
 import org.openrewrite.test.RecipeSpec;
 import org.openrewrite.test.RewriteTest;
 
+import static org.openrewrite.gradle.Assertions.buildGradle;
+import static org.openrewrite.gradle.toolingapi.Assertions.withToolingApi;
 import static org.openrewrite.java.Assertions.java;
+import static org.openrewrite.java.Assertions.mavenProject;
+import static org.openrewrite.properties.Assertions.properties;
 
 class UpgradeArconia_0_34_Tests implements RewriteTest {
 
@@ -67,6 +71,61 @@ class UpgradeArconia_0_34_Tests implements RewriteTest {
                         }
                         """)
         );
+    }
+
+    @Test
+    void aiConventionsContentCapturePropertiesMigrated() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.observations.conventions.opentelemetry.ai.capture-message-content=true
+                        arconia.observations.conventions.opentelemetry.ai.capture-tool-definitions=true
+                        arconia.observations.conventions.opentelemetry.ai.capture-tool-call-content=true
+                        arconia.observations.conventions.opentelemetry.ai.inference-content-destination=log-events
+                        """,
+                        """
+                        arconia.observations.conventions.opentelemetry.ai.capture-content=log-events
+                        """,
+                        s -> s.path("src/main/resources/application.properties"))
+        );
+    }
+
+    @Test
+    void aiConventionsCaptureContentOfReleasesBefore032Migrated() {
+        rewriteRun(
+                spec -> spec.beforeRecipe(withToolingApi()),
+                mavenProject("project",
+                        //language=groovy
+                        buildGradle(buildWithArconia("0.31.0"), s -> s.after(actual -> actual)),
+                        //language=properties
+                        properties(
+                                """
+                                arconia.observations.conventions.opentelemetry.ai.capture-content=span-events
+                                arconia.observations.conventions.opentelemetry.ai.capture-tool-definitions=true
+                                arconia.observations.conventions.opentelemetry.ai.capture-tool-call-content=true
+                                """,
+                                """
+                                arconia.observations.conventions.opentelemetry.ai.capture-content=span-events
+                                """,
+                                s -> s.path("src/main/resources/application.properties")))
+        );
+    }
+
+    private static String buildWithArconia(String version) {
+        return """
+                plugins {
+                    id 'java-library'
+                }
+
+                repositories {
+                    mavenCentral()
+                }
+
+                dependencies {
+                    implementation "io.arconia:arconia-opentelemetry-ai-semantic-conventions:%s"
+                }
+                """.formatted(version);
     }
 
 }
