@@ -55,3 +55,55 @@ recipeList:
       oldPackageName: io.arconia.observation.autoconfigure
       newPackageName: io.arconia.observation.ai.autoconfigure
       recursive: false
+
+  # OpenTelemetry - The retry backoff properties of the OTLP exporters are renamed
+  # The group is renamed first, which keeps the nesting in YAML files
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.exporter.otlp.retry.backoff-config"
+      newPropertyKey: "arconia.otel.exporter.otlp.retry.backoff"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.logs.exporter.otlp.retry.backoff-config"
+      newPropertyKey: "arconia.otel.logs.exporter.otlp.retry.backoff"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.metrics.exporter.otlp.retry.backoff-config"
+      newPropertyKey: "arconia.otel.metrics.exporter.otlp.retry.backoff"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.traces.exporter.otlp.retry.backoff-config"
+      newPropertyKey: "arconia.otel.traces.exporter.otlp.retry.backoff"
+  # Then each property, for the properties files
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.exporter.otlp.retry.backoff-config.first-backoff"
+      newPropertyKey: "arconia.otel.exporter.otlp.retry.backoff.first-backoff"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.exporter.otlp.retry.backoff-config.max-backoff"
+      newPropertyKey: "arconia.otel.exporter.otlp.retry.backoff.max-backoff"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.exporter.otlp.retry.backoff-config.multiplier"
+      newPropertyKey: "arconia.otel.exporter.otlp.retry.backoff.multiplier"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.logs.exporter.otlp.retry.backoff-config.first-backoff"
+      newPropertyKey: "arconia.otel.logs.exporter.otlp.retry.backoff.first-backoff"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.logs.exporter.otlp.retry.backoff-config.max-backoff"
+      newPropertyKey: "arconia.otel.logs.exporter.otlp.retry.backoff.max-backoff"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.logs.exporter.otlp.retry.backoff-config.multiplier"
+      newPropertyKey: "arconia.otel.logs.exporter.otlp.retry.backoff.multiplier"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.metrics.exporter.otlp.retry.backoff-config.first-backoff"
+      newPropertyKey: "arconia.otel.metrics.exporter.otlp.retry.backoff.first-backoff"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.metrics.exporter.otlp.retry.backoff-config.max-backoff"
+      newPropertyKey: "arconia.otel.metrics.exporter.otlp.retry.backoff.max-backoff"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.metrics.exporter.otlp.retry.backoff-config.multiplier"
+      newPropertyKey: "arconia.otel.metrics.exporter.otlp.retry.backoff.multiplier"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.traces.exporter.otlp.retry.backoff-config.first-backoff"
+      newPropertyKey: "arconia.otel.traces.exporter.otlp.retry.backoff.first-backoff"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.traces.exporter.otlp.retry.backoff-config.max-backoff"
+      newPropertyKey: "arconia.otel.traces.exporter.otlp.retry.backoff.max-backoff"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.traces.exporter.otlp.retry.backoff-config.multiplier"
+      newPropertyKey: "arconia.otel.traces.exporter.otlp.retry.backoff.multiplier"

@@ -12,6 +12,7 @@ import static org.openrewrite.gradle.toolingapi.Assertions.withToolingApi;
 import static org.openrewrite.java.Assertions.java;
 import static org.openrewrite.java.Assertions.mavenProject;
 import static org.openrewrite.properties.Assertions.properties;
+import static org.openrewrite.yaml.Assertions.yaml;
 
 class UpgradeArconia_0_34_Tests implements RewriteTest {
 
@@ -109,6 +110,58 @@ class UpgradeArconia_0_34_Tests implements RewriteTest {
                                 arconia.observations.conventions.opentelemetry.ai.capture-content=span-events
                                 """,
                                 s -> s.path("src/main/resources/application.properties")))
+        );
+    }
+
+    @Test
+    void otlpRetryBackoffPropertiesRenamed() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.otel.exporter.otlp.retry.max-attempts=3
+                        arconia.otel.exporter.otlp.retry.backoff-config.first-backoff=2s
+                        arconia.otel.exporter.otlp.retry.backoff-config.max-backoff=10s
+                        arconia.otel.exporter.otlp.retry.backoff-config.multiplier=2.0
+                        arconia.otel.logs.exporter.otlp.retry.backoff-config.first-backoff=3s
+                        arconia.otel.metrics.exporter.otlp.retry.backoff-config.max-backoff=20s
+                        arconia.otel.traces.exporter.otlp.retry.backoff-config.multiplier=3.0
+                        """,
+                        """
+                        arconia.otel.exporter.otlp.retry.max-attempts=3
+                        arconia.otel.exporter.otlp.retry.backoff.first-backoff=2s
+                        arconia.otel.exporter.otlp.retry.backoff.max-backoff=10s
+                        arconia.otel.exporter.otlp.retry.backoff.multiplier=2.0
+                        arconia.otel.logs.exporter.otlp.retry.backoff.first-backoff=3s
+                        arconia.otel.metrics.exporter.otlp.retry.backoff.max-backoff=20s
+                        arconia.otel.traces.exporter.otlp.retry.backoff.multiplier=3.0
+                        """,
+                        s -> s.path("src/main/resources/application.properties")),
+                //language=yaml
+                yaml(
+                        """
+                        arconia:
+                          otel:
+                            exporter:
+                              otlp:
+                                retry:
+                                  max-attempts: 3
+                                  backoff-config:
+                                    first-backoff: 2s
+                                    max-backoff: 10s
+                        """,
+                        """
+                        arconia:
+                          otel:
+                            exporter:
+                              otlp:
+                                retry:
+                                  max-attempts: 3
+                                  backoff:
+                                    first-backoff: 2s
+                                    max-backoff: 10s
+                        """,
+                        s -> s.path("src/main/resources/application.yml"))
         );
     }
 
