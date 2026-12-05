@@ -20,7 +20,7 @@ initscript {
         gradlePluginPortal()
     }
     dependencies {
-        classpath("org.openrewrite:plugin:latest.release")
+        classpath("org.openrewrite:plugin:7.39.0")
     }
 }
 
@@ -61,7 +61,7 @@ Maven::
 +
 [source,shell,subs="attributes+"]
 ----
-./mvnw -U org.openrewrite.maven:rewrite-maven-plugin:run \
+./mvnw -U org.openrewrite.maven:rewrite-maven-plugin:6.46.1:run \
   -Drewrite.recipeArtifactCoordinates=io.arconia.migrations:{rewrite-module}:LATEST \
   -Drewrite.activeRecipes={recipe-id}
 ----
