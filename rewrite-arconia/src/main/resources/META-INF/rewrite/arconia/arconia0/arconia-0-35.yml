@@ -85,6 +85,24 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
       propertyKey: "arconia.dev.services.redis.ssl.enabled"
       comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+
+  # Testcontainers - Langfuse default credentials are no longer public constants
+  - org.openrewrite.java.ReplaceConstant:
+      owningType: io.arconia.testcontainers.langfuse.LangfuseContainer
+      constantName: DEFAULT_PUBLIC_KEY
+      literalValue: '"pk-lf-arconia"'
+  - org.openrewrite.java.ReplaceConstant:
+      owningType: io.arconia.testcontainers.langfuse.LangfuseContainer
+      constantName: DEFAULT_SECRET_KEY
+      literalValue: '"sk-lf-arconia"'
+  - org.openrewrite.java.ReplaceConstant:
+      owningType: io.arconia.testcontainers.langfuse.LangfuseContainer
+      constantName: DEFAULT_USER_EMAIL
+      literalValue: '"arconia@example.com"'
+  - org.openrewrite.java.ReplaceConstant:
+      owningType: io.arconia.testcontainers.langfuse.LangfuseContainer
+      constantName: DEFAULT_USER_PASSWORD
+      literalValue: '"password"'
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.framework.bootstrap.MigrateBootstrapProfilesToArconia_0_35

@@ -1475,6 +1475,7 @@ _Tags: arconia_
 ** Change property key (`org.openrewrite.properties.ChangePropertyKey` ×2)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×16)
+* Replace constant with literal value (`org.openrewrite.java.ReplaceConstant` ×4)
 ====
 
 *Example*
