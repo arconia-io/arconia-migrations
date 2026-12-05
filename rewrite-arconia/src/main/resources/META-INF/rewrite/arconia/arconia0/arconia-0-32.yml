@@ -17,11 +17,8 @@ recipeList:
       newVersion: 0.32.x
 
   # Core - Rename Modules
-  - org.openrewrite.java.dependencies.ChangeDependency:
-      oldGroupId: io.arconia
-      oldArtifactId: arconia-core
-      newGroupId: io.arconia
-      newArtifactId: arconia-core-annotations
+  # arconia-core keeps its name: it was arconia-core-annotations from 0.32 to 0.34,
+  # and renaming it here would make UpgradeArconia_0_35 rename it back and forth.
   - org.openrewrite.java.dependencies.ChangeDependency:
       oldGroupId: io.arconia
       oldArtifactId: arconia-spring-boot

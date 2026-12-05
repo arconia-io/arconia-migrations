@@ -422,7 +422,7 @@ class UpgradeArconia_0_32_Tests implements RewriteTest {
                         }
 
                         dependencies {
-                            implementation "io.arconia:arconia-core-annotations"
+                            implementation "io.arconia:arconia-core"
                             implementation "io.arconia:arconia-core-bootstrap"
                         }
                         """

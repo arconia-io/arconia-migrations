@@ -16,6 +16,13 @@ recipeList:
       artifactId: "*"
       newVersion: 0.35.x
 
+  # Core - Rename Modules
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.arconia
+      oldArtifactId: arconia-core-annotations
+      newGroupId: io.arconia
+      newArtifactId: arconia-core
+
   # Dev Services - Switches use the <feature>.enabled form
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: "arconia.dev.services.docling.ui-enabled"

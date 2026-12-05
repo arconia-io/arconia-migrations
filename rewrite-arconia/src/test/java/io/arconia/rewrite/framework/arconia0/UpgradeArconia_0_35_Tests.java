@@ -5,6 +5,8 @@ import org.openrewrite.DocumentExample;
 import org.openrewrite.test.RecipeSpec;
 import org.openrewrite.test.RewriteTest;
 
+import static org.openrewrite.gradle.Assertions.buildGradle;
+import static org.openrewrite.gradle.toolingapi.Assertions.withToolingApi;
 import static org.openrewrite.properties.Assertions.properties;
 import static org.openrewrite.yaml.Assertions.yaml;
 
@@ -78,6 +80,67 @@ class UpgradeArconia_0_35_Tests implements RewriteTest {
                                   enabled: false
                         """,
                         s -> s.path("src/main/resources/application.yml"))
+        );
+    }
+
+    @Test
+    void coreModuleRenamed() {
+        rewriteRun(
+                spec -> spec.beforeRecipe(withToolingApi()),
+                //language=groovy
+                buildGradle(
+                        """
+                        plugins {
+                            id 'java-library'
+                        }
+
+                        repositories {
+                            mavenCentral()
+                        }
+
+                        dependencies {
+                            implementation "io.arconia:arconia-core-annotations"
+                            implementation "io.arconia:arconia-core-bootstrap"
+                        }
+                        """,
+                        """
+                        plugins {
+                            id 'java-library'
+                        }
+
+                        repositories {
+                            mavenCentral()
+                        }
+
+                        dependencies {
+                            implementation "io.arconia:arconia-core"
+                            implementation "io.arconia:arconia-core-bootstrap"
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void coreModuleFromBefore032KeepsItsName() {
+        rewriteRun(
+                spec -> spec.beforeRecipe(withToolingApi()),
+                //language=groovy
+                buildGradle(
+                        """
+                        plugins {
+                            id 'java-library'
+                        }
+
+                        repositories {
+                            mavenCentral()
+                        }
+
+                        dependencies {
+                            implementation "io.arconia:arconia-core"
+                        }
+                        """
+                )
         );
     }
 
