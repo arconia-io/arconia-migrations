@@ -1,0 +1,25 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.framework.UpgradeArconia_0_35
+displayName: Migrate to Arconia 0.35
+description: Migrate a Spring Boot application to the latest Arconia 0.35.x release.
+tags:
+  - arconia
+preconditions:
+  - org.openrewrite.Singleton
+recipeList:
+  - io.arconia.rewrite.framework.UpgradeArconia_0_34
+
+  # Dependency Versions
+  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
+      groupId: io.arconia
+      artifactId: "*"
+      newVersion: 0.35.x
+
+  # Dev Services - Switches use the <feature>.enabled form
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.dev.services.docling.ui-enabled"
+      newPropertyKey: "arconia.dev.services.docling.ui.enabled"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.dev.services.ollama.openai-compatibility"
+      newPropertyKey: "arconia.dev.services.ollama.openai-compatibility.enabled"
