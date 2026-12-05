@@ -84,6 +84,66 @@ class UpgradeArconia_0_35_Tests implements RewriteTest {
     }
 
     @Test
+    void devServicesSslPropertiesCommentedOut() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.dev.services.redis.ssl.enabled=true
+                        arconia.dev.services.redis.ssl.pem.keystore.certificate=classpath:certs/redis.crt
+                        spring.application.name=demo
+                        """,
+                        """
+                        # Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation.
+                        # arconia.dev.services.redis.ssl.enabled=true
+                        arconia.dev.services.redis.ssl.pem.keystore.certificate=classpath:certs/redis.crt
+                        spring.application.name=demo
+                        """,
+                        s -> s.path("src/main/resources/application.properties")),
+                //language=yaml
+                yaml(
+                        """
+                        arconia:
+                          dev:
+                            services:
+                              kafka:
+                                port: 9092
+                                ssl:
+                                  enabled: true
+                                  pem:
+                                    keystore:
+                                      certificate: "classpath:certs/kafka.crt"
+                        """,
+                        """
+                        arconia:
+                          dev:
+                            services:
+                              kafka:
+                                port: 9092
+                                # Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation.
+                                # ssl:
+                                #   enabled: true
+                                #   pem:
+                                #     keystore:
+                                #       certificate: "classpath:certs/kafka.crt"
+                        """,
+                        s -> s.path("src/main/resources/application.yml")),
+                //language=yaml
+                yaml(
+                        """
+                        spring.application.name: demo
+                        arconia.dev.services.mongodb.ssl.enabled: true
+                        """,
+                        """
+                        spring.application.name: demo
+                        # Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation.
+                        # arconia.dev.services.mongodb.ssl.enabled: true
+                        """,
+                        s -> s.path("src/main/resources/application-dev.yml"))
+        );
+    }
+
+    @Test
     void bootstrapProfilesPropertiesRenamed() {
         rewriteRun(
                 //language=properties

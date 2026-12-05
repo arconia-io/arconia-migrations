@@ -33,6 +33,58 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: "arconia.dev.services.ollama.openai-compatibility"
       newPropertyKey: "arconia.dev.services.ollama.openai-compatibility.enabled"
+
+  # Dev Services - Removed Properties (SSL support)
+  # The 'ssl' entry comments out a nested YAML block with all its keys, while the 'ssl.enabled'
+  # entry covers the properties format and flat YAML keys, where keys are only matched exactly.
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.elasticsearch.ssl"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.elasticsearch.ssl.enabled"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.kafka.ssl"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.kafka.ssl.enabled"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.lgtm.ssl"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.lgtm.ssl.enabled"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.mongodb.ssl"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.mongodb.ssl.enabled"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.otel-collector.ssl"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.otel-collector.ssl.enabled"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.phoenix.ssl"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.phoenix.ssl.enabled"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.rabbitmq.ssl"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.rabbitmq.ssl.enabled"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.redis.ssl"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.redis.ssl.enabled"
+      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.framework.bootstrap.MigrateBootstrapProfilesToArconia_0_35
