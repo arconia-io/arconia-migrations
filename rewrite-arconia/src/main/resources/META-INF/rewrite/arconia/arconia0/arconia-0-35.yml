@@ -23,6 +23,9 @@ recipeList:
       newGroupId: io.arconia
       newArtifactId: arconia-core
 
+  # Core - Profiles properties share the arconia.bootstrap.profiles prefix
+  - io.arconia.rewrite.framework.bootstrap.MigrateBootstrapProfilesToArconia_0_35
+
   # Dev Services - Switches use the <feature>.enabled form
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: "arconia.dev.services.docling.ui-enabled"
@@ -30,3 +33,24 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: "arconia.dev.services.ollama.openai-compatibility"
       newPropertyKey: "arconia.dev.services.ollama.openai-compatibility.enabled"
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.framework.bootstrap.MigrateBootstrapProfilesToArconia_0_35
+displayName: Migrate the bootstrap mode profiles properties to Arconia 0.35
+description: Rename the `arconia.dev.profiles` and `arconia.test.profiles` properties to `arconia.bootstrap.profiles.dev` and `arconia.bootstrap.profiles.test` in the `META-INF/arconia-bootstrap.properties` file, including their indexed list form.
+tags:
+  - arconia
+preconditions:
+  - org.openrewrite.FindSourceFiles:
+      filePattern: "**/META-INF/arconia-bootstrap.properties"
+recipeList:
+  - org.openrewrite.properties.ChangePropertyKey:
+      oldPropertyKey: 'arconia\.dev\.profiles(\[\d+\])?'
+      newPropertyKey: 'arconia.bootstrap.profiles.dev$1'
+      relaxedBinding: false
+      regex: true
+  - org.openrewrite.properties.ChangePropertyKey:
+      oldPropertyKey: 'arconia\.test\.profiles(\[\d+\])?'
+      newPropertyKey: 'arconia.bootstrap.profiles.test$1'
+      relaxedBinding: false
+      regex: true

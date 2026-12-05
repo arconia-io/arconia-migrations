@@ -84,6 +84,79 @@ class UpgradeArconia_0_35_Tests implements RewriteTest {
     }
 
     @Test
+    void bootstrapProfilesPropertiesRenamed() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.bootstrap.profiles.enabled=true
+                        arconia.dev.profiles=local
+                        arconia.test.profiles=integration,slow
+                        """,
+                        """
+                        arconia.bootstrap.profiles.enabled=true
+                        arconia.bootstrap.profiles.dev=local
+                        arconia.bootstrap.profiles.test=integration,slow
+                        """,
+                        s -> s.path("src/main/resources/META-INF/arconia-bootstrap.properties"))
+        );
+    }
+
+    @Test
+    void bootstrapProfilesPropertiesInIndexedFormRenamed() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.dev.profiles[0]=local
+                        arconia.dev.profiles[1]=debug
+                        arconia.test.profiles[0]=integration
+                        """,
+                        """
+                        arconia.bootstrap.profiles.dev[0]=local
+                        arconia.bootstrap.profiles.dev[1]=debug
+                        arconia.bootstrap.profiles.test[0]=integration
+                        """,
+                        s -> s.path("src/test/resources/META-INF/arconia-bootstrap.properties"))
+        );
+    }
+
+    @Test
+    void bootstrapProfilesPropertiesInOtherFilesLeftAsIs() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.dev.profiles=local
+                        """,
+                        s -> s.path("src/main/resources/META-INF/other.properties"))
+        );
+    }
+
+    @Test
+    void bootstrapProfilesPropertiesFromApplicationConfigurationMovedAndRenamed() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.dev.profiles=local
+                        spring.application.name=demo
+                        """,
+                        """
+                        spring.application.name=demo
+                        """,
+                        s -> s.path("src/main/resources/application.properties")),
+                //language=properties
+                properties(
+                        null,
+                        """
+                        arconia.bootstrap.profiles.dev=local
+                        """,
+                        s -> s.path("src/main/resources/META-INF/arconia-bootstrap.properties"))
+        );
+    }
+
+    @Test
     void coreModuleRenamed() {
         rewriteRun(
                 spec -> spec.beforeRecipe(withToolingApi()),
