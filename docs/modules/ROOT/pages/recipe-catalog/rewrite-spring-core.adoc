@@ -304,6 +304,11 @@ _Example:_ `arconia.test.profiles`
 Defaults to standard `application.yml`, `application.yaml`, and `application.properties` files (including profile-specific variants).
 Multiple patterns are OR-ed together.
 
+| `includeSubProperties`
+| Boolean
+| no
+| Whether to also rename the properties nested under the property key, such as `<key>.name` and `<key>[0]`, to move a whole group of properties to a new prefix. Defaults to `false`, so that only the property key itself is renamed. The nested properties are matched exactly, without relaxed binding.
+
 |===
 
 *Example*

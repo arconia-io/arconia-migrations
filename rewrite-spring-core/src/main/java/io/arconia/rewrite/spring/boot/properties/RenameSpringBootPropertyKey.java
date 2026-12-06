@@ -2,6 +2,7 @@ package io.arconia.rewrite.spring.boot.properties;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.regex.Pattern;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 
@@ -53,12 +54,24 @@ public class RenameSpringBootPropertyKey extends Recipe {
     @Nullable
     private final List<String> pathExpressions;
 
+    @Option(displayName = "Include sub-properties",
+            description = """
+                    Whether to also rename the properties nested under the property key, such as `<key>.name` and `<key>[0]`, \
+                    to move a whole group of properties to a new prefix. Defaults to `false`, so that only the property key \
+                    itself is renamed. The nested properties are matched exactly, without relaxed binding.
+                    """,
+            required = false)
+    @Nullable
+    private final Boolean includeSubProperties;
+
     @JsonCreator
-    public RenameSpringBootPropertyKey(String oldPropertyKey, String newPropertyKey, @Nullable Boolean relaxedBinding, @Nullable List<String> pathExpressions) {
+    public RenameSpringBootPropertyKey(String oldPropertyKey, String newPropertyKey, @Nullable Boolean relaxedBinding,
+            @Nullable List<String> pathExpressions, @Nullable Boolean includeSubProperties) {
         this.oldPropertyKey = oldPropertyKey;
         this.newPropertyKey = newPropertyKey;
         this.relaxedBinding = relaxedBinding;
         this.pathExpressions = pathExpressions;
+        this.includeSubProperties = includeSubProperties;
     }
 
     @Override
@@ -75,7 +88,8 @@ public class RenameSpringBootPropertyKey extends Recipe {
     public TreeVisitor<?, ExecutionContext> getVisitor() {
         return Preconditions.check(
                 new FindSpringBootConfigFiles(pathExpressions).getVisitor(),
-                new RenameSpringBootPropertyKeyVisitor(oldPropertyKey, newPropertyKey, relaxedBinding));
+                new RenameSpringBootPropertyKeyVisitor(oldPropertyKey, newPropertyKey, relaxedBinding,
+                        Boolean.TRUE.equals(includeSubProperties)));
     }
 
     private static class RenameSpringBootPropertyKeyVisitor extends TreeVisitor<Tree, ExecutionContext> {
@@ -84,11 +98,14 @@ public class RenameSpringBootPropertyKey extends Recipe {
         private final String newPropertyKey;
         @Nullable
         private final Boolean relaxedBinding;
+        private final boolean includeSubProperties;
 
-        public RenameSpringBootPropertyKeyVisitor(String oldPropertyKey, String newPropertyKey, @Nullable Boolean relaxedBinding) {
+        public RenameSpringBootPropertyKeyVisitor(String oldPropertyKey, String newPropertyKey, @Nullable Boolean relaxedBinding,
+                boolean includeSubProperties) {
             this.oldPropertyKey = oldPropertyKey;
             this.newPropertyKey = newPropertyKey;
             this.relaxedBinding = relaxedBinding;
+            this.includeSubProperties = includeSubProperties;
         }
 
         @Override
@@ -113,7 +130,18 @@ public class RenameSpringBootPropertyKey extends Recipe {
         private TreeVisitor<?, ExecutionContext> getPropertiesVisitor() {
             Recipe propertiesRecipe = new org.openrewrite.properties.ChangePropertyKey(
                     oldPropertyKey, newPropertyKey, !Boolean.FALSE.equals(relaxedBinding), false);
-            return propertiesRecipe.getVisitor();
+            if (!includeSubProperties) {
+                return propertiesRecipe.getVisitor();
+            }
+            // The key itself keeps relaxed binding, the nested properties are matched exactly.
+            Recipe subPropertiesRecipe = new org.openrewrite.properties.ChangePropertyKey(
+                    Pattern.quote(oldPropertyKey) + "([.\\[].+)", newPropertyKey + "$1", false, true);
+            return new TreeVisitor<Tree, ExecutionContext>() {
+                @Override
+                public @Nullable Tree visit(@Nullable Tree tree, ExecutionContext ctx) {
+                    return subPropertiesRecipe.getVisitor().visit(propertiesRecipe.getVisitor().visit(tree, ctx), ctx);
+                }
+            };
         }
 
     }
@@ -123,12 +151,12 @@ public class RenameSpringBootPropertyKey extends Recipe {
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         RenameSpringBootPropertyKey that = (RenameSpringBootPropertyKey) o;
-        return Objects.equals(oldPropertyKey, that.oldPropertyKey) && Objects.equals(newPropertyKey, that.newPropertyKey) && Objects.equals(relaxedBinding, that.relaxedBinding) && Objects.equals(pathExpressions, that.pathExpressions);
+        return Objects.equals(oldPropertyKey, that.oldPropertyKey) && Objects.equals(newPropertyKey, that.newPropertyKey) && Objects.equals(relaxedBinding, that.relaxedBinding) && Objects.equals(pathExpressions, that.pathExpressions) && Objects.equals(includeSubProperties, that.includeSubProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), oldPropertyKey, newPropertyKey, relaxedBinding, pathExpressions);
+        return Objects.hash(super.hashCode(), oldPropertyKey, newPropertyKey, relaxedBinding, pathExpressions, includeSubProperties);
     }
 
     @Override
@@ -138,6 +166,7 @@ public class RenameSpringBootPropertyKey extends Recipe {
                 ", newPropertyKey='" + newPropertyKey + '\'' +
                 ", relaxedBinding=" + relaxedBinding +
                 ", pathExpressions=" + pathExpressions +
+                ", includeSubProperties=" + includeSubProperties +
                 '}';
     }
 

@@ -103,6 +103,7 @@ recipeDependencies {
     testParserClasspath "io.arconia:arconia-opentelemetry-ai-semantic-conventions:0.33.+"
     testParserClasspath "io.arconia:arconia-opentelemetry-semantic-conventions:0.33.+"
 
+    testParserClasspath "io.arconia:arconia-dev-services-floci:0.34.+"
     testParserClasspath "io.arconia:arconia-testcontainers-langfuse:0.34.+"
 
     testParserClasspath "org.springframework.boot:spring-boot-actuator-autoconfigure:3.5.+"

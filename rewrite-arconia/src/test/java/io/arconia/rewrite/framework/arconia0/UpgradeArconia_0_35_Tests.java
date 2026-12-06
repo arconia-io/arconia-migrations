@@ -1,5 +1,6 @@
 package io.arconia.rewrite.framework.arconia0;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.openrewrite.DocumentExample;
 import org.openrewrite.InMemoryExecutionContext;
@@ -306,6 +307,131 @@ class UpgradeArconia_0_35_Tests implements RewriteTest {
                         }
                         """
                 )
+        );
+    }
+
+    @Test
+    @Disabled("Needs arconia-dev-services-floci-aws on Maven Central: the recipe resolves the new artifact. Enable once 0.35.0 is released.")
+    void flociModuleRenamed() {
+        rewriteRun(
+                spec -> spec.beforeRecipe(withToolingApi()),
+                //language=groovy
+                buildGradle(
+                        """
+                        plugins {
+                            id 'java-library'
+                        }
+
+                        repositories {
+                            mavenCentral()
+                        }
+
+                        dependencies {
+                            implementation "io.arconia:arconia-dev-services-floci"
+                        }
+                        """,
+                        """
+                        plugins {
+                            id 'java-library'
+                        }
+
+                        repositories {
+                            mavenCentral()
+                        }
+
+                        dependencies {
+                            implementation "io.arconia:arconia-dev-services-floci-aws"
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void flociTypesMoved() {
+        rewriteRun(
+                spec -> spec.parser(JavaParser.fromJavaVersion()
+                        .classpathFromResources(new InMemoryExecutionContext(), "arconia-dev-services-floci-0.34")),
+                //language=java
+                java(
+                        """
+                        import io.arconia.dev.services.floci.FlociDevServicesAutoConfiguration;
+                        import io.arconia.dev.services.floci.FlociDevServicesProperties;
+
+                        class Demo {
+                            Class<?> autoConfiguration = FlociDevServicesAutoConfiguration.class;
+                            String prefix = FlociDevServicesProperties.CONFIG_PREFIX;
+                        }
+                        """,
+                        """
+                        import io.arconia.dev.services.floci.aws.FlociAwsDevServicesAutoConfiguration;
+                        import io.arconia.dev.services.floci.aws.FlociAwsDevServicesProperties;
+
+                        class Demo {
+                            Class<?> autoConfiguration = FlociAwsDevServicesAutoConfiguration.class;
+                            String prefix = FlociAwsDevServicesProperties.CONFIG_PREFIX;
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void flociPropertiesMoved() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.dev.services.floci.enabled=true
+                        arconia.dev.services.floci.image-name=floci/floci:2.6.0
+                        arconia.dev.services.floci.environment.FLOCI_SERVICES_UI_PORT=4501
+                        arconia.dev.services.floci.resources[0].source-path=classpath:seed.sh
+                        arconia.dev.services.floci-aws.port=4566
+                        spring.application.name=demo
+                        """,
+                        """
+                        arconia.dev.services.floci-aws.enabled=true
+                        arconia.dev.services.floci-aws.image-name=floci/floci:2.6.0
+                        arconia.dev.services.floci-aws.environment.FLOCI_SERVICES_UI_PORT=4501
+                        arconia.dev.services.floci-aws.resources[0].source-path=classpath:seed.sh
+                        arconia.dev.services.floci-aws.port=4566
+                        spring.application.name=demo
+                        """,
+                        s -> s.path("src/main/resources/application.properties")),
+                //language=yaml
+                yaml(
+                        """
+                        arconia:
+                          dev:
+                            services:
+                              floci:
+                                image-name: floci/floci:2.6.0
+                                environment:
+                                  FLOCI_SERVICES_UI_PORT: 4501
+                              langfuse:
+                                floci-image-name: floci/floci:2.6.0
+                        """,
+                        """
+                        arconia:
+                          dev:
+                            services:
+                              floci-aws:
+                                image-name: floci/floci:2.6.0
+                                environment:
+                                  FLOCI_SERVICES_UI_PORT: 4501
+                              langfuse:
+                                floci-image-name: floci/floci:2.6.0
+                        """,
+                        s -> s.path("src/main/resources/application.yml")),
+                //language=yaml
+                yaml(
+                        """
+                        arconia.dev.services.floci.reuse-strategy: framework
+                        """,
+                        """
+                        arconia.dev.services.floci-aws.reuse-strategy: framework
+                        """,
+                        s -> s.path("src/main/resources/application-dev.yml"))
         );
     }
 

@@ -34,6 +34,23 @@ recipeList:
       oldPropertyKey: "arconia.dev.services.ollama.openai-compatibility"
       newPropertyKey: "arconia.dev.services.ollama.openai-compatibility.enabled"
 
+  # Dev Services - Floci is now Floci AWS
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.arconia
+      oldArtifactId: arconia-dev-services-floci
+      newGroupId: io.arconia
+      newArtifactId: arconia-dev-services-floci-aws
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.arconia.dev.services.floci.FlociDevServicesAutoConfiguration
+      newFullyQualifiedTypeName: io.arconia.dev.services.floci.aws.FlociAwsDevServicesAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.arconia.dev.services.floci.FlociDevServicesProperties
+      newFullyQualifiedTypeName: io.arconia.dev.services.floci.aws.FlociAwsDevServicesProperties
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.dev.services.floci"
+      newPropertyKey: "arconia.dev.services.floci-aws"
+      includeSubProperties: true
+
   # Dev Services - Removed Properties (SSL support)
   # The 'ssl' entry comments out a nested YAML block with all its keys, while the 'ssl.enabled'
   # entry covers the properties format and flat YAML keys, where keys are only matched exactly.
@@ -110,17 +127,16 @@ displayName: Migrate the bootstrap mode profiles properties to Arconia 0.35
 description: Rename the `arconia.dev.profiles` and `arconia.test.profiles` properties to `arconia.bootstrap.profiles.dev` and `arconia.bootstrap.profiles.test` in the `META-INF/arconia-bootstrap.properties` file, including their indexed list form.
 tags:
   - arconia
-preconditions:
-  - org.openrewrite.FindSourceFiles:
-      filePattern: "**/META-INF/arconia-bootstrap.properties"
 recipeList:
-  - org.openrewrite.properties.ChangePropertyKey:
-      oldPropertyKey: 'arconia\.dev\.profiles(\[\d+\])?'
-      newPropertyKey: 'arconia.bootstrap.profiles.dev$1'
-      relaxedBinding: false
-      regex: true
-  - org.openrewrite.properties.ChangePropertyKey:
-      oldPropertyKey: 'arconia\.test\.profiles(\[\d+\])?'
-      newPropertyKey: 'arconia.bootstrap.profiles.test$1'
-      relaxedBinding: false
-      regex: true
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: arconia.dev.profiles
+      newPropertyKey: arconia.bootstrap.profiles.dev
+      includeSubProperties: true
+      pathExpressions:
+        - "**/META-INF/arconia-bootstrap.properties"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: arconia.test.profiles
+      newPropertyKey: arconia.bootstrap.profiles.test
+      includeSubProperties: true
+      pathExpressions:
+        - "**/META-INF/arconia-bootstrap.properties"

@@ -166,20 +166,14 @@ recipeList:
       newVersion: 0.1.x
 
   # Configuration Properties. The legacy prefixes still bind in Stubborn Contract with a warning.
-  - org.openrewrite.properties.ChangePropertyKey:
-      oldPropertyKey: spring\.cloud\.contract\.stubrunner\.(.+)
-      newPropertyKey: stubborn.contract.stubrunner.$1
-      regex: true
-  - org.openrewrite.yaml.ChangePropertyKey:
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: spring.cloud.contract.stubrunner
       newPropertyKey: stubborn.contract.stubrunner
-  - org.openrewrite.properties.ChangePropertyKey:
-      oldPropertyKey: spring\.cloud\.contract\.verifier\.(.+)
-      newPropertyKey: stubborn.contract.verifier.$1
-      regex: true
-  - org.openrewrite.yaml.ChangePropertyKey:
+      includeSubProperties: true
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: spring.cloud.contract.verifier
       newPropertyKey: stubborn.contract.verifier
+      includeSubProperties: true
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

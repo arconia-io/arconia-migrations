@@ -8554,10 +8554,7 @@ _Tags: spring, boot_
 *** Upgrade Maven plugin version (`org.openrewrite.maven.UpgradePluginVersion`)
 *** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
 *** Change a Gradle plugin (`org.openrewrite.gradle.plugins.ChangePlugin`)
-*** Change property key (`org.openrewrite.properties.ChangePropertyKey`)
-*** Change property key (`org.openrewrite.yaml.ChangePropertyKey`)
-*** Change property key (`org.openrewrite.properties.ChangePropertyKey`)
-*** Change property key (`org.openrewrite.yaml.ChangePropertyKey`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UpgradeSpringAi_2_1[Migrate to Spring AI 2.1] (`io.arconia.rewrite.spring.ai2.UpgradeSpringAi_2_1`)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UpgradeSpringAiProperties_2_1[Migrate Spring AI properties to 2.1] (`io.arconia.rewrite.spring.ai2.UpgradeSpringAiProperties_2_1`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UpgradeSpringAiPropertiesGenerated_2_1[Migrate Spring AI properties to 2.1 (generated)] (`io.arconia.rewrite.spring.ai2.UpgradeSpringAiPropertiesGenerated_2_1`)
@@ -9094,10 +9091,7 @@ Migrate from Spring Cloud Contract, which was archived and is no longer part of 
 * Upgrade Maven plugin version (`org.openrewrite.maven.UpgradePluginVersion`)
 * Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
 * Change a Gradle plugin (`org.openrewrite.gradle.plugins.ChangePlugin`)
-* Change property key (`org.openrewrite.properties.ChangePropertyKey`)
-* Change property key (`org.openrewrite.yaml.ChangePropertyKey`)
-* Change property key (`org.openrewrite.properties.ChangePropertyKey`)
-* Change property key (`org.openrewrite.yaml.ChangePropertyKey`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
 ====
 
 [#io_arconia_rewrite_spring_cloud2026_MigrateSpringCloudGateway_5_1]
@@ -9223,10 +9217,7 @@ _Tags: spring, cloud_
 ** Upgrade Maven plugin version (`org.openrewrite.maven.UpgradePluginVersion`)
 ** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
 ** Change a Gradle plugin (`org.openrewrite.gradle.plugins.ChangePlugin`)
-** Change property key (`org.openrewrite.properties.ChangePropertyKey`)
-** Change property key (`org.openrewrite.yaml.ChangePropertyKey`)
-** Change property key (`org.openrewrite.properties.ChangePropertyKey`)
-** Change property key (`org.openrewrite.yaml.ChangePropertyKey`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
 ====
 
 *Example*
