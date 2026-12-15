@@ -51,6 +51,17 @@ recipeList:
       newPropertyKey: "arconia.dev.services.floci-aws"
       includeSubProperties: true
 
+  # Docling - The document reader follows the naming of the other Docling modules
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.arconia
+      oldArtifactId: arconia-ai-docling-document-reader
+      newGroupId: io.arconia
+      newArtifactId: arconia-docling-document-reader
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: io.arconia.ai.document.docling
+      newPackageName: io.arconia.docling.document.reader
+      recursive: false
+
   # Dev Services - Removed Properties (SSL support)
   # The 'ssl' entry comments out a nested YAML block with all its keys, while the 'ssl.enabled'
   # entry covers the properties format and flat YAML keys, where keys are only matched exactly.

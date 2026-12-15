@@ -348,6 +348,72 @@ class UpgradeArconia_0_35_Tests implements RewriteTest {
     }
 
     @Test
+    @Disabled("Needs arconia-docling-document-reader on Maven Central: the recipe resolves the new artifact. Enable once 0.35.0 is released.")
+    void doclingDocumentReaderModuleRenamed() {
+        rewriteRun(
+                spec -> spec.beforeRecipe(withToolingApi()),
+                //language=groovy
+                buildGradle(
+                        """
+                        plugins {
+                            id 'java-library'
+                        }
+
+                        repositories {
+                            mavenCentral()
+                        }
+
+                        dependencies {
+                            implementation "io.arconia:arconia-ai-docling-document-reader"
+                        }
+                        """,
+                        """
+                        plugins {
+                            id 'java-library'
+                        }
+
+                        repositories {
+                            mavenCentral()
+                        }
+
+                        dependencies {
+                            implementation "io.arconia:arconia-docling-document-reader"
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void doclingDocumentReaderTypesMoved() {
+        rewriteRun(
+                spec -> spec.parser(JavaParser.fromJavaVersion()
+                        .classpathFromResources(new InMemoryExecutionContext(), "arconia-ai-docling-document-reader-0.32")),
+                //language=java
+                java(
+                        """
+                        import io.arconia.ai.document.docling.DoclingDocumentParser;
+                        import io.arconia.ai.document.docling.DoclingDocumentReader;
+
+                        class Demo {
+                            DoclingDocumentReader reader;
+                            DoclingDocumentParser parser;
+                        }
+                        """,
+                        """
+                        import io.arconia.docling.document.reader.DoclingDocumentParser;
+                        import io.arconia.docling.document.reader.DoclingDocumentReader;
+
+                        class Demo {
+                            DoclingDocumentReader reader;
+                            DoclingDocumentParser parser;
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
     void flociTypesMoved() {
         rewriteRun(
                 spec -> spec.parser(JavaParser.fromJavaVersion()
