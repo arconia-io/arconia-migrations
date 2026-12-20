@@ -3,7 +3,7 @@
 
 // AUTO-GENERATED from the OpenRewrite recipe model. Do not edit by hand.
 
-The `rewrite-arconia` module publishes 71 recipes across 5 categories.
+The `rewrite-arconia` module publishes 73 recipes across 5 categories.
 
 [#family-framework]
 == framework
@@ -1523,6 +1523,70 @@ arconia:
         openai-compatibility.enabled: false
 ----
 
+[#io_arconia_rewrite_framework_UpgradeArconia_1_0]
+=== Migrate to Arconia 1.0
+`io.arconia.rewrite.framework.UpgradeArconia_1_0`
+
+Migrate a Spring Boot application to the latest Arconia 1.0.x release.
+
+_Tags: arconia_
+
+.Recipes applied
+[%collapsible]
+====
+* xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_UpgradeArconia_0_35[Migrate to Arconia 0.35] (`io.arconia.rewrite.framework.UpgradeArconia_0_35`)
+** xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_UpgradeArconia_0_34[Migrate to Arconia 0.34] (`io.arconia.rewrite.framework.UpgradeArconia_0_34`)
+*** xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_UpgradeArconia_0_33[Migrate to Arconia 0.33] (`io.arconia.rewrite.framework.UpgradeArconia_0_33`)
+*** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
+*** xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_opentelemetry_KeepMicrometerConventionsInArconiaOpenTelemetry[Keep the Micrometer conventions with the Arconia OpenTelemetry Spring Boot Starter] (`io.arconia.rewrite.framework.opentelemetry.KeepMicrometerConventionsInArconiaOpenTelemetry`)
+*** xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_opentelemetry_RemoveArconiaOpenTelemetrySemanticConventionsDependency[Remove the Arconia OpenTelemetry Semantic Conventions dependency included in the starter] (`io.arconia.rewrite.framework.opentelemetry.RemoveArconiaOpenTelemetrySemanticConventionsDependency`)
+*** xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_opentelemetry_MoveOpenInferenceProjectNameToResourceAttribute[Set the OpenInference project as a resource attribute] (`io.arconia.rewrite.framework.opentelemetry.MoveOpenInferenceProjectNameToResourceAttribute`)
+*** xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_opentelemetry_RemoveUnusedOpenInferenceProjectName[Remove the OpenInference project name property without the Arconia OpenTelemetry Spring Boot Starter] (`io.arconia.rewrite.framework.opentelemetry.RemoveUnusedOpenInferenceProjectName`)
+*** xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_opentelemetry_MigrateGenAiContentCaptureProperties[Migrate the content capture properties of the OpenTelemetry AI Semantic Conventions] (`io.arconia.rewrite.framework.opentelemetry.MigrateGenAiContentCaptureProperties`)
+*** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
+*** Rename package name (`org.openrewrite.java.ChangePackage` ×5)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×16)
+** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
+** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
+** xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_bootstrap_MigrateBootstrapProfilesToArconia_0_35[Migrate the bootstrap mode profiles properties to Arconia 0.35] (`io.arconia.rewrite.framework.bootstrap.MigrateBootstrapProfilesToArconia_0_35`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
+** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
+** Change type (`org.openrewrite.java.ChangeType` ×2)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
+** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
+** Rename package name (`org.openrewrite.java.ChangePackage`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×16)
+** Replace constant with literal value (`org.openrewrite.java.ReplaceConstant` ×4)
+* Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
+* xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_bootstrap_UseBootstrapModeDetectMethod[Use `BootstrapMode.detect()` instead of `isDev()` and `isTest()`] (`io.arconia.rewrite.framework.bootstrap.UseBootstrapModeDetectMethod`)
+* Remove a Gradle or Maven dependency (`org.openrewrite.java.dependencies.RemoveDependency`)
+====
+
+*Example*
+
+.Before
+[source,java]
+----
+import io.arconia.core.bootstrap.BootstrapMode;
+
+class Demo {
+    boolean dev = BootstrapMode.isDev();
+    boolean notTest = !BootstrapMode.isTest();
+}
+----
+
+.After
+[source,java]
+----
+import io.arconia.core.bootstrap.BootstrapMode;
+
+class Demo {
+    boolean dev = BootstrapMode.detect() == BootstrapMode.DEV;
+    boolean notTest = BootstrapMode.detect() != BootstrapMode.TEST;
+}
+----
+
 [#family-framework-bootstrap]
 == framework › bootstrap
 
@@ -1564,6 +1628,48 @@ spring.application.name=demo
 [source,properties]
 ----
 spring.application.name=demo
+----
+
+[#io_arconia_rewrite_framework_bootstrap_UseBootstrapModeDetectMethod]
+=== Use `BootstrapMode.detect()` instead of `isDev()` and `isTest()`
+`io.arconia.rewrite.framework.bootstrap.UseBootstrapModeDetectMethod`
+
+Replace `BootstrapMode.isDev()` and `BootstrapMode.isTest()` with a comparison of the result of `BootstrapMode.detect()`.
+
+*Example*
+
+.Before
+[source,java]
+----
+import io.arconia.core.bootstrap.BootstrapMode;
+
+class Demo {
+    void run() {
+        if (BootstrapMode.isDev()) {
+            System.out.println("dev");
+        }
+        if (!BootstrapMode.isTest()) {
+            System.out.println("not test");
+        }
+    }
+}
+----
+
+.After
+[source,java]
+----
+import io.arconia.core.bootstrap.BootstrapMode;
+
+class Demo {
+    void run() {
+        if (BootstrapMode.detect() == BootstrapMode.DEV) {
+            System.out.println("dev");
+        }
+        if (BootstrapMode.detect() != BootstrapMode.TEST) {
+            System.out.println("not test");
+        }
+    }
+}
 ----
 
 [#family-framework-docling]

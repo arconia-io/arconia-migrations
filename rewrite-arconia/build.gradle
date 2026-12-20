@@ -37,6 +37,7 @@ dependencies {
 
 recipeDependencies {
     parserClasspath "ai.docling:docling-serve-api:0.1.+"
+    parserClasspath "io.arconia:arconia-core-bootstrap:0.35.+"
     parserClasspath "io.arconia:arconia-multitenancy-core:0.27.+"
     parserClasspath "io.arconia:arconia-multitenancy-core:0.30.+"
     parserClasspath "io.arconia:arconia-multitenancy-web:0.27.+"

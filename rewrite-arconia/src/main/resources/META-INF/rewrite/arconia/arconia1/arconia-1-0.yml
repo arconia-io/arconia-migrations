@@ -1,0 +1,25 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.framework.UpgradeArconia_1_0
+displayName: Migrate to Arconia 1.0
+description: Migrate a Spring Boot application to the latest Arconia 1.0.x release.
+tags:
+  - arconia
+preconditions:
+  - org.openrewrite.Singleton
+recipeList:
+  - io.arconia.rewrite.framework.UpgradeArconia_0_35
+
+  # Dependency Versions
+  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
+      groupId: io.arconia
+      artifactId: "*"
+      newVersion: 1.0.x
+
+  # Core - The BootstrapMode.isDev() and isTest() methods are removed
+  - io.arconia.rewrite.framework.bootstrap.UseBootstrapModeDetectMethod
+
+  # Dev Services - The OIDC module is now part of the Keycloak Dev Service
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: io.arconia
+      artifactId: arconia-dev-services-oidc
