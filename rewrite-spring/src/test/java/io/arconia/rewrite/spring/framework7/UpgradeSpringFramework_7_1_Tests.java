@@ -181,4 +181,27 @@ class UpgradeSpringFramework_7_1_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void aotNameGenerator() {
+        rewriteRun(
+                //language=java
+                java(
+                        """
+                        import org.springframework.aot.generate.ClassNameGenerator;
+
+                        class Aot {
+                            ClassNameGenerator generator = null;
+                        }
+                        """,
+                        """
+                        import org.springframework.aot.generate.NameGenerator;
+
+                        class Aot {
+                            NameGenerator generator = null;
+                        }
+                        """
+                )
+        );
+    }
+
 }

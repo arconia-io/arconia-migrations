@@ -32,6 +32,7 @@ recipeList:
       newVersion: 5.4.x
 
   # Spring Framework Modules
+  - io.arconia.rewrite.spring.framework7.MigrateSpringCore_7_1
   - io.arconia.rewrite.spring.framework7.MigrateSpringExpression_7_1
   - io.arconia.rewrite.spring.framework7.MigrateSpringTest_7_1
   - io.arconia.rewrite.spring.framework7.MigrateSpringWeb_7_1
@@ -63,7 +64,7 @@ recipeList:
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.framework7.MigrateSpringWeb_7_1
 displayName: Migrate the Spring Web module to Spring Framework 7.1
-description: Update usages of Spring Web APIs that were deprecated or replaced in Spring Framework 7.1. The forwarded-header filter and transformer are switched to the explicit constructor that selects the "X-Forwarded" header family, matching the Spring Boot default. A comment above each replacement describes what is no longer read, since applications relying on the standard "Forwarded" header or on "X-Forwarded-Prefix" need to adjust the result.
+description: Update usages of Spring Web APIs that were deprecated or replaced in Spring Framework 7.1. The forwarded-header filter and transformer are switched to the explicit constructor that selects the "X-Forwarded" header family, matching the Spring Boot default. A comment above each replacement describes what is no longer read, since applications relying on the standard "Forwarded" header or on "X-Forwarded-Prefix" need to adjust the result. Usages of the removed `HandlerMappingIntrospector` are flagged.
 preconditions:
   - org.openrewrite.Singleton
 recipeList:
@@ -71,3 +72,18 @@ recipeList:
       oldFullyQualifiedTypeName: org.springframework.http.converter.support.AllEncompassingFormHttpMessageConverter
       newFullyQualifiedTypeName: org.springframework.http.converter.multipart.MultipartHttpMessageConverter
   - io.arconia.rewrite.spring.framework7.UseExplicitForwardedHeaderConstructors
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.1 without a direct replacement. Use PathPatternParser for path matching."
+      typePattern: org.springframework.web.servlet.handler.HandlerMappingIntrospector
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.spring.framework7.MigrateSpringCore_7_1
+displayName: Migrate the Spring Core module to Spring Framework 7.1
+description: Update usages of Spring Core APIs that were renamed in Spring Framework 7.1. The AOT `ClassNameGenerator` became `NameGenerator`.
+preconditions:
+  - org.openrewrite.Singleton
+recipeList:
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.aot.generate.ClassNameGenerator
+      newFullyQualifiedTypeName: org.springframework.aot.generate.NameGenerator

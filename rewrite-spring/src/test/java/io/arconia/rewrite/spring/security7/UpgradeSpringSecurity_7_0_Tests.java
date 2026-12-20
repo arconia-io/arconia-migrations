@@ -286,4 +286,88 @@ class UpgradeSpringSecurity_7_0_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void removedConfigurationAndWebApis() {
+        rewriteRun(
+                //language=java
+                java(
+                        """
+                        import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+                        import org.springframework.security.config.annotation.web.configurers.ExpressionUrlAuthorizationConfigurer;
+                        import org.springframework.security.web.csrf.LazyCsrfTokenRepository;
+                        import org.springframework.security.web.savedrequest.HttpSessionRequestCache;
+
+                        class SecurityConfig {
+                            ExpressionUrlAuthorizationConfigurer<HttpSecurity> configurer = null;
+                            LazyCsrfTokenRepository csrfTokenRepository = null;
+
+                            void configure(HttpSecurity http, HttpSessionRequestCache requestCache) throws Exception {
+                                http.authorizeRequests();
+                                requestCache.setPortResolver(null);
+                            }
+                        }
+                        """,
+                        """
+                        import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+                        /* Removed in Spring Security 7.0. Use AuthorizeHttpRequestsConfigurer, through HttpSecurity#authorizeHttpRequests, instead. */
+                        import org.springframework.security.config.annotation.web.configurers.ExpressionUrlAuthorizationConfigurer;
+                        /* Removed in Spring Security 7.0. Use the wrapped CsrfTokenRepository directly: CsrfTokenRepository#loadDeferredToken already defers loading the token. */
+                        import org.springframework.security.web.csrf.LazyCsrfTokenRepository;
+                        import org.springframework.security.web.savedrequest.HttpSessionRequestCache;
+
+                        class SecurityConfig {
+                            ExpressionUrlAuthorizationConfigurer<HttpSecurity> configurer = null;
+                            LazyCsrfTokenRepository csrfTokenRepository = null;
+
+                            void configure(HttpSecurity http, HttpSessionRequestCache requestCache) throws Exception {
+                                /* Removed in Spring Security 7.0. Use authorizeHttpRequests instead, with WebExpressionAuthorizationManager for SpEL expressions. */
+                                http.authorizeRequests();
+                                /* Removed in Spring Security 7.0 without a replacement. Remove this call. */
+                                requestCache.setPortResolver(null);
+                            }
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void removedOAuth2ClientApis() {
+        rewriteRun(
+                //language=java
+                java(
+                        """
+                        import org.springframework.security.oauth2.client.OAuth2AuthorizedClientProviderBuilder;
+                        import org.springframework.security.oauth2.client.PasswordOAuth2AuthorizedClientProvider;
+                        import org.springframework.security.oauth2.client.endpoint.OAuth2AuthorizationCodeGrantRequestEntityConverter;
+
+                        class OAuth2Config {
+                            PasswordOAuth2AuthorizedClientProvider provider = null;
+                            OAuth2AuthorizationCodeGrantRequestEntityConverter converter = null;
+
+                            void configure() {
+                                OAuth2AuthorizedClientProviderBuilder.builder().password().build();
+                            }
+                        }
+                        """,
+                        """
+                        import org.springframework.security.oauth2.client.OAuth2AuthorizedClientProviderBuilder;
+                        /* Removed in Spring Security 7.0 without a replacement. The OAuth 2.0 Security Best Current Practice disallows the password grant: use another grant type, such as authorization_code or client_credentials. */
+                        import org.springframework.security.oauth2.client.PasswordOAuth2AuthorizedClientProvider;
+                        /* Removed in Spring Security 7.0. Use DefaultOAuth2TokenRequestParametersConverter with setParametersConverter on the RestClient or WebClient token response client instead. */
+                        import org.springframework.security.oauth2.client.endpoint.OAuth2AuthorizationCodeGrantRequestEntityConverter;
+
+                        class OAuth2Config {
+                            PasswordOAuth2AuthorizedClientProvider provider = null;
+                            OAuth2AuthorizationCodeGrantRequestEntityConverter converter = null;
+
+                            void configure() {
+                                /* Removed in Spring Security 7.0 without a replacement. The OAuth 2.0 Security Best Current Practice disallows the password grant: use another grant type, such as authorization_code or client_credentials. */OAuth2AuthorizedClientProviderBuilder.builder().password().build();
+                            }
+                        }
+                        """
+                )
+        );
+    }
+
 }

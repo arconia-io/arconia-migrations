@@ -567,4 +567,30 @@ public class UpgradeSpringAi_1_1_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void ollamaOptionsSplit() {
+        rewriteRun(
+                spec -> spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
+                        "spring-ai-ollama-1.0")),
+                //language=java
+                java(
+                        """
+                        import org.springframework.ai.ollama.api.OllamaOptions;
+
+                        class ChatConfig {
+                            OllamaOptions options = null;
+                        }
+                        """,
+                        """
+                        /* Removed in Spring AI 1.1. Use OllamaChatOptions for chat models or OllamaEmbeddingOptions for embedding models. */
+                        import org.springframework.ai.ollama.api.OllamaOptions;
+
+                        class ChatConfig {
+                            OllamaOptions options = null;
+                        }
+                        """
+                )
+        );
+    }
+
 }

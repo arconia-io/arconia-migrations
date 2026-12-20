@@ -39,6 +39,17 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.modulith.observability.support.ObservedModuleType
       newFullyQualifiedTypeName: org.springframework.modulith.observability.ObservedModuleType
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.modulith.observability.support.CrossModuleEventCounterFactory
+      newFullyQualifiedTypeName: org.springframework.modulith.observability.support.ModuleEventCounterFactory
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.modulith.observability.support.ModulePassingObservationFilter
+      newFullyQualifiedTypeName: org.springframework.modulith.observability.support.ModuleIdentifierPassingObservationFilter
+
+  # Core
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.modulith.core.util.CheckReturnValue
+      newFullyQualifiedTypeName: org.springframework.lang.CheckReturnValue
 
   # Testing
   - io.arconia.rewrite.spring.modulith2.UsePublishedEventAssertMatchingValue

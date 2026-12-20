@@ -66,12 +66,16 @@ class UpgradeSpringModulith_2_1_Tests implements RewriteTest {
                 //language=java
                 java(
                         """
+                        import org.springframework.modulith.observability.support.CrossModuleEventCounterFactory;
+                        import org.springframework.modulith.observability.support.ModulePassingObservationFilter;
                         import org.springframework.modulith.observability.support.ModulithContext;
                         import org.springframework.modulith.observability.support.ModulithObservationConvention;
                         import org.springframework.modulith.observability.support.ObservedModule;
                         import org.springframework.modulith.observability.support.ObservedModuleType;
 
                         class Demo {
+                            CrossModuleEventCounterFactory counterFactory = null;
+                            ModulePassingObservationFilter filter = null;
                             ModulithContext context = null;
                             ModulithObservationConvention convention = null;
                             ObservedModule module = null;
@@ -83,8 +87,12 @@ class UpgradeSpringModulith_2_1_Tests implements RewriteTest {
                         import org.springframework.modulith.observability.ModulithObservationConvention;
                         import org.springframework.modulith.observability.ObservedModule;
                         import org.springframework.modulith.observability.ObservedModuleType;
+                        import org.springframework.modulith.observability.support.ModuleEventCounterFactory;
+                        import org.springframework.modulith.observability.support.ModuleIdentifierPassingObservationFilter;
 
                         class Demo {
+                            ModuleEventCounterFactory counterFactory = null;
+                            ModuleIdentifierPassingObservationFilter filter = null;
                             ModulithContext context = null;
                             ModulithObservationConvention convention = null;
                             ObservedModule module = null;
@@ -136,6 +144,37 @@ class UpgradeSpringModulith_2_1_Tests implements RewriteTest {
                         spring.modulith.events.staleness.check-interval=30s
                         """,
                         s -> s.path("src/main/resources/application.properties"))
+        );
+    }
+
+    @Test
+    void checkReturnValueAnnotation() {
+        rewriteRun(
+                spec -> spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
+                        "spring-modulith-core-2.0")),
+                //language=java
+                java(
+                        """
+                        import org.springframework.modulith.core.util.CheckReturnValue;
+
+                        class Demo {
+                            @CheckReturnValue
+                            Demo copy() {
+                                return new Demo();
+                            }
+                        }
+                        """,
+                        """
+                        import org.springframework.lang.CheckReturnValue;
+
+                        class Demo {
+                            @CheckReturnValue
+                            Demo copy() {
+                                return new Demo();
+                            }
+                        }
+                        """
+                )
         );
     }
 

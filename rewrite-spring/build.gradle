@@ -95,12 +95,15 @@ recipeDependencies {
     testParserClasspath "org.springframework.ai:spring-ai-commons:1.0.+"
     testParserClasspath "org.springframework.ai:spring-ai-model:1.0.+"
     testParserClasspath "org.springframework.ai:spring-ai-openai:1.0.+"
+    testParserClasspath "org.springframework.ai:spring-ai-ollama:1.0.+"
     testParserClasspath "org.springframework.ai:spring-ai-vector-store:1.0.+"
     testParserClasspath "org.springframework.ai:spring-ai-autoconfigure-mcp-client:1.0.+"
     testParserClasspath "org.springframework.ai:spring-ai-autoconfigure-mcp-server:1.0.+"
 
     testParserClasspath "org.springframework.ai:spring-ai-mistral-ai:1.1.+"
     testParserClasspath "org.springframework.ai:spring-ai-openai:1.1.+"
+    testParserClasspath "org.springframework.ai:spring-ai-openai-sdk:1.1.+"
+    testParserClasspath "org.springframework.ai:spring-ai-azure-openai:1.1.+"
 
     testParserClasspath "org.springframework.ai:spring-ai-anthropic:2.0.0-M2"
     testParserClasspath "org.springframework.ai:spring-ai-anthropic:2.0.+"
@@ -133,9 +136,17 @@ recipeDependencies {
     testParserClasspath "org.springframework.boot:spring-boot-security-oauth2-resource-server:4.0.+"
     testParserClasspath "org.springframework.boot:spring-boot-webmvc-test:4.0.+"
 
+    testParserClasspath "org.jobrunr:jobrunr:8.8.+"
+
+    testParserClasspath "org.zalando:logbook-api:4.1.+"
+    testParserClasspath "org.zalando:logbook-core:4.1.+"
+    testParserClasspath "org.zalando:logbook-json:4.1.+"
+    testParserClasspath "tools.jackson.core:jackson-core:3.2.+"
+
     testParserClasspath "org.springframework.kafka:spring-kafka:3.3.+"
 
     testParserClasspath "org.springframework.modulith:spring-modulith-api:1.4.+"
+    testParserClasspath "org.springframework.modulith:spring-modulith-core:2.0.+"
     testParserClasspath "org.springframework.modulith:spring-modulith-observability:2.0.+"
     testParserClasspath "org.springframework.modulith:spring-modulith-test:2.0.+"
     testParserClasspath "org.springframework.modulith:spring-modulith-events-api:2.1.+"
@@ -154,6 +165,9 @@ recipeDependencies {
     testParserClasspath "org.springframework.data:spring-data-jdbc:3.5.+"
     testParserClasspath "org.springframework.data:spring-data-cassandra:4.5.+"
     testParserClasspath "org.springframework.data:spring-data-mongodb:4.5.+"
+    testParserClasspath "org.springframework.data:spring-data-elasticsearch:5.5.+"
+    testParserClasspath "org.springframework.data:spring-data-jpa:3.5.+"
+    testParserClasspath "org.springframework.data:spring-data-redis:3.5.+"
 
     testParserClasspath "org.springframework.security:spring-security-core:6.5.+"
     testParserClasspath "org.springframework.security:spring-security-config:6.5.+"
@@ -180,6 +194,7 @@ recipeDependencies {
     testParserClasspath "org.springframework:spring-web:6.2.+"
     testParserClasspath "org.springframework:spring-webflux:6.2.+"
     testParserClasspath "org.springframework:spring-webmvc:6.2.+"
+    testParserClasspath "org.springframework:spring-websocket:6.2.+"
 
     testParserClasspath "org.springframework:spring-beans:7.0.+"
     testParserClasspath "org.springframework:spring-context:7.0.+"

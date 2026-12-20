@@ -51,6 +51,39 @@ recipeList:
       newGroupId: org.springframework.ai
       newArtifactId: spring-ai-starter-model-openai
       newVersion: 2.0.x
+  # The Azure Cosmos DB integrations moved to the Azure Cosmos DB team, which publishes no starters.
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.springframework.ai
+      oldArtifactId: spring-ai-azure-cosmos-db-store
+      newGroupId: com.azure.spring.ai
+      newVersion: 1.0.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.springframework.ai
+      oldArtifactId: spring-ai-autoconfigure-vector-store-azure-cosmos-db
+      newGroupId: com.azure.spring.ai
+      newVersion: 1.0.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.springframework.ai
+      oldArtifactId: spring-ai-starter-vector-store-azure-cosmos-db
+      newGroupId: com.azure.spring.ai
+      newArtifactId: spring-ai-autoconfigure-vector-store-azure-cosmos-db
+      newVersion: 1.0.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.springframework.ai
+      oldArtifactId: spring-ai-model-chat-memory-repository-cosmos-db
+      newGroupId: com.azure.spring.ai
+      newVersion: 1.0.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.springframework.ai
+      oldArtifactId: spring-ai-autoconfigure-model-chat-memory-repository-cosmos-db
+      newGroupId: com.azure.spring.ai
+      newVersion: 1.0.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.springframework.ai
+      oldArtifactId: spring-ai-starter-model-chat-memory-repository-cosmos-db
+      newGroupId: com.azure.spring.ai
+      newArtifactId: spring-ai-autoconfigure-model-chat-memory-repository-cosmos-db
+      newVersion: 1.0.x
 
   # Dependency Versions
   - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
@@ -69,6 +102,25 @@ recipeList:
 
   # Constructor Changes
   - io.arconia.rewrite.spring.ai2.UseTokenTextSplitterBuilder
+
+  # Type Changes
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.chat.prompt.FunctionPromptTemplate
+      newFullyQualifiedTypeName: org.springframework.ai.chat.prompt.PromptTemplate
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.template.st.Slf4jStErrorListener
+      newFullyQualifiedTypeName: org.springframework.ai.template.st.CommonsLoggingStErrorListener
+
+  # Removed Types
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0. Implement ToolExecutionEligibilityChecker and pass it to ToolCallingAdvisor instead."
+      typePattern: org.springframework.ai.model.tool.ToolExecutionEligibilityPredicate
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0. Implement ToolExecutionEligibilityChecker and pass it to ToolCallingAdvisor instead."
+      typePattern: org.springframework.ai.model.tool.DefaultToolExecutionEligibilityPredicate
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0. Declare ToolCallback beans, for example with FunctionToolCallback.builder(), or use @Tool methods instead."
+      typePattern: org.springframework.ai.tool.resolution.SpringBeanToolCallbackResolver
 
   # Type Changes
   - org.openrewrite.java.ChangeType:
@@ -129,6 +181,11 @@ recipeList:
       oldFullyQualifiedTypeName: org.springframework.ai.anthropic.api.CitationDocument
       newFullyQualifiedTypeName: org.springframework.ai.anthropic.AnthropicCitationDocument
 
+  ## Removed Types
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0, which uses the Anthropic Java SDK. Use AnthropicChatModel.builder(), or the SDK's AnthropicClient for direct API access."
+      typePattern: org.springframework.ai.anthropic.api..*
+
   ####### MCP #######
 
   ## Dependency Changes
@@ -186,6 +243,35 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.modelcontextprotocol.server.transport.WebMvcStatelessServerTransport
       newFullyQualifiedTypeName: org.springframework.ai.mcp.server.webmvc.transport.WebMvcStatelessServerTransport
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.mcp.server.autoconfigure.McpServerSseWebFluxAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.ai.mcp.server.webflux.autoconfigure.McpServerSseWebFluxAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.mcp.server.autoconfigure.McpServerStatelessWebFluxAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.ai.mcp.server.webflux.autoconfigure.McpServerStatelessWebFluxAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.mcp.server.autoconfigure.McpServerStreamableHttpWebFluxAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.ai.mcp.server.webflux.autoconfigure.McpServerStreamableHttpWebFluxAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.mcp.server.autoconfigure.McpServerSseWebMvcAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.ai.mcp.server.webmvc.autoconfigure.McpServerSseWebMvcAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.mcp.server.autoconfigure.McpServerStatelessWebMvcAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.ai.mcp.server.webmvc.autoconfigure.McpServerStatelessWebMvcAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.mcp.server.autoconfigure.McpServerStreamableHttpWebMvcAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.ai.mcp.server.webmvc.autoconfigure.McpServerStreamableHttpWebMvcAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.mcp.server.common.autoconfigure.McpServerObjectMapperAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.ai.mcp.server.common.autoconfigure.McpServerJsonMapperAutoConfiguration
+
+  ## Removed Types
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0. Use McpClientCustomizer<McpClient.SyncSpec> instead."
+      typePattern: org.springframework.ai.mcp.customizer.McpSyncClientCustomizer
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0. Use McpClientCustomizer<McpClient.AsyncSpec> instead."
+      typePattern: org.springframework.ai.mcp.customizer.McpAsyncClientCustomizer
 
   ## Constructor Changes
   - io.arconia.rewrite.spring.ai2.mcp.UseTextContentBuilder
@@ -267,6 +353,64 @@ recipeList:
       artifactId: spring-ai-openai-sdk
 
   # Type Changes
+  # The OpenAI SDK module became the OpenAI module, so its types lose the Sdk suffix.
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.openaisdk.OpenAiSdkChatModel
+      newFullyQualifiedTypeName: org.springframework.ai.openai.OpenAiChatModel
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.openaisdk.OpenAiSdkChatOptions
+      newFullyQualifiedTypeName: org.springframework.ai.openai.OpenAiChatOptions
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.openaisdk.OpenAiSdkEmbeddingModel
+      newFullyQualifiedTypeName: org.springframework.ai.openai.OpenAiEmbeddingModel
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.openaisdk.OpenAiSdkEmbeddingOptions
+      newFullyQualifiedTypeName: org.springframework.ai.openai.OpenAiEmbeddingOptions
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.openaisdk.OpenAiSdkImageModel
+      newFullyQualifiedTypeName: org.springframework.ai.openai.OpenAiImageModel
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.openaisdk.OpenAiSdkImageOptions
+      newFullyQualifiedTypeName: org.springframework.ai.openai.OpenAiImageOptions
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.openaisdk.metadata.OpenAiSdkImageGenerationMetadata
+      newFullyQualifiedTypeName: org.springframework.ai.openai.metadata.OpenAiImageGenerationMetadata
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.openaisdk.metadata.OpenAiSdkImageResponseMetadata
+      newFullyQualifiedTypeName: org.springframework.ai.openai.metadata.OpenAiImageResponseMetadata
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.openaisdk.setup.OpenAiSdkSetup
+      newFullyQualifiedTypeName: org.springframework.ai.openai.setup.OpenAiSetup
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.model.openaisdk.autoconfigure.OpenAiSdkChatAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.ai.model.openai.autoconfigure.OpenAiChatAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.model.openaisdk.autoconfigure.OpenAiSdkChatProperties
+      newFullyQualifiedTypeName: org.springframework.ai.model.openai.autoconfigure.OpenAiChatProperties
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.model.openaisdk.autoconfigure.OpenAiSdkConnectionProperties
+      newFullyQualifiedTypeName: org.springframework.ai.model.openai.autoconfigure.OpenAiCommonProperties
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.model.openaisdk.autoconfigure.OpenAiSdkEmbeddingAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.ai.model.openai.autoconfigure.OpenAiEmbeddingAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.model.openaisdk.autoconfigure.OpenAiSdkEmbeddingProperties
+      newFullyQualifiedTypeName: org.springframework.ai.model.openai.autoconfigure.OpenAiEmbeddingProperties
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.model.openaisdk.autoconfigure.OpenAiSdkImageAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.ai.model.openai.autoconfigure.OpenAiImageAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.model.openaisdk.autoconfigure.OpenAiSdkImageProperties
+      newFullyQualifiedTypeName: org.springframework.ai.model.openai.autoconfigure.OpenAiImageProperties
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.model.openai.autoconfigure.OpenAiConnectionProperties
+      newFullyQualifiedTypeName: org.springframework.ai.model.openai.autoconfigure.OpenAiCommonProperties
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.openai.metadata.audio.OpenAiAudioSpeechResponseMetadata
+      newFullyQualifiedTypeName: org.springframework.ai.openai.metadata.OpenAiAudioSpeechResponseMetadata
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.openai.metadata.audio.OpenAiAudioTranscriptionResponseMetadata
+      newFullyQualifiedTypeName: org.springframework.ai.openai.metadata.OpenAiAudioTranscriptionResponseMetadata
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.ai.openai.api.OpenAiAudioApi.SpeechRequest.Voice
       newFullyQualifiedTypeName: org.springframework.ai.openai.OpenAiAudioSpeechOptions.Voice
@@ -394,6 +538,11 @@ recipeList:
       methodPattern: org.springframework.ai.openai.OpenAiImageOptions.Builder N(java.lang.Integer)
       newMethodName: n
 
+  # Removed Types
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0, which uses the OpenAI Java SDK. Configure the connection on the options instead, for example OpenAiChatOptions.builder().apiKey(...)."
+      typePattern: org.springframework.ai.openai.api..*
+
   ####### Google #######
 
   # Dependency Changes
@@ -409,3 +558,70 @@ recipeList:
   - org.openrewrite.java.dependencies.RemoveDependency:
       groupId: org.springframework.ai
       artifactId: spring-ai-spring-cloud-bindings
+
+  # Vector Stores
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.vectorstore.CouchbaseSearchVectorStore
+      newFullyQualifiedTypeName: org.springframework.ai.vectorstore.couchbase.CouchbaseSearchVectorStore
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.vectorstore.CouchbaseAiSearchFilterExpressionConverter
+      newFullyQualifiedTypeName: org.springframework.ai.vectorstore.couchbase.CouchbaseAiSearchFilterExpressionConverter
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.vectorstore.CouchbaseIndexOptimization
+      newFullyQualifiedTypeName: org.springframework.ai.vectorstore.couchbase.CouchbaseIndexOptimization
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.vectorstore.CouchbaseSimilarityFunction
+      newFullyQualifiedTypeName: org.springframework.ai.vectorstore.couchbase.CouchbaseSimilarityFunction
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: org.springframework.ai.vectorstore.cosmosdb
+      newPackageName: com.azure.spring.ai.vectorstore.cosmosdb
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: org.springframework.ai.vectorstore.cosmosdb.autoconfigure
+      newPackageName: com.azure.spring.ai.vectorstore.cosmosdb.autoconfigure
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: org.springframework.ai.chat.memory.repository.cosmosdb
+      newPackageName: com.azure.spring.ai.chat.memory.repository.cosmosdb
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: org.springframework.ai.model.chat.memory.repository.cosmosdb.autoconfigure
+      newPackageName: com.azure.spring.ai.model.chat.memory.repository.cosmosdb.autoconfigure
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0 without a replacement."
+      typePattern: org.springframework.ai.vectorstore.hanadb..*
+
+  # Removed Model Integrations
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0. Use the OpenAI module (spring-ai-openai), which supports Microsoft Foundry, and drop the Azure prefix, for example OpenAiChatModel."
+      typePattern: org.springframework.ai.azure.openai..*
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0. Use the OpenAI module (spring-ai-openai), which supports Microsoft Foundry, and drop the Azure prefix, for example OpenAiChatModel."
+      typePattern: org.springframework.ai.model.azure.openai.autoconfigure..*
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0. Use the Google GenAI module (spring-ai-google-genai) instead, for example GoogleGenAiChatModel."
+      typePattern: org.springframework.ai.vertexai.gemini..*
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0. Use the Google GenAI module (spring-ai-google-genai) instead, for example GoogleGenAiChatModel."
+      typePattern: org.springframework.ai.model.vertexai.autoconfigure.gemini..*
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0. Use the Anthropic module (spring-ai-anthropic) with the https://api.minimax.io/anthropic base URL. Embeddings are no longer supported."
+      typePattern: org.springframework.ai.minimax..*
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0. Use the Anthropic module (spring-ai-anthropic) with the https://api.minimax.io/anthropic base URL. Embeddings are no longer supported."
+      typePattern: org.springframework.ai.model.minimax.autoconfigure..*
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0. Use the Oracle module instead, see https://github.com/oracle/spring-cloud-oracle/tree/main/spring-ai-oracle."
+      typePattern: org.springframework.ai.oci..*
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0. Use the Oracle module instead, see https://github.com/oracle/spring-cloud-oracle/tree/main/spring-ai-oracle."
+      typePattern: org.springframework.ai.model.oci.genai.autoconfigure..*
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0 without a replacement."
+      typePattern: org.springframework.ai.huggingface..*
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0 without a replacement."
+      typePattern: org.springframework.ai.model.huggingface.autoconfigure..*
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0 without a replacement."
+      typePattern: org.springframework.ai.zhipuai..*
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 2.0 without a replacement."
+      typePattern: org.springframework.ai.model.zhipuai.autoconfigure..*

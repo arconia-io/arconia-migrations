@@ -83,6 +83,8 @@ recipeList:
   - io.arconia.rewrite.spring.data2025.MigrateSpringDataJdbc_2025_1
   - io.arconia.rewrite.spring.data2025.MigrateSpringDataMongoDb_2025_1
   - io.arconia.rewrite.spring.data2025.MigrateSpringDataCassandra_2025_1
+  - io.arconia.rewrite.spring.data2025.MigrateSpringDataRedis_2025_1
+  - io.arconia.rewrite.spring.data2025.MigrateSpringDataElasticsearch_2025_1
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
@@ -119,6 +121,12 @@ recipeList:
       matchOverrides: true
 
   # Core Package
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: org.springframework.data.util.ClassTypeInformation from(java.lang.Class)
+      newMethodName: of
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.data.util.ClassTypeInformation
+      newFullyQualifiedTypeName: org.springframework.data.core.TypeInformation
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.data.mapping.PropertyPath
       newFullyQualifiedTypeName: org.springframework.data.core.PropertyPath
@@ -160,6 +168,29 @@ recipeList:
       newMethodName: instantiateClass
       matchOverrides: true
 
+  # Removed Types
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data Commons 4.0. Use QueryMethodValueEvaluationContextAccessor instead."
+      typePattern: org.springframework.data.repository.query.QueryMethodEvaluationContextProvider
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data Commons 4.0. Use QueryMethodValueEvaluationContextAccessor instead."
+      typePattern: org.springframework.data.repository.query.ExtensionAwareQueryMethodEvaluationContextProvider
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data Commons 4.0. Use QueryMethodValueEvaluationContextAccessor instead."
+      typePattern: org.springframework.data.repository.query.ReactiveQueryMethodEvaluationContextProvider
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data Commons 4.0. Use QueryMethodValueEvaluationContextAccessor instead."
+      typePattern: org.springframework.data.repository.query.ReactiveExtensionAwareQueryMethodEvaluationContextProvider
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data Commons 4.0. Use ValueExpressionQueryRewriter instead."
+      typePattern: org.springframework.data.repository.query.SpelEvaluator
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data Commons 4.0. Use ValueExpressionQueryRewriter instead."
+      typePattern: org.springframework.data.repository.query.SpelQueryContext
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data Commons 4.0 without a replacement. Cast where necessary."
+      typePattern: org.springframework.data.util.CastUtils
+
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.data2025.MigrateSpringDataJpa_2025_1
@@ -171,6 +202,9 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
       propertyKey: spring.data.jpa.query.native.parser
       comment: Removed in Spring Data JPA 4.0. Configure the query enhancer through the queryEnhancerSelector attribute of @EnableJpaRepositories instead.
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data JPA 4.0. Use QuerydslJpaPredicateExecutor instead."
+      typePattern: org.springframework.data.jpa.repository.support.QuerydslJpaRepository
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
@@ -193,6 +227,9 @@ preconditions:
   - org.openrewrite.Singleton
 recipeList:
   - io.arconia.rewrite.spring.data2025.UseStringValueForMetaAllowDiskUse
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data MongoDB 5.0 without a replacement. Use Spring Boot Actuator to monitor MongoDB instead."
+      typePattern: org.springframework.data.mongodb.monitor..*
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
@@ -223,3 +260,73 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.data.cassandra.config.CassandraSessionFactoryBean
       newFullyQualifiedTypeName: org.springframework.data.cassandra.config.CqlSessionFactoryBean
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.data.cassandra.core.cql.legacy.AsyncPreparedStatementCreator
+      newFullyQualifiedTypeName: org.springframework.data.cassandra.core.cql.AsyncPreparedStatementCreator
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.data.cassandra.core.cql.legacy.AsyncResultSetExtractor
+      newFullyQualifiedTypeName: org.springframework.data.cassandra.core.cql.AsyncResultSetExtractor
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.data.cassandra.core.cql.legacy.AsyncRowMapperResultSetExtractor
+      newFullyQualifiedTypeName: org.springframework.data.cassandra.core.cql.AsyncRowMapperResultSetExtractor
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.data.cassandra.core.cql.legacy.AsyncSessionCallback
+      newFullyQualifiedTypeName: org.springframework.data.cassandra.core.cql.AsyncSessionCallback
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.data.cassandra.core.convert.CustomConversions
+      newFullyQualifiedTypeName: org.springframework.data.cassandra.core.convert.CassandraCustomConversions
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data for Apache Cassandra 5.0. Use com.datastax.oss.driver.api.core.CqlIdentifier instead."
+      typePattern: org.springframework.data.cassandra.core.cql.CqlIdentifier
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data for Apache Cassandra 5.0. Use com.datastax.oss.driver.api.core.CqlIdentifier instead."
+      typePattern: org.springframework.data.cassandra.core.cql.KeyspaceIdentifier
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data for Apache Cassandra 5.0. Use AbstractSessionConfiguration instead."
+      typePattern: org.springframework.data.cassandra.config.AbstractCqlTemplateConfiguration
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data for Apache Cassandra 5.0 without a replacement. The Cassandra driver caches prepared statements itself."
+      typePattern: org.springframework.data.cassandra.core.cql.CachedPreparedStatementCreator
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data for Apache Cassandra 5.0 without a replacement. The Cassandra driver caches prepared statements itself."
+      typePattern: org.springframework.data.cassandra.core.cql.support.CachedPreparedStatementCreator
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data for Apache Cassandra 5.0 without a replacement. The Cassandra driver caches prepared statements itself."
+      typePattern: org.springframework.data.cassandra.core.cql.support.MapPreparedStatementCache
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data for Apache Cassandra 5.0 without a replacement. The Cassandra driver caches prepared statements itself."
+      typePattern: org.springframework.data.cassandra.core.cql.support.PreparedStatementCache
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.spring.data2025.MigrateSpringDataRedis_2025_1
+displayName: Migrate the Spring Data Redis module to Spring Data 2025.1
+description: Update usages of Spring Data Redis APIs that changed in the Spring Data 2025.1 release train. The Jackson 2 object reader and writer were renamed, because their former names now belong to the Jackson 3 variants, and the Lettuce observability support was removed in favor of the Micrometer integration that Lettuce provides. Only modules still on Spring Data Redis 3.x are changed, so that the Jackson 3 types are never renamed.
+preconditions:
+  - org.openrewrite.Singleton
+  - org.openrewrite.java.dependencies.search.ModuleHasDependency:
+      groupIdPattern: org.springframework.data
+      artifactIdPattern: spring-data-redis
+      version: 3.x
+recipeList:
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.data.redis.serializer.JacksonObjectReader
+      newFullyQualifiedTypeName: org.springframework.data.redis.serializer.Jackson2ObjectReader
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.data.redis.serializer.JacksonObjectWriter
+      newFullyQualifiedTypeName: org.springframework.data.redis.serializer.Jackson2ObjectWriter
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data Redis 4.0. Use Lettuce's Micrometer integration through io.lettuce.core.tracing.MicrometerTracing instead, which reports observations under a different name."
+      typePattern: org.springframework.data.redis.connection.lettuce.observability..*
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.spring.data2025.MigrateSpringDataElasticsearch_2025_1
+displayName: Migrate the Spring Data Elasticsearch module to Spring Data 2025.1
+description: Flag usages of Spring Data Elasticsearch APIs that were removed in the Spring Data 2025.1 release train.
+preconditions:
+  - org.openrewrite.Singleton
+recipeList:
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Data Elasticsearch 6.0. To tell an inline script from a stored one, set the appropriate values in ScriptData instead."
+      typePattern: org.springframework.data.elasticsearch.core.query.ScriptType

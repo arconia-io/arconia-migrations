@@ -2,6 +2,8 @@ package io.arconia.rewrite.spring.boot4;
 
 import org.junit.jupiter.api.Test;
 import org.openrewrite.DocumentExample;
+import org.openrewrite.InMemoryExecutionContext;
+import org.openrewrite.java.JavaParser;
 import org.openrewrite.test.RecipeSpec;
 import org.openrewrite.test.RewriteTest;
 
@@ -9,6 +11,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import static org.openrewrite.gradle.Assertions.buildGradle;
 import static org.openrewrite.gradle.toolingapi.Assertions.withToolingApi;
+import static org.openrewrite.java.Assertions.java;
 import static org.openrewrite.properties.Assertions.properties;
 import static org.openrewrite.yaml.Assertions.yaml;
 
@@ -99,6 +102,80 @@ class UpgradeSpringBoot_4_2_Tests implements RewriteTest {
                                     .containsPattern("org\\.springdoc:springdoc-openapi-starter-webmvc-api:3\\.3\\.\\d+");
                             return actual;
                         })
+                )
+        );
+    }
+
+    @Test
+    void jobrunr() {
+        rewriteRun(
+                spec -> spec.beforeRecipe(withToolingApi())
+                        .parser(JavaParser.fromJavaVersion()
+                                .classpathFromResources(new InMemoryExecutionContext(), "jobrunr-8.8")),
+                //language=groovy
+                buildGradle(
+                        """
+                        plugins {
+                            id 'java-library'
+                        }
+
+                        repositories {
+                            mavenCentral()
+                        }
+
+                        dependencies {
+                            implementation "org.jobrunr:jobrunr-spring-boot-4-starter:8.8.2"
+                        }
+                        """,
+                        spec -> spec.after(actual -> {
+                            assertThat(actual)
+                                    .as("JobRunr upgraded to 9.x")
+                                    .containsPattern("org\\.jobrunr:jobrunr-spring-boot-4-starter:9\\.\\d+\\.\\d+");
+                            return actual;
+                        })
+                ),
+                //language=java
+                java(
+                        """
+                        import org.jobrunr.configuration.JobRunr;
+                        import org.jobrunr.configuration.JobRunrMicroMeterIntegration;
+                        import org.jobrunr.scheduling.JobBuilder;
+                        import org.jobrunr.scheduling.RecurringJobBuilder;
+
+                        class Jobs {
+                            void configure(JobRunrMicroMeterIntegration metrics) {
+                                JobRunr.configure().useMicroMeter(metrics);
+                            }
+
+                            JobBuilder job() {
+                                return JobBuilder.aJob().withDetails(() -> System.out.println("job"));
+                            }
+
+                            RecurringJobBuilder recurringJob() {
+                                return RecurringJobBuilder.aRecurringJob().withDetails(() -> System.out.println("job"));
+                            }
+                        }
+                        """,
+                        """
+                        import org.jobrunr.configuration.JobRunr;
+                        import org.jobrunr.configuration.JobRunrMicroMeterIntegration;
+                        import org.jobrunr.scheduling.JobBuilder;
+                        import org.jobrunr.scheduling.RecurringJobBuilder;
+
+                        class Jobs {
+                            void configure(JobRunrMicroMeterIntegration metrics) {
+                                JobRunr.configure().useMetrics(metrics);
+                            }
+
+                            JobBuilder job() {
+                                return JobBuilder.aJob().withJobLambda(() -> System.out.println("job"));
+                            }
+
+                            RecurringJobBuilder recurringJob() {
+                                return RecurringJobBuilder.aRecurringJob().withJobLambda(() -> System.out.println("job"));
+                            }
+                        }
+                        """
                 )
         );
     }

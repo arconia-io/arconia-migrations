@@ -268,4 +268,110 @@ class UpgradeSpringFramework_7_0_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void removedConcurrencySupport() {
+        rewriteRun(
+                //language=java
+                java(
+                        """
+                        import org.springframework.core.task.AsyncListenableTaskExecutor;
+                        import org.springframework.util.concurrent.ListenableFuture;
+                        import org.springframework.util.concurrent.ListenableFutureCallback;
+
+                        class Tasks {
+                            AsyncListenableTaskExecutor executor = null;
+                            ListenableFuture<String> future = null;
+                            ListenableFutureCallback<String> callback = null;
+                        }
+                        """,
+                        """
+                        /* Removed in Spring Framework 7.0. Use AsyncTaskExecutor and its submitCompletable methods instead. */
+                        import org.springframework.core.task.AsyncListenableTaskExecutor;
+                        /* Removed in Spring Framework 7.0. Use java.util.concurrent.CompletableFuture instead. */
+                        import org.springframework.util.concurrent.ListenableFuture;
+                        /* Removed in Spring Framework 7.0. Use CompletableFuture#whenComplete instead. */
+                        import org.springframework.util.concurrent.ListenableFutureCallback;
+
+                        class Tasks {
+                            AsyncListenableTaskExecutor executor = null;
+                            ListenableFuture<String> future = null;
+                            ListenableFutureCallback<String> callback = null;
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void removedWebTypes() {
+        rewriteRun(
+                //language=java
+                java(
+                        """
+                        import org.springframework.http.client.ReactorNettyClientRequestFactory;
+                        import org.springframework.http.client.reactive.ReactorResourceFactory;
+                        import org.springframework.web.servlet.ThemeResolver;
+                        import org.springframework.web.servlet.resource.WebJarsResourceResolver;
+                        import org.springframework.web.util.CookieGenerator;
+
+                        class WebConfig {
+                            ReactorResourceFactory resourceFactory = null;
+                            ReactorNettyClientRequestFactory requestFactory = null;
+                            CookieGenerator cookieGenerator = null;
+                            WebJarsResourceResolver resolver = null;
+                            ThemeResolver themeResolver = null;
+                        }
+                        """,
+                        """
+                        import org.springframework.http.client.ReactorClientHttpRequestFactory;
+                        import org.springframework.http.client.ReactorResourceFactory;
+                        /* Removed in Spring Framework 7.0 without a replacement. Use CSS instead. */
+                        import org.springframework.web.servlet.ThemeResolver;
+                        /* Removed in Spring Framework 7.0. Use LiteWebJarsResourceResolver with org.webjars:webjars-locator-lite instead of webjars-locator-core. */
+                        import org.springframework.web.servlet.resource.WebJarsResourceResolver;
+                        /* Removed in Spring Framework 7.0. Use ResponseCookie instead. */
+                        import org.springframework.web.util.CookieGenerator;
+
+                        class WebConfig {
+                            ReactorResourceFactory resourceFactory = null;
+                            ReactorClientHttpRequestFactory requestFactory = null;
+                            CookieGenerator cookieGenerator = null;
+                            WebJarsResourceResolver resolver = null;
+                            ThemeResolver themeResolver = null;
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void webSocketUpgradeStrategies() {
+        rewriteRun(
+                spec -> spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
+                        "spring-websocket-6.2", "spring-core-6.2", "spring-web-6.2", "jakarta.servlet-api")),
+                //language=java
+                java(
+                        """
+                        import org.springframework.web.socket.server.standard.GlassFishRequestUpgradeStrategy;
+                        import org.springframework.web.socket.server.standard.TomcatRequestUpgradeStrategy;
+
+                        class WebSocketConfig {
+                            TomcatRequestUpgradeStrategy tomcat = new TomcatRequestUpgradeStrategy();
+                            GlassFishRequestUpgradeStrategy glassFish = null;
+                        }
+                        """,
+                        """
+                        /* Removed in Spring Framework 7.0. Use StandardWebSocketUpgradeStrategy, which relies on the standard Jakarta WebSocket API, instead. */
+                        import org.springframework.web.socket.server.standard.GlassFishRequestUpgradeStrategy;
+                        import org.springframework.web.socket.server.standard.StandardWebSocketUpgradeStrategy;
+
+                        class WebSocketConfig {
+                            StandardWebSocketUpgradeStrategy tomcat = new StandardWebSocketUpgradeStrategy();
+                            GlassFishRequestUpgradeStrategy glassFish = null;
+                        }
+                        """
+                )
+        );
+    }
+
 }

@@ -23,6 +23,11 @@ recipeList:
 
   # Event Publication Registry
   - io.arconia.rewrite.spring.modulith2.MigrateSpringModulithIncompleteEventPublications_2_2
+
+  # Event Externalization
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Modulith 2.2. Use EventExternalizerModuleListener with an EventExternalizationTransport instead, which takes the payload before the routing target."
+      typePattern: org.springframework.modulith.events.support.DelegatingEventExternalizer
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.modulith2.MigrateSpringModulithIncompleteEventPublications_2_2

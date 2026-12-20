@@ -54,6 +54,7 @@ recipeList:
 
   # Modules
   - io.arconia.rewrite.spring.boot4.MigrateSpringBootHttp_4_2
+  - io.arconia.rewrite.spring.boot4.MigrateSpringBootMicrometerTracing_4_2
   - io.arconia.rewrite.spring.boot4.MigrateSpringBootRabbitMq_4_2
   - io.arconia.rewrite.spring.boot4.MigrateSpringBootWebServer_4_2
 
@@ -63,3 +64,29 @@ recipeList:
       artifactId: "*"
       newVersion: 3.3.x
       overrideManagedVersion: true
+  - io.arconia.rewrite.spring.boot4.UpgradeJobRunr_9
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.spring.boot4.UpgradeJobRunr_9
+displayName: Migrate to JobRunr 9
+description: Upgrade JobRunr to 9.x and replace the APIs that were deprecated in JobRunr 8 and removed in JobRunr 9 with their successors.
+tags:
+  - jobrunr
+preconditions:
+  - org.openrewrite.Singleton
+recipeList:
+  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
+      groupId: org.jobrunr
+      artifactId: "*"
+      newVersion: 9.x
+      overrideManagedVersion: true
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: org.jobrunr.configuration.JobRunrConfiguration useMicroMeter(..)
+      newMethodName: useMetrics
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: org.jobrunr.scheduling.JobBuilder withDetails(..)
+      newMethodName: withJobLambda
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: org.jobrunr.scheduling.RecurringJobBuilder withDetails(..)
+      newMethodName: withJobLambda

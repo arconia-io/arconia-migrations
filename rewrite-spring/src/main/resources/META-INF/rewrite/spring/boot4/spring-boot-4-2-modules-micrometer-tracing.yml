@@ -1,0 +1,14 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.spring.boot4.MigrateSpringBootMicrometerTracing_4_2
+displayName: Migrate the Spring Boot Micrometer Tracing modules to Spring Boot 4.2
+description: Flag usages of the Zipkin auto-configuration for OpenTelemetry, which Spring Boot 4.2 removed because OpenTelemetry deprecated its Zipkin exporter.
+tags:
+  - spring
+  - boot
+preconditions:
+  - org.openrewrite.Singleton
+recipeList:
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Boot 4.2 because OpenTelemetry deprecated its Zipkin exporter. Switch to Brave, or send traces to Zipkin over OTLP."
+      typePattern: org.springframework.boot.micrometer.tracing.opentelemetry.autoconfigure.zipkin.ZipkinWithOpenTelemetryTracingAutoConfiguration

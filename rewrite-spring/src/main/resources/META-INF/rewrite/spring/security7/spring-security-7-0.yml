@@ -28,12 +28,13 @@ recipeList:
   - io.arconia.rewrite.spring.security7.MigrateSpringSecuritySaml2_7_0
   - io.arconia.rewrite.spring.security7.MigrateSpringSecurityCas_7_0
   - io.arconia.rewrite.spring.security7.MigrateSpringSecurityKerberos_7_0
+  - io.arconia.rewrite.spring.security7.MigrateSpringSecurityLdap_7_0
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.security7.MigrateSpringSecurityCore_7_0
 displayName: Migrate the Spring Security Core module to Spring Security 7.0
-description: Update usages of Spring Security Core APIs that were renamed or replaced in Spring Security 7.0. The `check` method of the authorization managers became `authorize`, and the pre/post template defaults were replaced by the annotation template expression defaults.
+description: Update usages of Spring Security Core APIs that were renamed or replaced in Spring Security 7.0. The `check` method of the authorization managers became `authorize`, and the pre/post template defaults were replaced by the annotation template expression defaults. Usages of the removed `Base64` codec are flagged to use `java.util.Base64`.
 preconditions:
   - org.openrewrite.Singleton
 recipeList:
@@ -48,12 +49,15 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.security.authorization.method.PrePostTemplateDefaults
       newFullyQualifiedTypeName: org.springframework.security.core.annotation.AnnotationTemplateExpressionDefaults
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use java.util.Base64 instead."
+      typePattern: org.springframework.security.crypto.codec.Base64
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.security7.MigrateSpringSecurityConfig_7_0
 displayName: Migrate the Spring Security Config module to Spring Security 7.0
-description: Update usages of Spring Security Config APIs that were removed in Spring Security 7.0. The object post processor moved out of the annotation package, and the Spring MVC security annotation was folded into the web security one.
+description: Update usages of Spring Security Config APIs that were removed in Spring Security 7.0. The object post processor moved out of the annotation package, and the Spring MVC security annotation was folded into the web security one. Usages of `authorizeRequests`, the URL authorization configurers and the message security configuration, all removed, are flagged with their replacements.
 preconditions:
   - org.openrewrite.Singleton
 recipeList:
@@ -63,12 +67,33 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.security.config.annotation.web.servlet.configuration.EnableWebMvcSecurity
       newFullyQualifiedTypeName: org.springframework.security.config.annotation.web.configuration.EnableWebSecurity
+  - org.openrewrite.java.AddCommentToMethodInvocations:
+      comment: "Removed in Spring Security 7.0. Use authorizeHttpRequests instead, with WebExpressionAuthorizationManager for SpEL expressions."
+      methodPattern: org.springframework.security.config.annotation.web.builders.HttpSecurity authorizeRequests(..)
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use AuthorizeHttpRequestsConfigurer, through HttpSecurity#authorizeHttpRequests, instead."
+      typePattern: org.springframework.security.config.annotation.web.configurers.AbstractInterceptUrlConfigurer
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use AuthorizeHttpRequestsConfigurer, through HttpSecurity#authorizeHttpRequests, instead."
+      typePattern: org.springframework.security.config.annotation.web.configurers.ExpressionUrlAuthorizationConfigurer
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use AuthorizeHttpRequestsConfigurer, through HttpSecurity#authorizeHttpRequests, instead."
+      typePattern: org.springframework.security.config.annotation.web.configurers.UrlAuthorizationConfigurer
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use @EnableWebSocketSecurity with a MessageMatcherDelegatingAuthorizationManager bean instead."
+      typePattern: org.springframework.security.config.annotation.web.socket.AbstractSecurityWebSocketMessageBrokerConfigurer
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use MessageMatcherDelegatingAuthorizationManager instead."
+      typePattern: org.springframework.security.config.annotation.web.messaging.MessageSecurityMetadataSourceRegistry
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use PathPatternMessageMatcher, for example PathPatternMessageMatcher.withDefaults().matcher(\"/destination/**\")."
+      typePattern: org.springframework.security.messaging.util.matcher.SimpDestinationMessageMatcher
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.security7.MigrateSpringSecurityWeb_7_0
 displayName: Migrate the Spring Security Web module to Spring Security 7.0
-description: Add the `spring-security-webauthn` module, which Spring Security 7.0 split out of the web module, to projects that use the WebAuthn support, and mark the request matchers removed in Spring Security 7.0.
+description: Add the `spring-security-webauthn` module, which Spring Security 7.0 split out of the web module, to projects that use the WebAuthn support, and flag the request matchers, port resolver, lazy CSRF token repository and request transformer removed in Spring Security 7.0.
 preconditions:
   - org.openrewrite.Singleton
 recipeList:
@@ -85,6 +110,27 @@ recipeList:
   - org.openrewrite.java.AddCommentToImport:
       comment: "Removed in Spring Security 7.0. Use PathPatternRequestMatcher, for example PathPatternRequestMatcher.withDefaults().matcher(\"/path/**\")."
       typePattern: org.springframework.security.web.servlet.util.matcher.MvcRequestMatcher
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use the wrapped CsrfTokenRepository directly: CsrfTokenRepository#loadDeferredToken already defers loading the token."
+      typePattern: org.springframework.security.web.csrf.LazyCsrfTokenRepository
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use PathPatternRequestTransformer instead."
+      typePattern: org.springframework.security.web.access.HandlerMappingIntrospectorRequestTransformer
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0 without a replacement. Remove this usage."
+      typePattern: org.springframework.security.web.PortResolver
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0 without a replacement. Remove this usage."
+      typePattern: org.springframework.security.web.PortResolverImpl
+  - org.openrewrite.java.AddCommentToMethodInvocations:
+      comment: "Removed in Spring Security 7.0 without a replacement. Remove this call."
+      methodPattern: org.springframework.security.web.access.channel.AbstractRetryEntryPoint setPortResolver(..)
+  - org.openrewrite.java.AddCommentToMethodInvocations:
+      comment: "Removed in Spring Security 7.0 without a replacement. Remove this call."
+      methodPattern: org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint setPortResolver(..)
+  - org.openrewrite.java.AddCommentToMethodInvocations:
+      comment: "Removed in Spring Security 7.0 without a replacement. Remove this call."
+      methodPattern: org.springframework.security.web.savedrequest.HttpSessionRequestCache setPortResolver(..)
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
@@ -189,7 +235,7 @@ recipeList:
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.security7.MigrateSpringSecurityOAuth2Client_7_0
 displayName: Migrate the Spring Security OAuth2 Client module to Spring Security 7.0
-description: Replace the token response clients removed in Spring Security 7.0 with their `RestClient` based successors. Code that customized the removed clients through their request entity converter or `RestOperations` setters needs to move to the parameters converter and `RestClient` setters of the new clients. The password grant was removed without replacement.
+description: Replace the token response clients removed in Spring Security 7.0 with their `RestClient` based successors. Code that customized the removed clients through their request entity converter or `RestOperations` setters needs to move to the parameters converter and `RestClient` setters of the new clients. The password grant was removed without replacement. Usages of the removed request entity converters and of the password grant are flagged.
 preconditions:
   - org.openrewrite.Singleton
 recipeList:
@@ -208,6 +254,45 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.security.oauth2.client.endpoint.DefaultTokenExchangeTokenResponseClient
       newFullyQualifiedTypeName: org.springframework.security.oauth2.client.endpoint.RestClientTokenExchangeTokenResponseClient
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use DefaultOAuth2TokenRequestParametersConverter with setParametersConverter on the RestClient or WebClient token response client instead."
+      typePattern: org.springframework.security.oauth2.client.endpoint.OAuth2AuthorizationCodeGrantRequestEntityConverter
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use DefaultOAuth2TokenRequestParametersConverter with setParametersConverter on the RestClient or WebClient token response client instead."
+      typePattern: org.springframework.security.oauth2.client.endpoint.OAuth2ClientCredentialsGrantRequestEntityConverter
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use DefaultOAuth2TokenRequestParametersConverter with setParametersConverter on the RestClient or WebClient token response client instead."
+      typePattern: org.springframework.security.oauth2.client.endpoint.OAuth2RefreshTokenGrantRequestEntityConverter
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use DefaultOAuth2TokenRequestParametersConverter with setParametersConverter on the RestClient or WebClient token response client instead."
+      typePattern: org.springframework.security.oauth2.client.endpoint.JwtBearerGrantRequestEntityConverter
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use DefaultOAuth2TokenRequestParametersConverter with setParametersConverter on the RestClient or WebClient token response client instead."
+      typePattern: org.springframework.security.oauth2.client.endpoint.TokenExchangeGrantRequestEntityConverter
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0 without a replacement. The OAuth 2.0 Security Best Current Practice disallows the password grant: use another grant type, such as authorization_code or client_credentials."
+      typePattern: org.springframework.security.oauth2.client.PasswordOAuth2AuthorizedClientProvider
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0 without a replacement. The OAuth 2.0 Security Best Current Practice disallows the password grant: use another grant type, such as authorization_code or client_credentials."
+      typePattern: org.springframework.security.oauth2.client.PasswordReactiveOAuth2AuthorizedClientProvider
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0 without a replacement. The OAuth 2.0 Security Best Current Practice disallows the password grant: use another grant type, such as authorization_code or client_credentials."
+      typePattern: org.springframework.security.oauth2.client.endpoint.DefaultPasswordTokenResponseClient
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0 without a replacement. The OAuth 2.0 Security Best Current Practice disallows the password grant: use another grant type, such as authorization_code or client_credentials."
+      typePattern: org.springframework.security.oauth2.client.endpoint.WebClientReactivePasswordTokenResponseClient
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0 without a replacement. The OAuth 2.0 Security Best Current Practice disallows the password grant: use another grant type, such as authorization_code or client_credentials."
+      typePattern: org.springframework.security.oauth2.client.endpoint.OAuth2PasswordGrantRequest
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0 without a replacement. The OAuth 2.0 Security Best Current Practice disallows the password grant: use another grant type, such as authorization_code or client_credentials."
+      typePattern: org.springframework.security.oauth2.client.endpoint.OAuth2PasswordGrantRequestEntityConverter
+  - org.openrewrite.java.AddCommentToMethodInvocations:
+      comment: "Removed in Spring Security 7.0 without a replacement. The OAuth 2.0 Security Best Current Practice disallows the password grant: use another grant type, such as authorization_code or client_credentials."
+      methodPattern: org.springframework.security.oauth2.client.OAuth2AuthorizedClientProviderBuilder password(..)
+  - org.openrewrite.java.AddCommentToMethodInvocations:
+      comment: "Removed in Spring Security 7.0 without a replacement. The OAuth 2.0 Security Best Current Practice disallows the password grant: use another grant type, such as authorization_code or client_credentials."
+      methodPattern: org.springframework.security.oauth2.client.ReactiveOAuth2AuthorizedClientProviderBuilder password(..)
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
@@ -234,7 +319,7 @@ recipeList:
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.security7.MigrateSpringSecuritySaml2_7_0
 displayName: Migrate the Spring Security SAML2 Service Provider module to Spring Security 7.0
-description: Update usages of Spring Security SAML2 APIs that were removed in Spring Security 7.0. The OpenSAML 4 components were removed in favor of the OpenSAML 5 ones, explicitly declared OpenSAML dependencies move to the 5.x line, and the asserting party details accessors were replaced by the asserting party metadata ones.
+description: Update usages of Spring Security SAML2 APIs that were removed in Spring Security 7.0. The OpenSAML 4 components were removed in favor of the OpenSAML 5 ones, explicitly declared OpenSAML dependencies move to the 5.x line, and the asserting party details accessors were replaced by the asserting party metadata ones. Usages of the removed `OpenSamlRelyingPartyRegistration` are flagged.
 preconditions:
   - org.openrewrite.Singleton
 recipeList:
@@ -296,6 +381,9 @@ recipeList:
   - org.openrewrite.java.ChangeMethodName:
       methodPattern: org.springframework.security.saml2.provider.service.registration.RelyingPartyRegistration$Builder assertingPartyDetails(..)
       newMethodName: assertingPartyMetadata
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Check registration.getAssertingPartyMetadata() instanceof OpenSamlAssertingPartyDetails instead."
+      typePattern: org.springframework.security.saml2.provider.service.registration.OpenSamlRelyingPartyRegistration
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
@@ -335,3 +423,15 @@ recipeList:
       newGroupId: org.springframework.security
       newArtifactId: spring-security-kerberos-web
       newVersion: 7.0.x
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.spring.security7.MigrateSpringSecurityLdap_7_0
+displayName: Migrate the Spring Security LDAP module to Spring Security 7.0
+description: Flag usages of the embedded ApacheDS server container, which Spring Security 7.0 removed in favor of the UnboundID one.
+preconditions:
+  - org.openrewrite.Singleton
+recipeList:
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use UnboundIdContainer, with the com.unboundid:unboundid-ldapsdk dependency, instead."
+      typePattern: org.springframework.security.ldap.server.ApacheDSContainer

@@ -19,13 +19,6 @@ recipeList:
       oldPackageName: org.springframework.boot.autoconfigure.security.oauth2.resource.servlet
       newPackageName: org.springframework.boot.security.oauth2.server.resource.autoconfigure.servlet
 
-  - org.openrewrite.java.ChangePackage:
-      oldPackageName: org.springframework.boot.autoconfigure.security.oauth2.client.reactive
-      newPackageName: org.springframework.boot.security.oauth2.client.autoconfigure.reactive
-  - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientWebSecurityAutoConfiguration
-      newFullyQualifiedTypeName: org.springframework.boot.security.oauth2.client.autoconfigure.servlet.OAuth2ClientWebSecurityAutoConfiguration
-
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.boot4.MigrateSecurityOAuth2ResourceServerStarter

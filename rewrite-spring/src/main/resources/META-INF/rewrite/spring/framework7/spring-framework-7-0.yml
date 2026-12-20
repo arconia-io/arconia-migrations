@@ -28,6 +28,7 @@ recipeList:
   - io.arconia.rewrite.spring.framework7.MigrateSpringWebFlux_7_0
   - io.arconia.rewrite.spring.framework7.MigrateSpringWebMvc_7_0
   - io.arconia.rewrite.spring.framework7.MigrateSpringOrm_7_0
+  - io.arconia.rewrite.spring.framework7.MigrateSpringWebSocket_7_0
 
   # Spring Retry
   - io.arconia.rewrite.spring.framework7.MigrateSpringRetryToSpringFramework
@@ -70,7 +71,7 @@ recipeList:
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.framework7.MigrateSpringCore_7_0
 displayName: Migrate the Spring Core module to Spring Framework 7.0
-description: Update usages of Spring Core APIs that were renamed or replaced in Spring Framework 7.0.
+description: Update usages of Spring Core APIs that were renamed or replaced in Spring Framework 7.0, and flag usages of the removed `ListenableFuture` support, `AsyncListenableTaskExecutor` and theme support.
 preconditions:
   - org.openrewrite.Singleton
 recipeList:
@@ -89,6 +90,42 @@ recipeList:
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
       existingFullyQualifiedConstantName: org.springframework.aot.hint.MemberCategory.PUBLIC_FIELDS
       fullyQualifiedConstantName: org.springframework.aot.hint.MemberCategory.ACCESS_PUBLIC_FIELDS
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use java.util.concurrent.CompletableFuture instead."
+      typePattern: org.springframework.util.concurrent.ListenableFuture
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use java.util.concurrent.CompletableFuture instead."
+      typePattern: org.springframework.util.concurrent.SettableListenableFuture
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use java.util.concurrent.CompletableFuture instead."
+      typePattern: org.springframework.util.concurrent.ListenableFutureAdapter
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use java.util.concurrent.CompletableFuture instead."
+      typePattern: org.springframework.util.concurrent.ListenableFutureTask
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use java.util.concurrent.CompletableFuture instead."
+      typePattern: org.springframework.util.concurrent.CompletableToListenableFutureAdapter
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use java.util.concurrent.CompletableFuture instead."
+      typePattern: org.springframework.util.concurrent.ListenableFutureCallbackRegistry
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use CompletableFuture#whenComplete instead."
+      typePattern: org.springframework.util.concurrent.ListenableFutureCallback
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use CompletableFuture#whenComplete instead."
+      typePattern: org.springframework.util.concurrent.SuccessCallback
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use CompletableFuture#whenComplete instead."
+      typePattern: org.springframework.util.concurrent.FailureCallback
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use Mono#toFuture instead."
+      typePattern: org.springframework.util.concurrent.MonoToListenableFutureAdapter
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use AsyncTaskExecutor and its submitCompletable methods instead."
+      typePattern: org.springframework.core.task.AsyncListenableTaskExecutor
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0 without a replacement. Use CSS instead."
+      typePattern: org.springframework.ui.context..*
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
@@ -111,7 +148,7 @@ recipeList:
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.framework7.MigrateSpringWeb_7_0
 displayName: Migrate the Spring Web module to Spring Framework 7.0
-description: Update usages of Spring Web APIs that were renamed or replaced in Spring Framework 7.0.
+description: Update usages of Spring Web APIs that were renamed or replaced in Spring Framework 7.0, and flag usages of the removed ones that have no direct equivalent.
 preconditions:
   - org.openrewrite.Singleton
 recipeList:
@@ -130,12 +167,33 @@ recipeList:
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
       existingFullyQualifiedConstantName: org.springframework.http.HttpStatus.UNPROCESSABLE_ENTITY
       fullyQualifiedConstantName: org.springframework.http.HttpStatus.UNPROCESSABLE_CONTENT
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.http.client.reactive.ReactorResourceFactory
+      newFullyQualifiedTypeName: org.springframework.http.client.ReactorResourceFactory
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.http.client.ReactorNettyClientRequestFactory
+      newFullyQualifiedTypeName: org.springframework.http.client.ReactorClientHttpRequestFactory
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use another ClientHttpRequestFactory implementation instead, for example JdkClientHttpRequestFactory."
+      typePattern: org.springframework.http.client.OkHttp3ClientHttpRequestFactory
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Configure observations with WebHttpHandlerBuilder#observationRegistry instead."
+      typePattern: org.springframework.web.filter.reactive.ServerHttpObservationFilter
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use ReactorHttpExchangeAdapter instead."
+      typePattern: org.springframework.web.service.invoker.HttpClientAdapter
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use ResponseCookie instead."
+      typePattern: org.springframework.web.util.CookieGenerator
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Catch jakarta.servlet.ServletException instead: Spring stopped throwing this exception in 6.0."
+      typePattern: org.springframework.web.util.NestedServletException
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.framework7.MigrateSpringWebFlux_7_0
 displayName: Migrate the Spring WebFlux module to Spring Framework 7.0
-description: Update usages of Spring WebFlux APIs that were renamed or replaced in Spring Framework 7.0.
+description: Update usages of Spring WebFlux APIs that were renamed or replaced in Spring Framework 7.0, and flag usages of the removed WebJars resolver and Undertow WebSocket client.
 preconditions:
   - org.openrewrite.Singleton
 recipeList:
@@ -160,6 +218,15 @@ recipeList:
       newMethodName: fragmentsProducer
       matchOverrides: true
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.web.reactive.socket.server.upgrade.TomcatRequestUpgradeStrategy
+      newFullyQualifiedTypeName: org.springframework.web.reactive.socket.server.upgrade.StandardWebSocketUpgradeStrategy
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use LiteWebJarsResourceResolver with org.webjars:webjars-locator-lite instead of webjars-locator-core."
+      typePattern: org.springframework.web.reactive.resource.WebJarsResourceResolver
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0 because Undertow does not support Servlet 6.1. Use another web server instead, such as Tomcat, Jetty or Reactor Netty."
+      typePattern: org.springframework.web.reactive.socket.client.UndertowWebSocketClient
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.web.reactive.function.client.WebClientResponseException$UnprocessableEntity
       newFullyQualifiedTypeName: org.springframework.web.reactive.function.client.WebClientResponseException$UnprocessableContent
 
@@ -167,7 +234,7 @@ recipeList:
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.framework7.MigrateSpringWebMvc_7_0
 displayName: Migrate the Spring Web MVC module to Spring Framework 7.0
-description: Update usages of Spring Web MVC APIs that were renamed or replaced in Spring Framework 7.0.
+description: Update usages of Spring Web MVC APIs that were renamed or replaced in Spring Framework 7.0, and flag usages of the removed WebJars resolver, theme support, view resolvers and `LastModified` interface.
 preconditions:
   - org.openrewrite.Singleton
 recipeList:
@@ -189,3 +256,48 @@ recipeList:
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
       existingFullyQualifiedConstantName: org.springframework.web.servlet.support.RequestContext.jstlPresent
       fullyQualifiedConstantName: org.springframework.web.servlet.support.RequestContext.JSTL_PRESENT
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use LiteWebJarsResourceResolver with org.webjars:webjars-locator-lite instead of webjars-locator-core."
+      typePattern: org.springframework.web.servlet.resource.WebJarsResourceResolver
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0 without a replacement. Use CSS instead."
+      typePattern: org.springframework.web.servlet.theme..*
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0 without a replacement. Use CSS instead."
+      typePattern: org.springframework.web.servlet.ThemeResolver
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use one of Spring's common ViewResolver implementations or a custom one instead."
+      typePattern: org.springframework.web.servlet.view.ResourceBundleViewResolver
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use one of Spring's common ViewResolver implementations or a custom one instead."
+      typePattern: org.springframework.web.servlet.view.XmlViewResolver
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use WebRequest#checkNotModified, or return a ResponseEntity with an ETag or Last-Modified header, instead."
+      typePattern: org.springframework.web.servlet.mvc.LastModified
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.spring.framework7.MigrateSpringWebSocket_7_0
+displayName: Migrate the Spring WebSocket module to Spring Framework 7.0
+description: Replace the Tomcat and WebSphere request upgrade strategies, which extended the standard one and were removed in Spring Framework 7.0, with `StandardWebSocketUpgradeStrategy`, and flag usages of the removed GlassFish, WebLogic and Undertow support.
+preconditions:
+  - org.openrewrite.Singleton
+recipeList:
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.web.socket.server.standard.TomcatRequestUpgradeStrategy
+      newFullyQualifiedTypeName: org.springframework.web.socket.server.standard.StandardWebSocketUpgradeStrategy
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.web.socket.server.standard.WebSphereRequestUpgradeStrategy
+      newFullyQualifiedTypeName: org.springframework.web.socket.server.standard.StandardWebSocketUpgradeStrategy
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use StandardWebSocketUpgradeStrategy, which relies on the standard Jakarta WebSocket API, instead."
+      typePattern: org.springframework.web.socket.server.standard.GlassFishRequestUpgradeStrategy
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0. Use StandardWebSocketUpgradeStrategy, which relies on the standard Jakarta WebSocket API, instead."
+      typePattern: org.springframework.web.socket.server.standard.WebLogicRequestUpgradeStrategy
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0 because Undertow does not support Servlet 6.1. Use another web server instead, such as Tomcat or Jetty."
+      typePattern: org.springframework.web.socket.server.standard.UndertowRequestUpgradeStrategy
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0 because Undertow does not support Servlet 6.1. Use another SockJS transport instead, such as RestTemplateXhrTransport."
+      typePattern: org.springframework.web.socket.sockjs.client.UndertowXhrTransport

@@ -14,6 +14,7 @@ import static org.openrewrite.gradle.toolingapi.Assertions.withToolingApi;
 import static org.openrewrite.java.Assertions.java;
 import static org.openrewrite.maven.Assertions.pomXml;
 import static org.openrewrite.properties.Assertions.properties;
+import static org.openrewrite.yaml.Assertions.yaml;
 
 class UpgradeSpringAi_2_0_Tests implements RewriteTest {
 
@@ -1268,6 +1269,105 @@ class UpgradeSpringAi_2_0_Tests implements RewriteTest {
                         spring.ai.retry.max-attempts=5
                         """,
                         s -> s.path("src/main/resources/application.properties"))
+        );
+    }
+
+    @Test
+    void openAiSdkModuleTypes() {
+        rewriteRun(
+                spec -> spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
+                        "spring-ai-openai-sdk-1.1")),
+                //language=java
+                java(
+                        """
+                        import org.springframework.ai.openaisdk.OpenAiSdkChatModel;
+                        import org.springframework.ai.openaisdk.OpenAiSdkChatOptions;
+
+                        class ChatConfig {
+                            OpenAiSdkChatModel chatModel = null;
+                            OpenAiSdkChatOptions chatOptions = null;
+                        }
+                        """,
+                        """
+                        import org.springframework.ai.openai.OpenAiChatModel;
+                        import org.springframework.ai.openai.OpenAiChatOptions;
+
+                        class ChatConfig {
+                            OpenAiChatModel chatModel = null;
+                            OpenAiChatOptions chatOptions = null;
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void removedOpenAiClientAndModelIntegrations() {
+        rewriteRun(
+                spec -> spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
+                        "spring-ai-openai-1.1", "spring-ai-azure-openai-1.1")),
+                //language=java
+                java(
+                        """
+                        import org.springframework.ai.azure.openai.AzureOpenAiChatModel;
+                        import org.springframework.ai.openai.api.OpenAiApi;
+
+                        class ChatConfig {
+                            OpenAiApi openAiApi = null;
+                            AzureOpenAiChatModel azureChatModel = null;
+                        }
+                        """,
+                        """
+                        /* Removed in Spring AI 2.0. Use the OpenAI module (spring-ai-openai), which supports Microsoft Foundry, and drop the Azure prefix, for example OpenAiChatModel. */
+                        import org.springframework.ai.azure.openai.AzureOpenAiChatModel;
+                        /* Removed in Spring AI 2.0, which uses the OpenAI Java SDK. Configure the connection on the options instead, for example OpenAiChatOptions.builder().apiKey(...). */
+                        import org.springframework.ai.openai.api.OpenAiApi;
+
+                        class ChatConfig {
+                            OpenAiApi openAiApi = null;
+                            AzureOpenAiChatModel azureChatModel = null;
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void openAiSdkProperties() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        spring.ai.openai-sdk.api-key=secret
+                        spring.ai.openai-sdk.chat.options.model=gpt-5-mini
+                        spring.ai.openai-sdk.chat.options.temperature=0.2
+                        """,
+                        """
+                        spring.ai.openai.api-key=secret
+                        spring.ai.openai.chat.model=gpt-5-mini
+                        spring.ai.openai.chat.temperature=0.2
+                        """,
+                        s -> s.path("src/main/resources/application.properties")),
+                //language=yaml
+                yaml(
+                        """
+                        spring:
+                          ai:
+                            openai-sdk:
+                              api-key: secret
+                              chat:
+                                options:
+                                  model: gpt-5-mini
+                        """,
+                        """
+                        spring:
+                          ai:
+                            openai:
+                              api-key: secret
+                              chat:
+                                model: gpt-5-mini
+                        """,
+                        s -> s.path("src/main/resources/application.yml"))
         );
     }
 

@@ -27,30 +27,22 @@ class UpgradeSpringBootModulesSecurityOAuth2ResourceServer_4_0_Tests implements 
                 //language=java
                 java(
                         """
-                        import org.springframework.boot.autoconfigure.security.oauth2.client.reactive.ReactiveOAuth2ClientAutoConfiguration;
-                        import org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientWebSecurityAutoConfiguration;
                         import org.springframework.boot.autoconfigure.security.oauth2.resource.OAuth2ResourceServerProperties;
                         import org.springframework.boot.autoconfigure.security.oauth2.resource.reactive.ReactiveOAuth2ResourceServerAutoConfiguration;
                         import org.springframework.boot.autoconfigure.security.oauth2.resource.servlet.OAuth2ResourceServerAutoConfiguration;
 
                         class Demo {
-                            ReactiveOAuth2ClientAutoConfiguration reactiveClientAutoConfiguration = null;
-                            OAuth2ClientWebSecurityAutoConfiguration clientWebSecurityAutoConfiguration = null;
                             OAuth2ResourceServerProperties resourceServerProperties = null;
                             ReactiveOAuth2ResourceServerAutoConfiguration reactiveResourceServerAutoConfiguration = null;
                             OAuth2ResourceServerAutoConfiguration resourceServerAutoConfiguration = null;
                         }
                         """,
                         """
-                        import org.springframework.boot.security.oauth2.client.autoconfigure.reactive.ReactiveOAuth2ClientAutoConfiguration;
-                        import org.springframework.boot.security.oauth2.client.autoconfigure.servlet.OAuth2ClientWebSecurityAutoConfiguration;
                         import org.springframework.boot.security.oauth2.server.resource.autoconfigure.OAuth2ResourceServerProperties;
                         import org.springframework.boot.security.oauth2.server.resource.autoconfigure.reactive.ReactiveOAuth2ResourceServerAutoConfiguration;
                         import org.springframework.boot.security.oauth2.server.resource.autoconfigure.servlet.OAuth2ResourceServerAutoConfiguration;
 
                         class Demo {
-                            ReactiveOAuth2ClientAutoConfiguration reactiveClientAutoConfiguration = null;
-                            OAuth2ClientWebSecurityAutoConfiguration clientWebSecurityAutoConfiguration = null;
                             OAuth2ResourceServerProperties resourceServerProperties = null;
                             ReactiveOAuth2ResourceServerAutoConfiguration reactiveResourceServerAutoConfiguration = null;
                             OAuth2ResourceServerAutoConfiguration resourceServerAutoConfiguration = null;

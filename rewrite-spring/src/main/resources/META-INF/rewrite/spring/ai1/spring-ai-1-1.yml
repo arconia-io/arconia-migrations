@@ -140,6 +140,9 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.ai.mcp.server.autoconfigure.McpWebMvcServerAutoConfiguration
       newFullyQualifiedTypeName: org.springframework.ai.mcp.server.autoconfigure.McpServerSseWebMvcAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.mcp.server.autoconfigure.McpServerObjectMapperAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.ai.mcp.server.common.autoconfigure.McpServerObjectMapperAutoConfiguration
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
@@ -167,3 +170,9 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.ai.openai.audio.speech.StreamingSpeechModel
       newFullyQualifiedTypeName: org.springframework.ai.audio.tts.StreamingTextToSpeechModel
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.ai.vectorstore.GemFireAiSearchFilterExpressionConverter
+      newFullyQualifiedTypeName: org.springframework.ai.vectorstore.gemfire.GemFireAiSearchFilterExpressionConverter
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring AI 1.1. Use OllamaChatOptions for chat models or OllamaEmbeddingOptions for embedding models."
+      typePattern: org.springframework.ai.ollama.api.OllamaOptions

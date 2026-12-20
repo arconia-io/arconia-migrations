@@ -9,6 +9,12 @@ tags:
 preconditions:
   - org.openrewrite.Singleton
 recipeList:
+  # The OpenAI SDK module became the OpenAI module. Renamed first, so that the generated renames
+  # also move the former SDK options to their Spring AI 2.0 keys.
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "spring.ai.openai-sdk"
+      newPropertyKey: "spring.ai.openai"
+      includeSubProperties: true
   - io.arconia.rewrite.spring.ai2.UpgradeSpringAiPropertiesGenerated_2_0
 
   # Spring AI 2.0 passes the same value to the Spring Framework retry support, which doesn't count the first call.
