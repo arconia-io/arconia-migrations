@@ -838,6 +838,14 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: "spring.datasource.sql-script-encoding"
       newPropertyKey: "spring.sql.init.encoding"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.datasource.tomcat.use-disposable-connection-facade"
+      comment: "Deprecated Spring Boot property."
+      commentOutProperty: false
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.datasource.tomcat.use-statement-facade"
+      comment: "Deprecated Spring Boot property."
+      commentOutProperty: false
   # spring-boot-jetty
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: "server.jetty.accesslog.date-format"
