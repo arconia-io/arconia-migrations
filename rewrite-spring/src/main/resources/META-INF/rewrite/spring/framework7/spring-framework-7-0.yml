@@ -27,9 +27,44 @@ recipeList:
   - io.arconia.rewrite.spring.framework7.MigrateSpringWeb_7_0
   - io.arconia.rewrite.spring.framework7.MigrateSpringWebFlux_7_0
   - io.arconia.rewrite.spring.framework7.MigrateSpringWebMvc_7_0
+  - io.arconia.rewrite.spring.framework7.MigrateSpringOrm_7_0
 
   # Spring Retry
   - io.arconia.rewrite.spring.framework7.MigrateSpringRetryToSpringFramework
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.spring.framework7.MigrateSpringOrm_7_0
+displayName: Migrate the Spring ORM module to Spring Framework 7.0
+description: Move the Hibernate support from `org.springframework.orm.hibernate5`, removed in Spring Framework 7.0, to `org.springframework.orm.jpa.hibernate`, which supersedes it. Types without an equivalent, such as `HibernateTemplate` and the `OpenSessionInView` support, are marked with a comment.
+preconditions:
+  - org.openrewrite.Singleton
+recipeList:
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.orm.hibernate5.HibernateExceptionTranslator
+      newFullyQualifiedTypeName: org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.orm.hibernate5.HibernateTransactionManager
+      newFullyQualifiedTypeName: org.springframework.orm.jpa.hibernate.HibernateTransactionManager
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.orm.hibernate5.LocalSessionFactoryBean
+      newFullyQualifiedTypeName: org.springframework.orm.jpa.hibernate.LocalSessionFactoryBean
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.orm.hibernate5.LocalSessionFactoryBuilder
+      newFullyQualifiedTypeName: org.springframework.orm.jpa.hibernate.LocalSessionFactoryBuilder
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.orm.hibernate5.SessionHolder
+      newFullyQualifiedTypeName: org.springframework.orm.jpa.hibernate.SessionHolder
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.orm.hibernate5.SpringBeanContainer
+      newFullyQualifiedTypeName: org.springframework.orm.jpa.hibernate.SpringBeanContainer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.orm.hibernate5.SpringSessionContext
+      newFullyQualifiedTypeName: org.springframework.orm.jpa.hibernate.SpringSessionContext
+  # Runs after the type changes, so it only marks the types without an equivalent.
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Framework 7.0 without a replacement in org.springframework.orm.jpa.hibernate. Use the Hibernate API or JPA directly."
+      typePattern: org.springframework.orm.hibernate5..*
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

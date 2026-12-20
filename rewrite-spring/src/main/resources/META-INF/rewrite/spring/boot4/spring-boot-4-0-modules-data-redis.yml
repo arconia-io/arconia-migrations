@@ -28,9 +28,6 @@ recipeList:
       oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
       newFullyQualifiedTypeName: org.springframework.boot.data.redis.autoconfigure.DataRedisRepositoriesAutoConfiguration
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.data.redis.RedisUrl
-      newFullyQualifiedTypeName: org.springframework.boot.data.redis.autoconfigure.DataRedisUrl
-  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.data.redis.JedisClientConfigurationBuilderCustomizer
       newFullyQualifiedTypeName: org.springframework.boot.data.redis.autoconfigure.JedisClientConfigurationBuilderCustomizer
   - org.openrewrite.java.ChangeType:
@@ -48,9 +45,6 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.actuate.autoconfigure.metrics.redis.LettuceMetricsAutoConfiguration
       newFullyQualifiedTypeName: org.springframework.boot.data.redis.autoconfigure.observation.LettuceObservationAutoConfiguration
-  - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.actuate.data.redis.RedisHealth
-      newFullyQualifiedTypeName: org.springframework.boot.data.redis.health.DataRedisHealth
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.actuate.data.redis.RedisHealthIndicator
       newFullyQualifiedTypeName: org.springframework.boot.data.redis.health.DataRedisHealthIndicator

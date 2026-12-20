@@ -14,9 +14,10 @@ recipeList:
   - org.openrewrite.java.ChangePackage:
       oldPackageName: org.springframework.boot.autoconfigure.integration
       newPackageName: org.springframework.boot.integration.autoconfigure
+
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.actuate.autoconfigure.metrics.integration.IntegrationMetricsAutoConfiguration
-      newFullyQualifiedTypeName: org.springframework.boot.integration.autoconfigure.metrics.IntegrationMetricsAutoConfiguration
+      oldFullyQualifiedTypeName: org.springframework.boot.actuate.autoconfigure.integration.IntegrationGraphEndpointAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.integration.autoconfigure.IntegrationGraphEndpointAutoConfiguration
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

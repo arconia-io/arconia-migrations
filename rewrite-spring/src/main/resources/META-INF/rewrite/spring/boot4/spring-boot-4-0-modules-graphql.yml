@@ -25,6 +25,37 @@ recipeList:
       oldPackageName: org.springframework.boot.test.autoconfigure.graphql.tester
       newPackageName: org.springframework.boot.graphql.test.autoconfigure.tester
 
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.graphql.data.GraphQlQueryByExampleAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.graphql.autoconfigure.data.GraphQlQueryByExampleAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.graphql.data.GraphQlQuerydslAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.graphql.autoconfigure.data.GraphQlQuerydslAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.graphql.data.GraphQlReactiveQueryByExampleAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.graphql.autoconfigure.data.GraphQlReactiveQueryByExampleAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.graphql.data.GraphQlReactiveQuerydslAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.graphql.autoconfigure.data.GraphQlReactiveQuerydslAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.graphql.reactive.GraphQlWebFluxAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.graphql.autoconfigure.reactive.GraphQlWebFluxAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.graphql.rsocket.GraphQlRSocketAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.graphql.autoconfigure.rsocket.GraphQlRSocketAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.graphql.rsocket.RSocketGraphQlClientAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.graphql.autoconfigure.rsocket.RSocketGraphQlClientAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.graphql.security.GraphQlWebFluxSecurityAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.graphql.autoconfigure.security.GraphQlWebFluxSecurityAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.graphql.security.GraphQlWebMvcSecurityAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.graphql.autoconfigure.security.GraphQlWebMvcSecurityAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.graphql.servlet.GraphQlWebMvcAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.graphql.autoconfigure.servlet.GraphQlWebMvcAutoConfiguration
+
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.boot4.MigrateGraphQlTest

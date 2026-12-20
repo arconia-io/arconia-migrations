@@ -63,5 +63,6 @@ recipeList:
   - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
       groupId: org.springdoc
       artifactId: "*"
-      newVersion: 3.2.x
+      # The last release built on Spring Boot 4.1: springdoc-openapi 3.2.1 moved to Spring Boot 4.2.
+      newVersion: 3.2.0
       overrideManagedVersion: true

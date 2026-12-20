@@ -19,6 +19,37 @@ recipeList:
       oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.webservices.client.WebServiceTemplateAutoConfiguration
       newFullyQualifiedTypeName: org.springframework.boot.webservices.autoconfigure.client.WebServiceTemplateAutoConfiguration
 
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.webservices.client.AutoConfigureMockWebServiceServer
+      newFullyQualifiedTypeName: org.springframework.boot.webservices.test.autoconfigure.client.AutoConfigureMockWebServiceServer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.webservices.client.AutoConfigureWebServiceClient
+      newFullyQualifiedTypeName: org.springframework.boot.webservices.test.autoconfigure.client.AutoConfigureWebServiceClient
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.webservices.test.autoconfigure.client.MockWebServiceServerAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener
+      newFullyQualifiedTypeName: org.springframework.boot.webservices.test.autoconfigure.client.MockWebServiceServerTestExecutionListener
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.webservices.client.WebServiceClientTemplateAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.webservices.test.autoconfigure.client.WebServiceClientTemplateAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.webservices.client.WebServiceClientTest
+      newFullyQualifiedTypeName: org.springframework.boot.webservices.test.autoconfigure.client.WebServiceClientTest
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.webservices.server.AutoConfigureMockWebServiceClient
+      newFullyQualifiedTypeName: org.springframework.boot.webservices.test.autoconfigure.server.AutoConfigureMockWebServiceClient
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.webservices.server.AutoConfigureWebServiceServer
+      newFullyQualifiedTypeName: org.springframework.boot.webservices.test.autoconfigure.server.AutoConfigureWebServiceServer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.webservices.server.MockWebServiceClientAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.webservices.test.autoconfigure.server.MockWebServiceClientAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.webservices.server.WebServiceServerTest
+      newFullyQualifiedTypeName: org.springframework.boot.webservices.test.autoconfigure.server.WebServiceServerTest
+
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.boot4.MigrateWebServicesStarter

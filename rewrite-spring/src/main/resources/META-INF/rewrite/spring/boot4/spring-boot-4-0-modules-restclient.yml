@@ -57,9 +57,6 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.web.client.RestClientTest
       newFullyQualifiedTypeName: org.springframework.boot.restclient.test.autoconfigure.RestClientTest
-  - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.web.client.AutoConfigureMockRestServiceServer
-      newFullyQualifiedTypeName: org.springframework.boot.restclient.test.autoconfigure.AutoConfigureMockRestServiceServer
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

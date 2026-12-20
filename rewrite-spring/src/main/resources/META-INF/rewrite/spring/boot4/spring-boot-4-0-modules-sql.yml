@@ -14,8 +14,5 @@ recipeList:
       oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.sql.init.OnDatabaseInitializationCondition
       newFullyQualifiedTypeName: org.springframework.boot.sql.autoconfigure.init.OnDatabaseInitializationCondition
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.sql.init.SettingsCreator
-      newFullyQualifiedTypeName: org.springframework.boot.sql.autoconfigure.init.SettingsCreator
-  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.sql.init.SqlInitializationProperties
       newFullyQualifiedTypeName: org.springframework.boot.sql.autoconfigure.init.SqlInitializationProperties

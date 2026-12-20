@@ -74,11 +74,11 @@ class UpgradeSpringBoot_4_0_Tests implements RewriteTest {
                         """,
                         spec -> spec.after(actual -> {
                             assertThat(actual)
-                                    .as("logbook-bom dependency upgraded to 4.x")
-                                    .containsPattern("org\\.zalando:logbook-bom:4\\.\\d+\\.\\d+");
+                                    .as("logbook-bom dependency upgraded to 4.1.x")
+                                    .containsPattern("org\\.zalando:logbook-bom:4\\.1\\.\\d+");
                             assertThat(actual)
-                                    .as("logbook-core dependency upgraded to 4.x")
-                                    .containsPattern("org\\.zalando:logbook-core:4\\.\\d+\\.\\d+");
+                                    .as("logbook-core dependency upgraded to 4.1.x")
+                                    .containsPattern("org\\.zalando:logbook-core:4\\.1\\.\\d+");
                             return actual;
                         })
                 )

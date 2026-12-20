@@ -12,8 +12,9 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.session.JdbcSessionDataSourceScriptDatabaseInitializer
       newFullyQualifiedTypeName: org.springframework.boot.session.jdbc.autoconfigure.JdbcSessionDataSourceScriptDatabaseInitializer
+
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.session.JdbcSessionDataSourceScriptDatabaseInitializer
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.session.JdbcSessionProperties
       newFullyQualifiedTypeName: org.springframework.boot.session.jdbc.autoconfigure.JdbcSessionProperties
 
 ---

@@ -47,4 +47,35 @@ class UpgradeSpringBoot_4_1_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void springdoc() {
+        rewriteRun(
+                spec -> spec.beforeRecipe(withToolingApi()),
+                //language=groovy
+                buildGradle(
+                        """
+                        plugins {
+                            id 'java-library'
+                        }
+
+                        repositories {
+                            mavenCentral()
+                        }
+
+                        dependencies {
+                            implementation platform("org.springdoc:springdoc-openapi-bom:2.8.17")
+                            implementation "org.springdoc:springdoc-openapi-starter-webmvc-api:2.8.17"
+                        }
+                        """,
+                        spec -> spec.after(actual -> {
+                            assertThat(actual)
+                                    .as("springdoc-openapi upgraded to 3.2.0")
+                                    .containsPattern("org\\.springdoc:springdoc-openapi-bom:3\\.2\\.0\"")
+                                    .containsPattern("org\\.springdoc:springdoc-openapi-starter-webmvc-api:3\\.2\\.0\"");
+                            return actual;
+                        })
+                )
+        );
+    }
+
 }

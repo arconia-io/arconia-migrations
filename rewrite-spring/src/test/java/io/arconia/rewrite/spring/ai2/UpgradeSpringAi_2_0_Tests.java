@@ -1255,4 +1255,20 @@ class UpgradeSpringAi_2_0_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void retryMaxAttempts() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        spring.ai.retry.max-attempts=5
+                        """,
+                        """
+                        # Since Spring AI 2.0, this value doesn't count the first call. Reduce it by one to keep the same number of calls.
+                        spring.ai.retry.max-attempts=5
+                        """,
+                        s -> s.path("src/main/resources/application.properties"))
+        );
+    }
+
 }

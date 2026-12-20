@@ -13,11 +13,11 @@ recipeList:
 
   # Actuator endpoint access-control value migrations.
   # After the generated recipe renames `management.endpoint.*.enabled` to `*.access`,
-  # convert the boolean value to the new enum: true -> read_only, false -> none.
+  # convert the boolean value to the new enum: true -> unrestricted, false -> none, as Spring Boot resolved them.
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.bindings.access
       oldPropertyValue: "true"
-      newPropertyValue: "read_only"
+      newPropertyValue: "unrestricted"
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.bindings.access
       oldPropertyValue: "false"
@@ -25,7 +25,7 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.busenv.access
       oldPropertyValue: "true"
-      newPropertyValue: "read_only"
+      newPropertyValue: "unrestricted"
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.busenv.access
       oldPropertyValue: "false"
@@ -33,7 +33,7 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.busrefresh.access
       oldPropertyValue: "true"
-      newPropertyValue: "read_only"
+      newPropertyValue: "unrestricted"
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.busrefresh.access
       oldPropertyValue: "false"
@@ -41,7 +41,7 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.busshutdown.access
       oldPropertyValue: "true"
-      newPropertyValue: "read_only"
+      newPropertyValue: "unrestricted"
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.busshutdown.access
       oldPropertyValue: "false"
@@ -49,7 +49,7 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.channels.access
       oldPropertyValue: "true"
-      newPropertyValue: "read_only"
+      newPropertyValue: "unrestricted"
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.channels.access
       oldPropertyValue: "false"
@@ -57,7 +57,7 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.consul.access
       oldPropertyValue: "true"
-      newPropertyValue: "read_only"
+      newPropertyValue: "unrestricted"
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.consul.access
       oldPropertyValue: "false"
@@ -65,7 +65,7 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.features.access
       oldPropertyValue: "true"
-      newPropertyValue: "read_only"
+      newPropertyValue: "unrestricted"
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.features.access
       oldPropertyValue: "false"
@@ -73,7 +73,7 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.functions.access
       oldPropertyValue: "true"
-      newPropertyValue: "read_only"
+      newPropertyValue: "unrestricted"
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.functions.access
       oldPropertyValue: "false"
@@ -81,7 +81,7 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.gateway.access
       oldPropertyValue: "true"
-      newPropertyValue: "read_only"
+      newPropertyValue: "unrestricted"
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.gateway.access
       oldPropertyValue: "false"
@@ -89,7 +89,7 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.kafkastreamstopology.access
       oldPropertyValue: "true"
-      newPropertyValue: "read_only"
+      newPropertyValue: "unrestricted"
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.kafkastreamstopology.access
       oldPropertyValue: "false"
@@ -97,7 +97,7 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.refresh.access
       oldPropertyValue: "true"
-      newPropertyValue: "read_only"
+      newPropertyValue: "unrestricted"
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.refresh.access
       oldPropertyValue: "false"
@@ -105,7 +105,7 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.restart.access
       oldPropertyValue: "true"
-      newPropertyValue: "read_only"
+      newPropertyValue: "unrestricted"
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.restart.access
       oldPropertyValue: "false"
@@ -113,7 +113,7 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.serviceregistry.access
       oldPropertyValue: "true"
-      newPropertyValue: "read_only"
+      newPropertyValue: "unrestricted"
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:
       propertyKey: management.endpoint.serviceregistry.access
       oldPropertyValue: "false"

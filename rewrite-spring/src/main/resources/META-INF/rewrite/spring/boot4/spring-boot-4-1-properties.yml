@@ -10,6 +10,7 @@ preconditions:
   - org.openrewrite.Singleton
 recipeList:
   - io.arconia.rewrite.spring.boot4.UpgradeSpringBootPropertiesGenerated_4_1
+  - io.arconia.rewrite.spring.boot3.MigrateEndpointsDefaultAccessValue
 
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: logging.file.clean-history-on-start

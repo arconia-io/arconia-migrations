@@ -10,17 +10,11 @@ recipeList:
       oldFullyQualifiedTypeName: org.springframework.boot.web.embedded.jetty.ConfigurableJettyWebServerFactory
       newFullyQualifiedTypeName: org.springframework.boot.jetty.ConfigurableJettyWebServerFactory
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.web.embedded.jetty.ForwardHeadersCustomizer
-      newFullyQualifiedTypeName: org.springframework.boot.jetty.ForwardHeadersCustomizer
-  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.web.embedded.jetty.JettyServerCustomizer
       newFullyQualifiedTypeName: org.springframework.boot.jetty.JettyServerCustomizer
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.web.embedded.jetty.JettyWebServer
       newFullyQualifiedTypeName: org.springframework.boot.jetty.JettyWebServer
-  - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.web.embedded.jetty.SslServerCustomizer
-      newFullyQualifiedTypeName: org.springframework.boot.jetty.SslServerCustomizer
 
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.web.embedded.JettyVirtualThreadsWebServerFactoryCustomizer

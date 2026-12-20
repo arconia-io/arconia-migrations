@@ -5,6 +5,10 @@ import org.openrewrite.DocumentExample;
 import org.openrewrite.test.RecipeSpec;
 import org.openrewrite.test.RewriteTest;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
+import static org.openrewrite.gradle.Assertions.buildGradle;
+import static org.openrewrite.gradle.toolingapi.Assertions.withToolingApi;
 import static org.openrewrite.properties.Assertions.properties;
 import static org.openrewrite.yaml.Assertions.yaml;
 
@@ -65,6 +69,37 @@ class UpgradeSpringBoot_4_2_Tests implements RewriteTest {
                             constructor-detector: default
                         """,
                         s -> s.path("src/main/resources/application.yml"))
+        );
+    }
+
+    @Test
+    void springdoc() {
+        rewriteRun(
+                spec -> spec.beforeRecipe(withToolingApi()),
+                //language=groovy
+                buildGradle(
+                        """
+                        plugins {
+                            id 'java-library'
+                        }
+
+                        repositories {
+                            mavenCentral()
+                        }
+
+                        dependencies {
+                            implementation platform("org.springdoc:springdoc-openapi-bom:2.8.17")
+                            implementation "org.springdoc:springdoc-openapi-starter-webmvc-api:2.8.17"
+                        }
+                        """,
+                        spec -> spec.after(actual -> {
+                            assertThat(actual)
+                                    .as("springdoc-openapi upgraded to 3.3.x")
+                                    .containsPattern("org\\.springdoc:springdoc-openapi-bom:3\\.3\\.\\d+")
+                                    .containsPattern("org\\.springdoc:springdoc-openapi-starter-webmvc-api:3\\.3\\.\\d+");
+                            return actual;
+                        })
+                )
         );
     }
 

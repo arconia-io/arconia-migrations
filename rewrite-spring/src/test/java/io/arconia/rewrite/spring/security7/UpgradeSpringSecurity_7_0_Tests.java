@@ -260,4 +260,30 @@ class UpgradeSpringSecurity_7_0_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void removedRequestMatchers() {
+        rewriteRun(
+                spec -> spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
+                        "spring-security-web-6.5")),
+                //language=java
+                java(
+                        """
+                        import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+
+                        class Demo {
+                            AntPathRequestMatcher matcher = null;
+                        }
+                        """,
+                        """
+                        /* Removed in Spring Security 7.0. Use PathPatternRequestMatcher, for example PathPatternRequestMatcher.withDefaults().matcher(\"/path/**\"). */
+                        import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+
+                        class Demo {
+                            AntPathRequestMatcher matcher = null;
+                        }
+                        """
+                )
+        );
+    }
+
 }

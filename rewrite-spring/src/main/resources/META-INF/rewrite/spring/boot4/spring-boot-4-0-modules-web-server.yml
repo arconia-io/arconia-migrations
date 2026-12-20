@@ -42,9 +42,6 @@ recipeList:
       oldFullyQualifiedTypeName: org.springframework.boot.web.servlet.server.CookieSameSiteSupplier
       newFullyQualifiedTypeName: org.springframework.boot.web.server.servlet.CookieSameSiteSupplier
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.web.servlet.server.DocumentRoot
-      newFullyQualifiedTypeName: org.springframework.boot.web.server.servlet.DocumentRoot
-  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.web.servlet.server.Jsp
       newFullyQualifiedTypeName: org.springframework.boot.web.server.servlet.Jsp
   - org.openrewrite.java.ChangeType:
@@ -53,9 +50,6 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.web.servlet.server.Session
       newFullyQualifiedTypeName: org.springframework.boot.web.server.servlet.Session
-  - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.web.servlet.server.SessionStoreDirectory
-      newFullyQualifiedTypeName: org.springframework.boot.web.server.servlet.SessionStoreDirectory
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.web.servlet.WebListenerRegistrar
       newFullyQualifiedTypeName: org.springframework.boot.web.server.servlet.WebListenerRegistrar
@@ -81,3 +75,25 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.web.servlet.context.XmlServletWebServerApplicationContext
       newFullyQualifiedTypeName: org.springframework.boot.web.server.servlet.context.XmlServletWebServerApplicationContext
+
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.context.ConfigurableWebServerApplicationContext
+      newFullyQualifiedTypeName: org.springframework.boot.web.server.context.ConfigurableWebServerApplicationContext
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.context.MissingWebServerFactoryBeanException
+      newFullyQualifiedTypeName: org.springframework.boot.web.server.context.MissingWebServerFactoryBeanException
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.context.ServerPortInfoApplicationContextInitializer
+      newFullyQualifiedTypeName: org.springframework.boot.web.server.context.ServerPortInfoApplicationContextInitializer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.context.WebServerApplicationContext
+      newFullyQualifiedTypeName: org.springframework.boot.web.server.context.WebServerApplicationContext
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.context.WebServerGracefulShutdownLifecycle
+      newFullyQualifiedTypeName: org.springframework.boot.web.server.context.WebServerGracefulShutdownLifecycle
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.context.WebServerInitializedEvent
+      newFullyQualifiedTypeName: org.springframework.boot.web.server.context.WebServerInitializedEvent
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.context.WebServerPortFileWriter
+      newFullyQualifiedTypeName: org.springframework.boot.web.server.context.WebServerPortFileWriter

@@ -97,4 +97,31 @@ class UpgradeSpringBootModulesGraphql_4_0_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void autoConfigurationInSubpackages() {
+        rewriteRun(
+                spec -> spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
+                        "spring-boot-autoconfigure-3.5")),
+                //language=java
+                java(
+                        """
+                        import org.springframework.boot.autoconfigure.graphql.data.GraphQlQueryByExampleAutoConfiguration;
+                        import org.springframework.boot.autoconfigure.graphql.servlet.GraphQlWebMvcAutoConfiguration;
+
+                        class Demo {
+                            Class<?>[] excluded = { GraphQlQueryByExampleAutoConfiguration.class, GraphQlWebMvcAutoConfiguration.class };
+                        }
+                        """,
+                        """
+                        import org.springframework.boot.graphql.autoconfigure.data.GraphQlQueryByExampleAutoConfiguration;
+                        import org.springframework.boot.graphql.autoconfigure.servlet.GraphQlWebMvcAutoConfiguration;
+
+                        class Demo {
+                            Class<?>[] excluded = { GraphQlQueryByExampleAutoConfiguration.class, GraphQlWebMvcAutoConfiguration.class };
+                        }
+                        """
+                )
+        );
+    }
+
 }

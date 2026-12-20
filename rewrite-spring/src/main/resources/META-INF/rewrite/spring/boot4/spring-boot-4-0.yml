@@ -96,7 +96,8 @@ recipeList:
   - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
       groupId: org.zalando
       artifactId: "logbook-*"
-      newVersion: 4.x
+      # The last line built on Spring Boot 4.0: Logbook 4.2 is built on Spring Boot 4.1.
+      newVersion: 4.1.x
       overrideManagedVersion: true
 
   # Managed Dependencies

@@ -76,7 +76,7 @@ class UpgradeSpringCloud_2025_0_Tests implements RewriteTest {
                         management.endpoint.gateway.enabled=true
                         """,
                         """
-                        management.endpoint.gateway.access=read_only
+                        management.endpoint.gateway.access=unrestricted
                         """,
                         s -> s.path("src/main/resources/application.properties"))
         );

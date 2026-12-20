@@ -26,7 +26,7 @@ class UpgradeSpringBootProperties_4_0_Tests implements RewriteTest {
                         spring.flyway.oracle-sqlplus=true
                         """,
                         """
-                        management.endpoints.access.default=true
+                        management.endpoints.access.default=unrestricted
                         spring.flyway.oracle.sqlplus=true
                         """,
                         s -> s.path("src/main/resources/application.properties"))

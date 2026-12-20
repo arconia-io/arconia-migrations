@@ -224,4 +224,23 @@ class UpgradeSpringBootProperties_3_5_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void endpointAccess() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        management.endpoints.enabled-by-default=false
+                        management.endpoint.shutdown.enabled=true
+                        management.endpoint.health.enabled=false
+                        """,
+                        """
+                        management.endpoints.access.default=none
+                        management.endpoint.shutdown.access=unrestricted
+                        management.endpoint.health.access=none
+                        """,
+                        s -> s.path("src/main/resources/application.properties"))
+        );
+    }
+
 }

@@ -30,6 +30,10 @@ recipeList:
       oldFullyQualifiedTypeName: org.springframework.boot.actuate.elasticsearch.ElasticsearchRestClientHealthIndicator
       newFullyQualifiedTypeName: org.springframework.boot.elasticsearch.health.ElasticsearchRestClientHealthIndicator
 
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.elasticsearch.ElasticsearchClientAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.elasticsearch.autoconfigure.ElasticsearchClientAutoConfiguration
+
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.boot4.AddElasticsearchStarterTest

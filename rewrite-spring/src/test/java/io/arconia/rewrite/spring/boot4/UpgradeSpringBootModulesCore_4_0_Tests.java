@@ -63,4 +63,52 @@ class UpgradeSpringBootModulesCore_4_0_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void bootstrapAndWebServerContextTypes() {
+        rewriteRun(
+                //language=java
+                java(
+                        """
+                        import org.springframework.boot.BootstrapRegistryInitializer;
+                        import org.springframework.boot.ConfigurableBootstrapContext;
+                        import org.springframework.boot.web.reactive.context.ReactiveWebApplicationContext;
+                        import org.springframework.boot.web.server.ErrorPage;
+                        import org.springframework.boot.web.server.ErrorPageRegistrar;
+
+                        class Demo {
+                            BootstrapRegistryInitializer initializer = null;
+                            ConfigurableBootstrapContext bootstrapContext = null;
+                            ReactiveWebApplicationContext applicationContext = null;
+                            ErrorPage errorPage = null;
+                            ErrorPageRegistrar errorPageRegistrar = null;
+                        }
+                        """,
+                        """
+                        import org.springframework.boot.bootstrap.BootstrapRegistryInitializer;
+                        import org.springframework.boot.bootstrap.ConfigurableBootstrapContext;
+                        import org.springframework.boot.web.context.reactive.ReactiveWebApplicationContext;
+                        import org.springframework.boot.web.error.ErrorPage;
+                        import org.springframework.boot.web.error.ErrorPageRegistrar;
+
+                        class Demo {
+                            BootstrapRegistryInitializer initializer = null;
+                            ConfigurableBootstrapContext bootstrapContext = null;
+                            ReactiveWebApplicationContext applicationContext = null;
+                            ErrorPage errorPage = null;
+                            ErrorPageRegistrar errorPageRegistrar = null;
+                        }
+                        """
+                ),
+                //language=text
+                text(
+                        """
+                        org.springframework.boot.BootstrapRegistryInitializer=com.example.DemoBootstrapRegistryInitializer
+                        """,
+                        """
+                        org.springframework.boot.bootstrap.BootstrapRegistryInitializer=com.example.DemoBootstrapRegistryInitializer
+                        """,
+                        s -> s.path("src/main/resources/META-INF/spring.factories"))
+        );
+    }
+
 }

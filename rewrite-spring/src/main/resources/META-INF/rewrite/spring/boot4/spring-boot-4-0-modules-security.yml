@@ -34,10 +34,7 @@ recipeList:
       newFullyQualifiedTypeName: org.springframework.boot.security.autoconfigure.actuate.web.servlet.ManagementWebSecurityAutoConfiguration
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.actuate.autoconfigure.security.servlet.RequestMatcherProvider
-      newFullyQualifiedTypeName: org.springframework.boot.security.autoconfigure.actuate.web.servlet.SecurityRequestMatchersManagementContextConfiguration
-  - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.actuate.autoconfigure.security.servlet.EndpointRequest
-      newFullyQualifiedTypeName: org.springframework.boot.security.autoconfigure.actuate.web.servlet.SecurityRequestMatchersManagementContextConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.security.autoconfigure.actuate.web.servlet.RequestMatcherProvider
 
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.security.rsocket.RSocketSecurityAutoConfiguration
@@ -79,6 +76,10 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.security.servlet.ApplicationContextRequestMatcher
       newFullyQualifiedTypeName: org.springframework.boot.security.web.servlet.ApplicationContextRequestMatcher
+
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.actuate.autoconfigure.security.servlet.SecurityRequestMatchersManagementContextConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.security.autoconfigure.actuate.web.servlet.SecurityRequestMatchersManagementContextConfiguration
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

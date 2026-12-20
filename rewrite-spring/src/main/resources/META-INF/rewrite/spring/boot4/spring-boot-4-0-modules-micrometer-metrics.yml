@@ -126,6 +126,13 @@ recipeList:
       oldFullyQualifiedTypeName: org.springframework.boot.actuate.autoconfigure.metrics.task.TaskExecutorMetricsAutoConfiguration
       newFullyQualifiedTypeName: org.springframework.boot.micrometer.metrics.autoconfigure.task.TaskExecutorMetricsAutoConfiguration
 
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.actuate.metrics.export.prometheus.PrometheusOutputFormat
+      newFullyQualifiedTypeName: org.springframework.boot.micrometer.metrics.autoconfigure.export.prometheus.PrometheusOutputFormat
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.actuate.metrics.export.prometheus.PrometheusScrapeEndpoint
+      newFullyQualifiedTypeName: org.springframework.boot.micrometer.metrics.autoconfigure.export.prometheus.PrometheusScrapeEndpoint
+
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.boot4.AddMicrometerMetricsStarterTest

@@ -3,7 +3,7 @@
 
 // AUTO-GENERATED from the OpenRewrite recipe model. Do not edit by hand.
 
-The `rewrite-spring` module publishes 332 recipes across 13 categories.
+The `rewrite-spring` module publishes 334 recipes across 13 categories.
 
 [#family-spring-ai1]
 == spring › ai1
@@ -479,7 +479,7 @@ _Tags: spring, ai_
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UpgradeSpringAiPropertiesGenerated_2_0[Migrate Spring AI properties to 2.0 (generated)] (`io.arconia.rewrite.spring.ai2.UpgradeSpringAiPropertiesGenerated_2_0`)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×5)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×241)
-* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×10)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×11)
 ====
 
 [#io_arconia_rewrite_spring_ai2_UpgradeSpringAiPropertiesGenerated_2_0]
@@ -599,7 +599,7 @@ _Tags: spring, ai_
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UpgradeSpringAiPropertiesGenerated_2_0[Migrate Spring AI properties to 2.0 (generated)] (`io.arconia.rewrite.spring.ai2.UpgradeSpringAiPropertiesGenerated_2_0`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×5)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×241)
-** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×10)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×11)
 * Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×6)
 * Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 * Remove redundant explicit dependency and plugin versions (`org.openrewrite.maven.RemoveRedundantDependencyVersions`)
@@ -1053,6 +1053,8 @@ _Tags: spring, boot_
 ** … and 428 more
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×2)
+* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot3_MigrateEndpointsDefaultAccessValue[Migrate the default access to actuator endpoints] (`io.arconia.rewrite.spring.boot3.MigrateEndpointsDefaultAccessValue`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue` ×2)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue` ×50)
 ====
 
@@ -1088,6 +1090,20 @@ _Tags: spring, boot_
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 * … and 428 more
+====
+
+[#io_arconia_rewrite_spring_boot3_MigrateEndpointsDefaultAccessValue]
+=== Migrate the default access to actuator endpoints
+`io.arconia.rewrite.spring.boot3.MigrateEndpointsDefaultAccessValue`
+
+Convert the value of `management.endpoints.access.default`, renamed from `management.endpoints.enabled-by-default`, from a boolean to the access level Spring Boot resolved it to, `unrestricted` for `true` and `none` for `false`.
+
+_Tags: spring, boot_
+
+.Recipes applied
+[%collapsible]
+====
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue` ×2)
 ====
 
 [#io_arconia_rewrite_spring_boot3_UpgradeSpringBoot_3_5]
@@ -1126,6 +1142,8 @@ _Tags: spring, boot_
 *** … and 428 more
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×2)
+** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot3_MigrateEndpointsDefaultAccessValue[Migrate the default access to actuator endpoints] (`io.arconia.rewrite.spring.boot3.MigrateEndpointsDefaultAccessValue`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue` ×2)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue` ×50)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework6_UpgradeSpringFramework_6_2[Migrate to Spring Framework 6.2] (`io.arconia.rewrite.spring.framework6.UpgradeSpringFramework_6_2`)
 ** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
@@ -2539,6 +2557,7 @@ Migrate Spring Boot Actuator module to Spring Boot 4.0.
 ====
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_AddActuatorStarterTest[Add Actuator Starter Test] (`io.arconia.rewrite.spring.boot4.AddActuatorStarterTest`)
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
+* Change type (`org.openrewrite.java.ChangeType`)
 ====
 
 [#io_arconia_rewrite_spring_boot4_MigrateArtemisModule]
@@ -2899,7 +2918,8 @@ Migrate Spring Boot Core module to Spring Boot 4.0.
 ====
 * Change type (`org.openrewrite.java.ChangeType` ×2)
 * Find and replace (`org.openrewrite.text.FindAndReplace`)
-* Change type (`org.openrewrite.java.ChangeType` ×3)
+* Change type (`org.openrewrite.java.ChangeType` ×30)
+* Find and replace (`org.openrewrite.text.FindAndReplace`)
 ====
 
 *Example*
@@ -3569,7 +3589,7 @@ Migrate Spring Boot Data Redis module to Spring Boot 4.0.
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_AddDataRedisReactiveStarterTest[Add Data Redis Reactive Starter Test] (`io.arconia.rewrite.spring.boot4.AddDataRedisReactiveStarterTest`)
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
-* Change type (`org.openrewrite.java.ChangeType` ×18)
+* Change type (`org.openrewrite.java.ChangeType` ×16)
 ====
 
 *Example*
@@ -3649,7 +3669,7 @@ Migrate Spring Boot Elasticsearch module to Spring Boot 4.0.
 ====
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_AddElasticsearchStarterTest[Add Elasticsearch Starter Test] (`io.arconia.rewrite.spring.boot4.AddElasticsearchStarterTest`)
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
-* Change type (`org.openrewrite.java.ChangeType` ×7)
+* Change type (`org.openrewrite.java.ChangeType` ×8)
 ====
 
 *Example*
@@ -3793,6 +3813,7 @@ Migrate Spring Boot GraphQL module to Spring Boot 4.0.
 * Rename package name (`org.openrewrite.java.ChangePackage`)
 * Change type (`org.openrewrite.java.ChangeType` ×3)
 * Rename package name (`org.openrewrite.java.ChangePackage`)
+* Change type (`org.openrewrite.java.ChangeType` ×10)
 ====
 
 *Example*
@@ -4814,7 +4835,7 @@ Migrate Spring Boot Jetty module to Spring Boot 4.0.
 .Recipes applied
 [%collapsible]
 ====
-* Change type (`org.openrewrite.java.ChangeType` ×8)
+* Change type (`org.openrewrite.java.ChangeType` ×6)
 * Rename package name (`org.openrewrite.java.ChangePackage`)
 * Change type (`org.openrewrite.java.ChangeType` ×2)
 ====
@@ -5128,7 +5149,7 @@ Migrate Spring Boot Micrometer Metrics module to Spring Boot 4.0.
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
 * Change type (`org.openrewrite.java.ChangeType` ×13)
 * Rename package name (`org.openrewrite.java.ChangePackage` ×19)
-* Change type (`org.openrewrite.java.ChangeType` ×6)
+* Change type (`org.openrewrite.java.ChangeType` ×8)
 ====
 
 *Example*
@@ -6138,7 +6159,7 @@ Migrate Spring Boot RestClient module to Spring Boot 4.0.
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
 * Change type (`org.openrewrite.java.ChangeType` ×6)
 * Rename package name (`org.openrewrite.java.ChangePackage`)
-* Change type (`org.openrewrite.java.ChangeType` ×9)
+* Change type (`org.openrewrite.java.ChangeType` ×8)
 ====
 
 *Example*
@@ -6243,7 +6264,7 @@ Migrate Spring Boot SQL module to Spring Boot 4.0.
 [%collapsible]
 ====
 * Rename package name (`org.openrewrite.java.ChangePackage`)
-* Change type (`org.openrewrite.java.ChangeType` ×3)
+* Change type (`org.openrewrite.java.ChangeType` ×2)
 ====
 
 *Example*
@@ -6328,7 +6349,7 @@ Migrate Spring Boot Security OAuth2 Client module to Spring Boot 4.0.
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_AddSecurityOAuth2ClientStarterTest[Add Security OAuth2 Client Starter Test] (`io.arconia.rewrite.spring.boot4.AddSecurityOAuth2ClientStarterTest`)
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
 * Rename package name (`org.openrewrite.java.ChangePackage` ×2)
-* Change type (`org.openrewrite.java.ChangeType` ×2)
+* Change type (`org.openrewrite.java.ChangeType`)
 ====
 
 *Example*
@@ -6375,7 +6396,7 @@ Migrate Spring Boot Security OAuth2 Resource Server module to Spring Boot 4.0.
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_AddSecurityOAuth2ResourceServerStarterTest[Add Security OAuth2 Resource Server Starter Test] (`io.arconia.rewrite.spring.boot4.AddSecurityOAuth2ResourceServerStarterTest`)
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
 * Rename package name (`org.openrewrite.java.ChangePackage` ×4)
-* Change type (`org.openrewrite.java.ChangeType` ×2)
+* Change type (`org.openrewrite.java.ChangeType`)
 ====
 
 *Example*
@@ -6523,7 +6544,7 @@ import org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoCon
 import org.springframework.boot.security.autoconfigure.actuate.web.reactive.EndpointRequest;
 import org.springframework.boot.security.autoconfigure.actuate.web.reactive.ReactiveManagementWebSecurityAutoConfiguration;
 import org.springframework.boot.security.autoconfigure.actuate.web.servlet.ManagementWebSecurityAutoConfiguration;
-import org.springframework.boot.security.autoconfigure.actuate.web.servlet.SecurityRequestMatchersManagementContextConfiguration;
+import org.springframework.boot.security.autoconfigure.actuate.web.servlet.RequestMatcherProvider;
 import org.springframework.boot.security.autoconfigure.rsocket.RSocketSecurityAutoConfiguration;
 import org.springframework.boot.security.autoconfigure.web.StaticResourceLocation;
 import org.springframework.boot.security.autoconfigure.web.reactive.PathRequest;
@@ -6539,7 +6560,7 @@ class Demo {
     EndpointRequest reactiveEndpointRequest = null;
     ReactiveManagementWebSecurityAutoConfiguration reactiveManagementWebSecurityAutoConfiguration = null;
     ManagementWebSecurityAutoConfiguration managementWebSecurityAutoConfiguration = null;
-    SecurityRequestMatchersManagementContextConfiguration requestMatcherProvider = null;
+    RequestMatcherProvider requestMatcherProvider = null;
     ConditionalOnDefaultWebSecurity conditionalOnDefaultWebSecurity = null;
     SecurityProperties securityProperties = null;
     StaticResourceLocation staticResourceLocation = null;
@@ -7108,7 +7129,7 @@ Migrate Spring Boot Web Server module to Spring Boot 4.0.
 .Recipes applied
 [%collapsible]
 ====
-* Change type (`org.openrewrite.java.ChangeType` ×24)
+* Change type (`org.openrewrite.java.ChangeType` ×29)
 ====
 
 *Example*
@@ -7219,7 +7240,7 @@ Migrate Spring Boot Web Services module to Spring Boot 4.0.
 ** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_AddWebServicesStarterTest[Add Web Services Starter Test] (`io.arconia.rewrite.spring.boot4.AddWebServicesStarterTest`)
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
-* Change type (`org.openrewrite.java.ChangeType` ×3)
+* Change type (`org.openrewrite.java.ChangeType` ×13)
 ====
 
 *Example*
@@ -7616,6 +7637,8 @@ _Tags: spring, boot_
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×6)
 ** … and 501 more
+* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot3_MigrateEndpointsDefaultAccessValue[Migrate the default access to actuator endpoints] (`io.arconia.rewrite.spring.boot3.MigrateEndpointsDefaultAccessValue`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue` ×2)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×7)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
@@ -7636,7 +7659,7 @@ spring.flyway.oracle-sqlplus=true
 .After
 [source,properties]
 ----
-management.endpoints.access.default=true
+management.endpoints.access.default=unrestricted
 spring.flyway.oracle.sqlplus=true
 ----
 
@@ -7707,6 +7730,8 @@ _Tags: spring, boot_
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×6)
 ** … and 505 more
+* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot3_MigrateEndpointsDefaultAccessValue[Migrate the default access to actuator endpoints] (`io.arconia.rewrite.spring.boot3.MigrateEndpointsDefaultAccessValue`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue` ×2)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×5)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 ====
@@ -7723,7 +7748,7 @@ logging.file.max-history=10
 .After
 [source,properties]
 ----
-management.endpoints.access.default=true
+management.endpoints.access.default=unrestricted
 logging.logback.rollingpolicy.max-history=10
 ----
 
@@ -7795,6 +7820,8 @@ _Tags: spring, boot_
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
 ** … and 581 more
+* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot3_MigrateEndpointsDefaultAccessValue[Migrate the default access to actuator endpoints] (`io.arconia.rewrite.spring.boot3.MigrateEndpointsDefaultAccessValue`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue` ×2)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue`)
 ====
 
@@ -8123,6 +8150,7 @@ _Tags: spring, boot_
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot3_UpgradeSpringBootPropertiesGenerated_3_5[Migrate Spring Boot properties to 3.5 (generated)] (`io.arconia.rewrite.spring.boot3.UpgradeSpringBootPropertiesGenerated_3_5`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×2)
+*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot3_MigrateEndpointsDefaultAccessValue[Migrate the default access to actuator endpoints] (`io.arconia.rewrite.spring.boot3.MigrateEndpointsDefaultAccessValue`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue` ×50)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework6_UpgradeSpringFramework_6_2[Migrate to Spring Framework 6.2] (`io.arconia.rewrite.spring.framework6.UpgradeSpringFramework_6_2`)
 *** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
@@ -8219,6 +8247,9 @@ _Tags: spring, boot_
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_MigrateSpringWebMvc_7_0[Migrate the Spring Web MVC module to Spring Framework 7.0] (`io.arconia.rewrite.spring.framework7.MigrateSpringWebMvc_7_0`)
 *** Change method name (`org.openrewrite.java.ChangeMethodName` ×4)
 *** Replace constant with another constant (`org.openrewrite.java.ReplaceConstantWithAnotherConstant`)
+** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_MigrateSpringOrm_7_0[Migrate the Spring ORM module to Spring Framework 7.0] (`io.arconia.rewrite.spring.framework7.MigrateSpringOrm_7_0`)
+*** Change type (`org.openrewrite.java.ChangeType` ×7)
+*** Add comment to import statement (`org.openrewrite.java.AddCommentToImport`)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_MigrateSpringRetryToSpringFramework[Migrate Spring Retry to the Spring Framework retry support] (`io.arconia.rewrite.spring.framework7.MigrateSpringRetryToSpringFramework`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_UseSpringFrameworkRetryable[Use the Spring Framework `@Retryable` annotation instead of the Spring Retry one] (`io.arconia.rewrite.spring.framework7.UseSpringFrameworkRetryable`)
 *** Change type (`org.openrewrite.java.ChangeType`)
@@ -8247,6 +8278,8 @@ _Tags: spring, boot_
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×6)
 *** … and 501 more
+** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot3_MigrateEndpointsDefaultAccessValue[Migrate the default access to actuator endpoints] (`io.arconia.rewrite.spring.boot3.MigrateEndpointsDefaultAccessValue`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue` ×2)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×7)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
@@ -8351,10 +8384,12 @@ _Tags: spring, boot_
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_MigrateSpringWeb_7_0[Migrate the Spring Web module to Spring Framework 7.0] (`io.arconia.rewrite.spring.framework7.MigrateSpringWeb_7_0`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_MigrateSpringWebFlux_7_0[Migrate the Spring WebFlux module to Spring Framework 7.0] (`io.arconia.rewrite.spring.framework7.MigrateSpringWebFlux_7_0`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_MigrateSpringWebMvc_7_0[Migrate the Spring Web MVC module to Spring Framework 7.0] (`io.arconia.rewrite.spring.framework7.MigrateSpringWebMvc_7_0`)
+*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_MigrateSpringOrm_7_0[Migrate the Spring ORM module to Spring Framework 7.0] (`io.arconia.rewrite.spring.framework7.MigrateSpringOrm_7_0`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_MigrateSpringRetryToSpringFramework[Migrate Spring Retry to the Spring Framework retry support] (`io.arconia.rewrite.spring.framework7.MigrateSpringRetryToSpringFramework`)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootProperties_4_0[Migrate Spring Boot properties to 4.0] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootProperties_4_0`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_MigrateSpringBootMaxAttemptsProperty[Migrate a property from maximum attempts to maximum retries] (`io.arconia.rewrite.spring.boot.properties.MigrateSpringBootMaxAttemptsProperty` ×3)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootPropertiesGenerated_4_0[Migrate Spring Boot properties to 4.0 (generated)] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootPropertiesGenerated_4_0`)
+*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot3_MigrateEndpointsDefaultAccessValue[Migrate the default access to actuator endpoints] (`io.arconia.rewrite.spring.boot3.MigrateEndpointsDefaultAccessValue`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×7)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
@@ -8427,6 +8462,8 @@ _Tags: spring, boot_
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×6)
 *** … and 505 more
+** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot3_MigrateEndpointsDefaultAccessValue[Migrate the default access to actuator endpoints] (`io.arconia.rewrite.spring.boot3.MigrateEndpointsDefaultAccessValue`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue` ×2)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×5)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 * Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×2)
@@ -8488,6 +8525,7 @@ _Tags: spring, boot_
 *** … and 102 more
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootProperties_4_1[Migrate Spring Boot properties to 4.1] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootProperties_4_1`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootPropertiesGenerated_4_1[Migrate Spring Boot properties to 4.1 (generated)] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootPropertiesGenerated_4_1`)
+*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot3_MigrateEndpointsDefaultAccessValue[Migrate the default access to actuator endpoints] (`io.arconia.rewrite.spring.boot3.MigrateEndpointsDefaultAccessValue`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×5)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 ** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×2)
@@ -8544,6 +8582,8 @@ _Tags: spring, boot_
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
 *** … and 581 more
+** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot3_MigrateEndpointsDefaultAccessValue[Migrate the default access to actuator endpoints] (`io.arconia.rewrite.spring.boot3.MigrateEndpointsDefaultAccessValue`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue` ×2)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue`)
 * Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×2)
 * Update a Gradle plugin by id (`org.openrewrite.gradle.plugins.UpgradePluginVersion`)
@@ -8598,6 +8638,7 @@ _Tags: spring, boot_
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_MigrateSpringBootWebServer_4_2[Migrate the Spring Boot Web Server modules to Spring Boot 4.2] (`io.arconia.rewrite.spring.boot4.MigrateSpringBootWebServer_4_2`)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UseForwardedRequestHeaders[Use `setForwardedRequestHeaders` on web server factories] (`io.arconia.rewrite.spring.boot4.UseForwardedRequestHeaders`)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_CommentForwardHeadersStrategyGetter[Comment usages of `ServerProperties.getForwardHeadersStrategy()`] (`io.arconia.rewrite.spring.boot4.CommentForwardHeadersStrategyGetter`)
+* Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 ====
 
 *Example*
@@ -9703,6 +9744,19 @@ Update usages of Spring Expression APIs that were deprecated or replaced in Spri
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_UseSpelParserConfigurationBuilder[Use the `SpelParserConfiguration` builder] (`io.arconia.rewrite.spring.framework7.UseSpelParserConfigurationBuilder`)
 ====
 
+[#io_arconia_rewrite_spring_framework7_MigrateSpringOrm_7_0]
+=== Migrate the Spring ORM module to Spring Framework 7.0
+`io.arconia.rewrite.spring.framework7.MigrateSpringOrm_7_0`
+
+Move the Hibernate support from `org.springframework.orm.hibernate5`, removed in Spring Framework 7.0, to `org.springframework.orm.jpa.hibernate`, which supersedes it. Types without an equivalent, such as `HibernateTemplate` and the `OpenSessionInView` support, are marked with a comment.
+
+.Recipes applied
+[%collapsible]
+====
+* Change type (`org.openrewrite.java.ChangeType` ×7)
+* Add comment to import statement (`org.openrewrite.java.AddCommentToImport`)
+====
+
 [#io_arconia_rewrite_spring_framework7_MigrateSpringTest_7_0]
 === Migrate the Spring Test module to Spring Framework 7.0
 `io.arconia.rewrite.spring.framework7.MigrateSpringTest_7_0`
@@ -9856,6 +9910,9 @@ _Tags: spring, framework_
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_MigrateSpringWebMvc_7_0[Migrate the Spring Web MVC module to Spring Framework 7.0] (`io.arconia.rewrite.spring.framework7.MigrateSpringWebMvc_7_0`)
 ** Change method name (`org.openrewrite.java.ChangeMethodName` ×4)
 ** Replace constant with another constant (`org.openrewrite.java.ReplaceConstantWithAnotherConstant`)
+* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_MigrateSpringOrm_7_0[Migrate the Spring ORM module to Spring Framework 7.0] (`io.arconia.rewrite.spring.framework7.MigrateSpringOrm_7_0`)
+** Change type (`org.openrewrite.java.ChangeType` ×7)
+** Add comment to import statement (`org.openrewrite.java.AddCommentToImport`)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_MigrateSpringRetryToSpringFramework[Migrate Spring Retry to the Spring Framework retry support] (`io.arconia.rewrite.spring.framework7.MigrateSpringRetryToSpringFramework`)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_UseSpringFrameworkRetryable[Use the Spring Framework `@Retryable` annotation instead of the Spring Retry one] (`io.arconia.rewrite.spring.framework7.UseSpringFrameworkRetryable`)
 ** Change type (`org.openrewrite.java.ChangeType`)
@@ -10358,12 +10415,13 @@ Update usages of Spring Security SAML2 APIs that were removed in Spring Security
 === Migrate the Spring Security Web module to Spring Security 7.0
 `io.arconia.rewrite.spring.security7.MigrateSpringSecurityWeb_7_0`
 
-Add the `spring-security-webauthn` module, which Spring Security 7.0 split out of the web module, to projects that use the WebAuthn support.
+Add the `spring-security-webauthn` module, which Spring Security 7.0 split out of the web module, to projects that use the WebAuthn support, and mark the request matchers removed in Spring Security 7.0.
 
 .Recipes applied
 [%collapsible]
 ====
 * Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
+* Add comment to import statement (`org.openrewrite.java.AddCommentToImport` ×2)
 ====
 
 [#io_arconia_rewrite_spring_security7_MigrateSpringSecurityAccess_7_0]
@@ -10397,6 +10455,7 @@ _Tags: spring, security_
 ** Change type (`org.openrewrite.java.ChangeType` ×2)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityWeb_7_0[Migrate the Spring Security Web module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityWeb_7_0`)
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
+** Add comment to import statement (`org.openrewrite.java.AddCommentToImport` ×2)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityAccess_7_0[Migrate the legacy Spring Security Access API to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityAccess_7_0`)
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency` ×15)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityOAuth2Client_7_0[Migrate the Spring Security OAuth2 Client module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityOAuth2Client_7_0`)

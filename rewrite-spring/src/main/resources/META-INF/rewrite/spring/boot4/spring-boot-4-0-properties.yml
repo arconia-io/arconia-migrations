@@ -23,6 +23,7 @@ recipeList:
       newPropertyKey: spring.rabbitmq.template.retry.max-retries
 
   - io.arconia.rewrite.spring.boot4.UpgradeSpringBootPropertiesGenerated_4_0
+  - io.arconia.rewrite.spring.boot3.MigrateEndpointsDefaultAccessValue
 
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: management.observations.long-task-timer.enabled

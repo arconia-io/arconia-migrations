@@ -175,6 +175,7 @@ recipeDependencies {
     testParserClasspath "org.springframework:spring-websocket:6.1.+"
 
     testParserClasspath "org.springframework:spring-core:6.2.+"
+    testParserClasspath "org.springframework:spring-orm:6.2.+"
     testParserClasspath "org.springframework:spring-test:6.2.+"
     testParserClasspath "org.springframework:spring-web:6.2.+"
     testParserClasspath "org.springframework:spring-webflux:6.2.+"

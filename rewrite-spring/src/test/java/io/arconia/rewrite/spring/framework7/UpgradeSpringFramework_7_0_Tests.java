@@ -234,4 +234,38 @@ class UpgradeSpringFramework_7_0_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void hibernate5Support() {
+        rewriteRun(
+                spec -> spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
+                        "spring-orm-6.2")),
+                //language=java
+                java(
+                        """
+                        import org.springframework.orm.hibernate5.HibernateTemplate;
+                        import org.springframework.orm.hibernate5.HibernateTransactionManager;
+                        import org.springframework.orm.hibernate5.LocalSessionFactoryBean;
+
+                        class Demo {
+                            HibernateTemplate template = null;
+                            HibernateTransactionManager transactionManager = null;
+                            LocalSessionFactoryBean sessionFactory = null;
+                        }
+                        """,
+                        """
+                        /* Removed in Spring Framework 7.0 without a replacement in org.springframework.orm.jpa.hibernate. Use the Hibernate API or JPA directly. */
+                        import org.springframework.orm.hibernate5.HibernateTemplate;
+                        import org.springframework.orm.jpa.hibernate.HibernateTransactionManager;
+                        import org.springframework.orm.jpa.hibernate.LocalSessionFactoryBean;
+
+                        class Demo {
+                            HibernateTemplate template = null;
+                            HibernateTransactionManager transactionManager = null;
+                            LocalSessionFactoryBean sessionFactory = null;
+                        }
+                        """
+                )
+        );
+    }
+
 }

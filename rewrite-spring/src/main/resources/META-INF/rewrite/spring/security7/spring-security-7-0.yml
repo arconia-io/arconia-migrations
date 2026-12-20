@@ -68,7 +68,7 @@ recipeList:
 type: specs.openrewrite.org/v1beta/recipe
 name: io.arconia.rewrite.spring.security7.MigrateSpringSecurityWeb_7_0
 displayName: Migrate the Spring Security Web module to Spring Security 7.0
-description: Add the `spring-security-webauthn` module, which Spring Security 7.0 split out of the web module, to projects that use the WebAuthn support.
+description: Add the `spring-security-webauthn` module, which Spring Security 7.0 split out of the web module, to projects that use the WebAuthn support, and mark the request matchers removed in Spring Security 7.0.
 preconditions:
   - org.openrewrite.Singleton
 recipeList:
@@ -78,6 +78,13 @@ recipeList:
       version: 7.0.x
       onlyIfUsing: org.springframework.security.web.webauthn..*
       acceptTransitive: true
+  # Removed in Spring Security 7.0. The replacement has a different API, so the change is left to the developer.
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use PathPatternRequestMatcher, for example PathPatternRequestMatcher.withDefaults().matcher(\"/path/**\")."
+      typePattern: org.springframework.security.web.util.matcher.AntPathRequestMatcher
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Security 7.0. Use PathPatternRequestMatcher, for example PathPatternRequestMatcher.withDefaults().matcher(\"/path/**\")."
+      typePattern: org.springframework.security.web.servlet.util.matcher.MvcRequestMatcher
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

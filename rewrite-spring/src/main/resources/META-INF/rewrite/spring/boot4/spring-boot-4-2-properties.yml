@@ -15,6 +15,7 @@ recipeList:
       propertyKey: management.metrics.observations.ignored-meters
 
   - io.arconia.rewrite.spring.boot4.UpgradeSpringBootPropertiesGenerated_4_2
+  - io.arconia.rewrite.spring.boot3.MigrateEndpointsDefaultAccessValue
 
   # The renamed forwarded header strategy property is backed by a new enum, where "native" became "web-server".
   - io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue:

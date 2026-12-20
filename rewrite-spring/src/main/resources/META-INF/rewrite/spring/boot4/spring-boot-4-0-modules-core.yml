@@ -19,6 +19,7 @@ recipeList:
       replace: org.springframework.boot.EnvironmentPostProcessor
       caseSensitive: true
       filePattern: "**/spring.factories"
+      plaintextOnly: true
 
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.thread.Threading
@@ -30,3 +31,91 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.properties.SkipPropertyMapping
       newFullyQualifiedTypeName: org.springframework.boot.test.context.PropertyMapping.Skip
+
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.BootstrapContext
+      newFullyQualifiedTypeName: org.springframework.boot.bootstrap.BootstrapContext
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.BootstrapContextClosedEvent
+      newFullyQualifiedTypeName: org.springframework.boot.bootstrap.BootstrapContextClosedEvent
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.BootstrapRegistryInitializer
+      newFullyQualifiedTypeName: org.springframework.boot.bootstrap.BootstrapRegistryInitializer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.ConfigurableBootstrapContext
+      newFullyQualifiedTypeName: org.springframework.boot.bootstrap.ConfigurableBootstrapContext
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.DefaultBootstrapContext
+      newFullyQualifiedTypeName: org.springframework.boot.bootstrap.DefaultBootstrapContext
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.DefaultPropertiesPropertySource
+      newFullyQualifiedTypeName: org.springframework.boot.env.DefaultPropertiesPropertySource
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.web.servlet.ConditionalOnMissingFilterBean
+      newFullyQualifiedTypeName: org.springframework.boot.autoconfigure.condition.ConditionalOnMissingFilterBean
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.context.config.AnsiOutputApplicationListener
+      newFullyQualifiedTypeName: org.springframework.boot.support.AnsiOutputApplicationListener
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.env.EnvironmentPostProcessorApplicationListener
+      newFullyQualifiedTypeName: org.springframework.boot.support.EnvironmentPostProcessorApplicationListener
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.env.EnvironmentPostProcessorsFactory
+      newFullyQualifiedTypeName: org.springframework.boot.support.EnvironmentPostProcessorsFactory
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.env.RandomValuePropertySourceEnvironmentPostProcessor
+      newFullyQualifiedTypeName: org.springframework.boot.support.RandomValuePropertySourceEnvironmentPostProcessor
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.env.SpringApplicationJsonEnvironmentPostProcessor
+      newFullyQualifiedTypeName: org.springframework.boot.support.SpringApplicationJsonEnvironmentPostProcessor
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.env.SystemEnvironmentPropertySourceEnvironmentPostProcessor
+      newFullyQualifiedTypeName: org.springframework.boot.support.SystemEnvironmentPropertySourceEnvironmentPostProcessor
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.filter.AnnotationCustomizableTypeExcludeFilter
+      newFullyQualifiedTypeName: org.springframework.boot.test.context.filter.annotation.AnnotationCustomizableTypeExcludeFilter
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.filter.StandardAnnotationCustomizableTypeExcludeFilter
+      newFullyQualifiedTypeName: org.springframework.boot.test.context.filter.annotation.StandardAnnotationCustomizableTypeExcludeFilter
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.filter.TypeExcludeFilters
+      newFullyQualifiedTypeName: org.springframework.boot.test.context.filter.annotation.TypeExcludeFilters
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.reactive.context.AnnotationConfigReactiveWebApplicationContext
+      newFullyQualifiedTypeName: org.springframework.boot.web.context.reactive.AnnotationConfigReactiveWebApplicationContext
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.reactive.context.ConfigurableReactiveWebApplicationContext
+      newFullyQualifiedTypeName: org.springframework.boot.web.context.reactive.ConfigurableReactiveWebApplicationContext
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.reactive.context.ConfigurableReactiveWebEnvironment
+      newFullyQualifiedTypeName: org.springframework.boot.web.context.reactive.ConfigurableReactiveWebEnvironment
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.reactive.context.GenericReactiveWebApplicationContext
+      newFullyQualifiedTypeName: org.springframework.boot.web.context.reactive.GenericReactiveWebApplicationContext
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.reactive.context.ReactiveWebApplicationContext
+      newFullyQualifiedTypeName: org.springframework.boot.web.context.reactive.ReactiveWebApplicationContext
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.reactive.context.StandardReactiveWebEnvironment
+      newFullyQualifiedTypeName: org.springframework.boot.web.context.reactive.StandardReactiveWebEnvironment
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.server.ErrorPage
+      newFullyQualifiedTypeName: org.springframework.boot.web.error.ErrorPage
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.server.ErrorPageRegistrar
+      newFullyQualifiedTypeName: org.springframework.boot.web.error.ErrorPageRegistrar
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.server.ErrorPageRegistrarBeanPostProcessor
+      newFullyQualifiedTypeName: org.springframework.boot.web.error.ErrorPageRegistrarBeanPostProcessor
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.server.ErrorPageRegistry
+      newFullyQualifiedTypeName: org.springframework.boot.web.error.ErrorPageRegistry
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.web.servlet.context.AnnotationConfigServletWebApplicationContext
+      newFullyQualifiedTypeName: org.springframework.boot.web.context.servlet.AnnotationConfigServletWebApplicationContext
+  - org.openrewrite.text.FindAndReplace:
+      find: org.springframework.boot.BootstrapRegistryInitializer
+      replace: org.springframework.boot.bootstrap.BootstrapRegistryInitializer
+      caseSensitive: true
+      filePattern: "**/spring.factories"
+      plaintextOnly: true

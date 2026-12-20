@@ -25,7 +25,7 @@ class UpgradeSpringBootProperties_4_1_Tests implements RewriteTest {
                         logging.file.max-history=10
                         """,
                         """
-                        management.endpoints.access.default=true
+                        management.endpoints.access.default=unrestricted
                         logging.logback.rollingpolicy.max-history=10
                         """,
                         s -> s.path("src/main/resources/application.properties"))

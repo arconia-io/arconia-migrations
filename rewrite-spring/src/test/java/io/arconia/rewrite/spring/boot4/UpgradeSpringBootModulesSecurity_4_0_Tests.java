@@ -73,7 +73,7 @@ class UpgradeSpringBootModulesSecurity_4_0_Tests implements RewriteTest {
                         import org.springframework.boot.security.autoconfigure.actuate.web.reactive.EndpointRequest;
                         import org.springframework.boot.security.autoconfigure.actuate.web.reactive.ReactiveManagementWebSecurityAutoConfiguration;
                         import org.springframework.boot.security.autoconfigure.actuate.web.servlet.ManagementWebSecurityAutoConfiguration;
-                        import org.springframework.boot.security.autoconfigure.actuate.web.servlet.SecurityRequestMatchersManagementContextConfiguration;
+                        import org.springframework.boot.security.autoconfigure.actuate.web.servlet.RequestMatcherProvider;
                         import org.springframework.boot.security.autoconfigure.rsocket.RSocketSecurityAutoConfiguration;
                         import org.springframework.boot.security.autoconfigure.web.StaticResourceLocation;
                         import org.springframework.boot.security.autoconfigure.web.reactive.PathRequest;
@@ -89,7 +89,7 @@ class UpgradeSpringBootModulesSecurity_4_0_Tests implements RewriteTest {
                             EndpointRequest reactiveEndpointRequest = null;
                             ReactiveManagementWebSecurityAutoConfiguration reactiveManagementWebSecurityAutoConfiguration = null;
                             ManagementWebSecurityAutoConfiguration managementWebSecurityAutoConfiguration = null;
-                            SecurityRequestMatchersManagementContextConfiguration requestMatcherProvider = null;
+                            RequestMatcherProvider requestMatcherProvider = null;
                             ConditionalOnDefaultWebSecurity conditionalOnDefaultWebSecurity = null;
                             SecurityProperties securityProperties = null;
                             StaticResourceLocation staticResourceLocation = null;
