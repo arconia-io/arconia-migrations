@@ -23,6 +23,7 @@ recipeList:
       oldArtifactId: spring-boot-starter-kotlin-serialization
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-kotlinx-serialization-json
+      newVersion: 4.0.x
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
@@ -37,6 +38,7 @@ recipeList:
       oldArtifactId: spring-boot-starter-kotlin-serialization-test
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-kotlinx-serialization-json-test
+      newVersion: 4.0.x
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

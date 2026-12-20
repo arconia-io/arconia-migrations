@@ -3,7 +3,7 @@
 
 // AUTO-GENERATED from the OpenRewrite recipe model. Do not edit by hand.
 
-The `rewrite-spring` module publishes 327 recipes across 13 categories.
+The `rewrite-spring` module publishes 332 recipes across 13 categories.
 
 [#family-spring-ai1]
 == spring › ai1
@@ -26,7 +26,23 @@ _Tags: spring, ai_
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue` ×2)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×16)
-* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty` ×31)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×2)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×2)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
+* … and 46 more
 ====
 
 *Example*
@@ -140,7 +156,6 @@ Update Spring AI MCP client and server dependencies and relocated auto-configura
 .Recipes applied
 [%collapsible]
 ====
-* Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
 * Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency` ×4)
 * Change type (`org.openrewrite.java.ChangeType` ×16)
 ====
@@ -174,9 +189,26 @@ _Tags: spring, ai_
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue` ×2)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×16)
-** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty` ×31)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×2)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×2)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_DeleteSpringBootProperty[Delete a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
+** … and 46 more
+* Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×51)
 * Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
-* Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×52)
+* Remove redundant explicit dependency and plugin versions (`org.openrewrite.maven.RemoveRedundantDependencyVersions`)
 * Change type (`org.openrewrite.java.ChangeType` ×17)
 * Replace constant with another constant (`org.openrewrite.java.ReplaceConstantWithAnotherConstant` ×2)
 * Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency` ×5)
@@ -223,13 +255,14 @@ _Tags: spring, ai_
 ====
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_UpgradeSpringAiProperties_1_1[Migrate Spring AI properties to 1.1] (`io.arconia.rewrite.spring.ai1.UpgradeSpringAiProperties_1_1`)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×11)
+* Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
 * Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
+* Remove redundant explicit dependency and plugin versions (`org.openrewrite.maven.RemoveRedundantDependencyVersions`)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_MigrateSpringAiBedrock_1_1[Migrate the Spring AI Bedrock module to Spring AI 1.1] (`io.arconia.rewrite.spring.ai1.MigrateSpringAiBedrock_1_1`)
 ** Change method name (`org.openrewrite.java.ChangeMethodName`)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_MigrateSpringAiModel_1_1[Migrate the Spring AI Model module to Spring AI 1.1] (`io.arconia.rewrite.spring.ai1.MigrateSpringAiModel_1_1`)
 ** Change type (`org.openrewrite.java.ChangeType` ×6)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_MigrateSpringAiMcp_1_1[Migrate the Spring AI MCP module to Spring AI 1.1] (`io.arconia.rewrite.spring.ai1.MigrateSpringAiMcp_1_1`)
-** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency` ×4)
 ** Change type (`org.openrewrite.java.ChangeType` ×16)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_UseAssistantMessageBuilder[Use `AssistantMessage.Builder` instead of constructor] (`io.arconia.rewrite.spring.ai1.UseAssistantMessageBuilder`)
@@ -567,16 +600,16 @@ _Tags: spring, ai_
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×5)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×241)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×10)
+* Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×6)
 * Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
+* Remove redundant explicit dependency and plugin versions (`org.openrewrite.maven.RemoveRedundantDependencyVersions`)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UseChatOptionsBuilder[Pass `ChatOptions.Builder` to `ChatClient` options methods] (`io.arconia.rewrite.spring.ai2.UseChatOptionsBuilder`)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UseTokenTextSplitterBuilder[Use `TokenTextSplitter.builder()` instead of constructor] (`io.arconia.rewrite.spring.ai2.UseTokenTextSplitterBuilder`)
-* Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
 * Change type (`org.openrewrite.java.ChangeType` ×3)
 * Change method name (`org.openrewrite.java.ChangeMethodName` ×7)
 * Change type (`org.openrewrite.java.ChangeType` ×5)
 * Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
 * Remove a Gradle or Maven dependency (`org.openrewrite.java.dependencies.RemoveDependency`)
-* Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
 * Rename package name (`org.openrewrite.java.ChangePackage` ×4)
 * Change type (`org.openrewrite.java.ChangeType` ×8)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_mcp_UseTextContentBuilder[Use `McpSchema.TextContent.builder(...)` instead of constructor] (`io.arconia.rewrite.spring.ai2.mcp.UseTextContentBuilder`)
@@ -585,8 +618,8 @@ _Tags: spring, ai_
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_mcp_UseProgressNotificationBuilder[Use `McpSchema.ProgressNotification.builder(...)` instead of constructor] (`io.arconia.rewrite.spring.ai2.mcp.UseProgressNotificationBuilder`)
 * Change method name (`org.openrewrite.java.ChangeMethodName` ×2)
 * Replace constant with another constant (`org.openrewrite.java.ReplaceConstantWithAnotherConstant` ×12)
-* Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
-* … and 49 more
+* Remove a Gradle or Maven dependency (`org.openrewrite.java.dependencies.RemoveDependency` ×6)
+* … and 43 more
 ====
 
 *Example*
@@ -1137,13 +1170,14 @@ _Tags: spring, boot_
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_UpgradeSpringAi_1_1[Migrate to Spring AI 1.1] (`io.arconia.rewrite.spring.ai1.UpgradeSpringAi_1_1`)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_UpgradeSpringAiProperties_1_1[Migrate Spring AI properties to 1.1] (`io.arconia.rewrite.spring.ai1.UpgradeSpringAiProperties_1_1`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×11)
+** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
 ** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
+** Remove redundant explicit dependency and plugin versions (`org.openrewrite.maven.RemoveRedundantDependencyVersions`)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_MigrateSpringAiBedrock_1_1[Migrate the Spring AI Bedrock module to Spring AI 1.1] (`io.arconia.rewrite.spring.ai1.MigrateSpringAiBedrock_1_1`)
 *** Change method name (`org.openrewrite.java.ChangeMethodName`)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_MigrateSpringAiModel_1_1[Migrate the Spring AI Model module to Spring AI 1.1] (`io.arconia.rewrite.spring.ai1.MigrateSpringAiModel_1_1`)
 *** Change type (`org.openrewrite.java.ChangeType` ×6)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_MigrateSpringAiMcp_1_1[Migrate the Spring AI MCP module to Spring AI 1.1] (`io.arconia.rewrite.spring.ai1.MigrateSpringAiMcp_1_1`)
-*** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
 *** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency` ×4)
 *** Change type (`org.openrewrite.java.ChangeType` ×16)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_UseAssistantMessageBuilder[Use `AssistantMessage.Builder` instead of constructor] (`io.arconia.rewrite.spring.ai1.UseAssistantMessageBuilder`)
@@ -2247,6 +2281,18 @@ Add jOOQ Starter Test.
 * Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
 ====
 
+[#io_arconia_rewrite_spring_boot4_FindRestClientUsage]
+=== Find `RestClient` and `RestTemplate` usage
+`io.arconia.rewrite.spring.boot4.FindRestClientUsage`
+
+Find the files using `RestClient`, `RestTemplate`, or the Spring Boot support for them. A file matches when it uses any of the types.
+
+.Recipes applied
+[%collapsible]
+====
+* Find files that have at least one use of a type (`org.openrewrite.java.search.HasType` ×2)
+====
+
 [#io_arconia_rewrite_spring_boot4_MigrateAmqpTest]
 === Migrate AMQP Test
 `io.arconia.rewrite.spring.boot4.MigrateAmqpTest`
@@ -2392,8 +2438,8 @@ Migrate Spring Boot AMQP module to Spring Boot 4.0.
 ** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_AddAmqpStarterTest[Add AMQP Starter Test] (`io.arconia.rewrite.spring.boot4.AddAmqpStarterTest`)
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
-* Rename package name (`org.openrewrite.java.ChangePackage`)
-* Change type (`org.openrewrite.java.ChangeType` ×4)
+* Change type (`org.openrewrite.java.ChangeType` ×18)
+* Add comment to import statement (`org.openrewrite.java.AddCommentToImport`)
 ====
 
 *Example*
@@ -2710,8 +2756,8 @@ Migrate Spring Boot Cache module to Spring Boot 4.0.
 ====
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_AddCacheStarterTest[Add Cache Starter Test] (`io.arconia.rewrite.spring.boot4.AddCacheStarterTest`)
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
-* Rename package name (`org.openrewrite.java.ChangePackage` ×2)
-* Change type (`org.openrewrite.java.ChangeType` ×2)
+* Rename package name (`org.openrewrite.java.ChangePackage`)
+* Change type (`org.openrewrite.java.ChangeType` ×12)
 * Rename package name (`org.openrewrite.java.ChangePackage`)
 * Change type (`org.openrewrite.java.ChangeType`)
 ====
@@ -3442,11 +3488,13 @@ Migrate Spring Boot Data R2DBC module to Spring Boot 4.0.
 [source,java]
 ----
 import org.springframework.boot.autoconfigure.data.r2dbc.R2dbcDataAutoConfiguration;
+import org.springframework.boot.autoconfigure.data.r2dbc.R2dbcRepositoriesAutoConfiguration;
 import org.springframework.boot.test.autoconfigure.data.r2dbc.AutoConfigureDataR2dbc;
 import org.springframework.boot.test.autoconfigure.data.r2dbc.DataR2dbcTest;
 
 class Demo {
     R2dbcDataAutoConfiguration autoConfiguration = null;
+    R2dbcRepositoriesAutoConfiguration repositories = null;
     AutoConfigureDataR2dbc autoConfigureDataR2dbc = null;
     DataR2dbcTest dataR2dbcTest = null;
 }
@@ -3455,12 +3503,14 @@ class Demo {
 .After
 [source,java]
 ----
-import org.springframework.boot.data.r2dbc.autoconfigure.R2dbcRepositoriesAutoConfiguration;
+import org.springframework.boot.data.r2dbc.autoconfigure.DataR2dbcAutoConfiguration;
+import org.springframework.boot.data.r2dbc.autoconfigure.DataR2dbcRepositoriesAutoConfiguration;
 import org.springframework.boot.data.r2dbc.test.autoconfigure.AutoConfigureDataR2dbc;
 import org.springframework.boot.data.r2dbc.test.autoconfigure.DataR2dbcTest;
 
 class Demo {
-    R2dbcRepositoriesAutoConfiguration autoConfiguration = null;
+    DataR2dbcAutoConfiguration autoConfiguration = null;
+    DataR2dbcRepositoriesAutoConfiguration repositories = null;
     AutoConfigureDataR2dbc autoConfigureDataR2dbc = null;
     DataR2dbcTest dataR2dbcTest = null;
 }
@@ -4838,6 +4888,8 @@ Migrate Spring Boot Kafka module to Spring Boot 4.0.
 ** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_AddKafkaStarterTest[Add Kafka Starter Test] (`io.arconia.rewrite.spring.boot4.AddKafkaStarterTest`)
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
+* Change method name (`org.openrewrite.java.ChangeMethodName`)
+* Change type (`org.openrewrite.java.ChangeType`)
 * Rename package name (`org.openrewrite.java.ChangePackage`)
 * Change type (`org.openrewrite.java.ChangeType`)
 ====
@@ -7213,7 +7265,13 @@ Migrate Spring Boot WebClient module to Spring Boot 4.0.
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_AddWebClientStarterTest[Add WebClient Starter Test] (`io.arconia.rewrite.spring.boot4.AddWebClientStarterTest`)
 ** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
-* Change type (`org.openrewrite.java.ChangeType` ×6)
+* Change type (`org.openrewrite.java.ChangeType` ×5)
+* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_MigrateAutoConfigureWebClient[Migrate `@AutoConfigureWebClient` to Spring Boot 4.0] (`io.arconia.rewrite.spring.boot4.MigrateAutoConfigureWebClient`)
+** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UseAutoConfigureRestClientInRestClientTests[Use `@AutoConfigureRestClient` in tests based on `RestClient` or `RestTemplate`] (`io.arconia.rewrite.spring.boot4.UseAutoConfigureRestClientInRestClientTests`)
+*** Change type (`org.openrewrite.java.ChangeType`)
+** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UseAutoConfigureWebClientInWebClientModules[Use the WebClient variant of `@AutoConfigureWebClient` in modules based on `WebClient`] (`io.arconia.rewrite.spring.boot4.UseAutoConfigureWebClientInWebClientModules`)
+*** Change type (`org.openrewrite.java.ChangeType`)
+** Change type (`org.openrewrite.java.ChangeType`)
 ====
 
 *Example*
@@ -7225,7 +7283,6 @@ import org.springframework.boot.actuate.metrics.web.reactive.client.ObservationW
 import org.springframework.boot.autoconfigure.web.reactive.function.client.WebClientAutoConfiguration;
 import org.springframework.boot.autoconfigure.web.reactive.function.client.WebClientCodecCustomizer;
 import org.springframework.boot.autoconfigure.web.reactive.function.client.WebClientSsl;
-import org.springframework.boot.test.autoconfigure.web.client.AutoConfigureWebClient;
 import org.springframework.boot.web.reactive.function.client.WebClientCustomizer;
 
 class Demo {
@@ -7233,7 +7290,6 @@ class Demo {
     WebClientAutoConfiguration webClientAutoConfiguration = null;
     WebClientCodecCustomizer webClientCodecCustomizer = null;
     WebClientSsl webClientSsl = null;
-    AutoConfigureWebClient autoConfigureWebClient = null;
     WebClientCustomizer webClientCustomizer = null;
 }
 ----
@@ -7245,7 +7301,6 @@ import org.springframework.boot.webclient.WebClientCustomizer;
 import org.springframework.boot.webclient.autoconfigure.WebClientAutoConfiguration;
 import org.springframework.boot.webclient.autoconfigure.WebClientCodecCustomizer;
 import org.springframework.boot.webclient.autoconfigure.WebClientSsl;
-import org.springframework.boot.webclient.observation.AutoConfigureWebClient;
 import org.springframework.boot.webclient.observation.ObservationWebClientCustomizer;
 
 class Demo {
@@ -7253,7 +7308,6 @@ class Demo {
     WebClientAutoConfiguration webClientAutoConfiguration = null;
     WebClientCodecCustomizer webClientCodecCustomizer = null;
     WebClientSsl webClientSsl = null;
-    AutoConfigureWebClient autoConfigureWebClient = null;
     WebClientCustomizer webClientCustomizer = null;
 }
 ----
@@ -7539,6 +7593,7 @@ _Tags: spring, boot_
 .Recipes applied
 [%collapsible]
 ====
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_MigrateSpringBootMaxAttemptsProperty[Migrate a property from maximum attempts to maximum retries] (`io.arconia.rewrite.spring.boot.properties.MigrateSpringBootMaxAttemptsProperty` ×3)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootPropertiesGenerated_4_0[Migrate Spring Boot properties to 4.0 (generated)] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootPropertiesGenerated_4_0`)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×2)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
@@ -7560,7 +7615,7 @@ _Tags: spring, boot_
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×4)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×6)
-** … and 499 more
+** … and 501 more
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×7)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
@@ -7616,7 +7671,7 @@ _Tags: spring, boot_
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×4)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×6)
-* … and 499 more
+* … and 501 more
 ====
 
 [#io_arconia_rewrite_spring_boot4_UpgradeSpringBootProperties_4_1]
@@ -7651,7 +7706,7 @@ _Tags: spring, boot_
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×4)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×6)
-** … and 503 more
+** … and 505 more
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×5)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 ====
@@ -7703,7 +7758,7 @@ _Tags: spring, boot_
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×4)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×6)
-* … and 503 more
+* … and 505 more
 ====
 
 [#io_arconia_rewrite_spring_boot4_UpgradeSpringBootProperties_4_2]
@@ -7739,7 +7794,7 @@ _Tags: spring, boot_
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×6)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
-** … and 579 more
+** … and 581 more
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue`)
 ====
 
@@ -7814,7 +7869,7 @@ _Tags: spring, boot_
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×6)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
-* … and 579 more
+* … and 581 more
 ====
 
 [#io_arconia_rewrite_spring_boot4_MigrateWebMvcStarter]
@@ -7839,6 +7894,22 @@ Migrate Web Services Starter.
 [%collapsible]
 ====
 * Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
+====
+
+[#io_arconia_rewrite_spring_boot4_MigrateAutoConfigureWebClient]
+=== Migrate `@AutoConfigureWebClient` to Spring Boot 4.0
+`io.arconia.rewrite.spring.boot4.MigrateAutoConfigureWebClient`
+
+Migrate `@AutoConfigureWebClient`, which used to configure `RestTemplateBuilder`, `RestClient.Builder` and `WebClient.Builder` together, to the annotation for the HTTP client in use.
+
+.Recipes applied
+[%collapsible]
+====
+* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UseAutoConfigureRestClientInRestClientTests[Use `@AutoConfigureRestClient` in tests based on `RestClient` or `RestTemplate`] (`io.arconia.rewrite.spring.boot4.UseAutoConfigureRestClientInRestClientTests`)
+** Change type (`org.openrewrite.java.ChangeType`)
+* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UseAutoConfigureWebClientInWebClientModules[Use the WebClient variant of `@AutoConfigureWebClient` in modules based on `WebClient`] (`io.arconia.rewrite.spring.boot4.UseAutoConfigureWebClientInWebClientModules`)
+** Change type (`org.openrewrite.java.ChangeType`)
+* Change type (`org.openrewrite.java.ChangeType`)
 ====
 
 [#io_arconia_rewrite_spring_boot4_MigrateSpringBootRabbitMq_4_2]
@@ -7937,6 +8008,42 @@ class Demo {
             System.out.println(converter);
         }
     }
+}
+----
+
+[#io_arconia_rewrite_spring_boot4_MigrateSpringBootSecurityOAuth2ResourceServer_4_1]
+=== Migrate the Spring Boot Security OAuth2 Resource Server module to Spring Boot 4.1
+`io.arconia.rewrite.spring.boot4.MigrateSpringBootSecurityOAuth2ResourceServer_4_1`
+
+Migrate the auto-configuration for OAuth2 resource servers, which is no longer specific to servlet applications in Spring Boot 4.1.
+
+_Tags: spring, boot_
+
+.Recipes applied
+[%collapsible]
+====
+* Change type (`org.openrewrite.java.ChangeType`)
+====
+
+*Example*
+
+.Before
+[source,java]
+----
+import org.springframework.boot.security.oauth2.server.resource.autoconfigure.servlet.OAuth2ResourceServerAutoConfiguration;
+
+class Demo {
+    OAuth2ResourceServerAutoConfiguration autoConfiguration = null;
+}
+----
+
+.After
+[source,java]
+----
+import org.springframework.boot.security.oauth2.server.resource.autoconfigure.OAuth2ResourceServerAutoConfiguration;
+
+class Demo {
+    OAuth2ResourceServerAutoConfiguration autoConfiguration = null;
 }
 ----
 
@@ -8046,7 +8153,9 @@ _Tags: spring, boot_
 *** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×6)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_UpgradeSpringAi_1_1[Migrate to Spring AI 1.1] (`io.arconia.rewrite.spring.ai1.UpgradeSpringAi_1_1`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_UpgradeSpringAiProperties_1_1[Migrate Spring AI properties to 1.1] (`io.arconia.rewrite.spring.ai1.UpgradeSpringAiProperties_1_1`)
+*** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
 *** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
+*** Remove redundant explicit dependency and plugin versions (`org.openrewrite.maven.RemoveRedundantDependencyVersions`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_MigrateSpringAiBedrock_1_1[Migrate the Spring AI Bedrock module to Spring AI 1.1] (`io.arconia.rewrite.spring.ai1.MigrateSpringAiBedrock_1_1`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_MigrateSpringAiModel_1_1[Migrate the Spring AI Model module to Spring AI 1.1] (`io.arconia.rewrite.spring.ai1.MigrateSpringAiModel_1_1`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai1_MigrateSpringAiMcp_1_1[Migrate the Spring AI MCP module to Spring AI 1.1] (`io.arconia.rewrite.spring.ai1.MigrateSpringAiMcp_1_1`)
@@ -8115,6 +8224,7 @@ _Tags: spring, boot_
 *** Change type (`org.openrewrite.java.ChangeType`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_RemoveSpringRetryDependency[Remove the Spring Retry dependency] (`io.arconia.rewrite.spring.framework7.RemoveSpringRetryDependency`)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootProperties_4_0[Migrate Spring Boot properties to 4.0] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootProperties_4_0`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_MigrateSpringBootMaxAttemptsProperty[Migrate a property from maximum attempts to maximum retries] (`io.arconia.rewrite.spring.boot.properties.MigrateSpringBootMaxAttemptsProperty` ×3)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootPropertiesGenerated_4_0[Migrate Spring Boot properties to 4.0 (generated)] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootPropertiesGenerated_4_0`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×2)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
@@ -8136,24 +8246,29 @@ _Tags: spring, boot_
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×4)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×6)
-*** … and 499 more
+*** … and 501 more
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×7)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×18)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×5)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×5)
+* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_MigrateAspectjStarter[Migrate AspectJ Starter] (`io.arconia.rewrite.spring.boot4.MigrateAspectjStarter`)
+** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
 * Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×2)
 * Update a Gradle plugin by id (`org.openrewrite.gradle.plugins.UpgradePluginVersion`)
 * Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 * Upgrade Maven plugin version (`org.openrewrite.maven.UpgradePluginVersion`)
 * Upgrade Maven parent project version (`org.openrewrite.maven.UpgradeParentVersion`)
+* Remove redundant explicit dependency and plugin versions (`org.openrewrite.maven.RemoveRedundantDependencyVersions`)
 * Update a Gradle plugin by id (`org.openrewrite.gradle.plugins.UpgradePluginVersion`)
 * Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 * Update a Gradle plugin by id (`org.openrewrite.gradle.plugins.UpgradePluginVersion`)
 * Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×2)
-* Change Gradle dependency (`org.openrewrite.gradle.ChangeDependency`)
-* Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×2)
+* Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
+* Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
+* xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
+* Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 * xref:recipe-catalog/rewrite-testing.adoc#io_arconia_rewrite_testing_testcontainers_UpgradeTestcontainers_2[Migrate to Testcontainers 2.x] (`io.arconia.rewrite.testing.testcontainers.UpgradeTestcontainers_2`)
 ** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×12)
 ** Remove a Gradle or Maven dependency (`org.openrewrite.java.dependencies.RemoveDependency`)
@@ -8190,74 +8305,7 @@ _Tags: spring, boot_
 *** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
 *** Remove annotation attribute (`org.openrewrite.java.RemoveAnnotationAttribute`)
 *** Change type (`org.openrewrite.java.ChangeType`)
-* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UpgradeSpringAi_2_0[Migrate to Spring AI 2.0] (`io.arconia.rewrite.spring.ai2.UpgradeSpringAi_2_0`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UpgradeSpringAiProperties_2_0[Migrate Spring AI properties to 2.0] (`io.arconia.rewrite.spring.ai2.UpgradeSpringAiProperties_2_0`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UpgradeSpringAiPropertiesGenerated_2_0[Migrate Spring AI properties to 2.0 (generated)] (`io.arconia.rewrite.spring.ai2.UpgradeSpringAiPropertiesGenerated_2_0`)
-*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×10)
-** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UseChatOptionsBuilder[Pass `ChatOptions.Builder` to `ChatClient` options methods] (`io.arconia.rewrite.spring.ai2.UseChatOptionsBuilder`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UseTokenTextSplitterBuilder[Use `TokenTextSplitter.builder()` instead of constructor] (`io.arconia.rewrite.spring.ai2.UseTokenTextSplitterBuilder`)
-** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
-** Change type (`org.openrewrite.java.ChangeType` ×3)
-** Change method name (`org.openrewrite.java.ChangeMethodName` ×7)
-** Change type (`org.openrewrite.java.ChangeType` ×5)
-** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
-** Remove a Gradle or Maven dependency (`org.openrewrite.java.dependencies.RemoveDependency`)
-** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
-** Rename package name (`org.openrewrite.java.ChangePackage` ×4)
-** Change type (`org.openrewrite.java.ChangeType` ×8)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_mcp_UseTextContentBuilder[Use `McpSchema.TextContent.builder(...)` instead of constructor] (`io.arconia.rewrite.spring.ai2.mcp.UseTextContentBuilder`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_mcp_UseReadResourceResultBuilder[Use `McpSchema.ReadResourceResult.builder(...)` instead of constructor] (`io.arconia.rewrite.spring.ai2.mcp.UseReadResourceResultBuilder`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_mcp_UseGetPromptResultBuilder[Use `McpSchema.GetPromptResult.builder(...)` instead of constructor] (`io.arconia.rewrite.spring.ai2.mcp.UseGetPromptResultBuilder`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_mcp_UseProgressNotificationBuilder[Use `McpSchema.ProgressNotification.builder(...)` instead of constructor] (`io.arconia.rewrite.spring.ai2.mcp.UseProgressNotificationBuilder`)
-** Change method name (`org.openrewrite.java.ChangeMethodName` ×2)
-** Replace constant with another constant (`org.openrewrite.java.ReplaceConstantWithAnotherConstant` ×12)
-** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
-** … and 49 more
-* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_modulith2_UpgradeSpringModulith_2_0[Migrate to Spring Modulith 2.0] (`io.arconia.rewrite.spring.modulith2.UpgradeSpringModulith_2_0`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_modulith2_UpgradeSpringModulithProperties_2_0[Migrate Spring Modulith properties to 2.0] (`io.arconia.rewrite.spring.modulith2.UpgradeSpringModulithProperties_2_0`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_modulith2_UpgradeSpringModulithPropertiesGenerated_2_0[Migrate Spring Modulith properties to 2.0 (generated)] (`io.arconia.rewrite.spring.modulith2.UpgradeSpringModulithPropertiesGenerated_2_0`)
-** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
-** Change type (`org.openrewrite.java.ChangeType`)
-* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_UpgradeSpringSecurity_7_0[Migrate to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.UpgradeSpringSecurity_7_0`)
-** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityCore_7_0[Migrate the Spring Security Core module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityCore_7_0`)
-*** Change method name (`org.openrewrite.java.ChangeMethodName` ×2)
-*** Change type (`org.openrewrite.java.ChangeType`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityConfig_7_0[Migrate the Spring Security Config module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityConfig_7_0`)
-*** Change type (`org.openrewrite.java.ChangeType` ×2)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityWeb_7_0[Migrate the Spring Security Web module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityWeb_7_0`)
-*** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityAccess_7_0[Migrate the legacy Spring Security Access API to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityAccess_7_0`)
-*** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency` ×15)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityOAuth2Client_7_0[Migrate the Spring Security OAuth2 Client module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityOAuth2Client_7_0`)
-*** Change type (`org.openrewrite.java.ChangeType` ×5)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityOAuth2ResourceServer_7_0[Migrate the Spring Security OAuth2 Resource Server module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityOAuth2ResourceServer_7_0`)
-*** Change type (`org.openrewrite.java.ChangeType` ×4)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecuritySaml2_7_0[Migrate the Spring Security SAML2 Service Provider module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecuritySaml2_7_0`)
-*** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
-*** Change type (`org.openrewrite.java.ChangeType` ×15)
-*** Change method name (`org.openrewrite.java.ChangeMethodName` ×2)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityCas_7_0[Migrate the Spring Security CAS module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityCas_7_0`)
-*** Change type (`org.openrewrite.java.ChangeType`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityKerberos_7_0[Migrate the Spring Security Kerberos extension to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityKerberos_7_0`)
-*** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×3)
-* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2025_UpgradeSpringData_2025_1[Migrate to Spring Data 2025.1] (`io.arconia.rewrite.spring.data2025.UpgradeSpringData_2025_1`)
-** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×16)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2025_MigrateSpringDataCommons_2025_1[Migrate the Spring Data Commons module to Spring Data 2025.1] (`io.arconia.rewrite.spring.data2025.MigrateSpringDataCommons_2025_1`)
-*** Change type (`org.openrewrite.java.ChangeType`)
-*** Change method name (`org.openrewrite.java.ChangeMethodName` ×5)
-*** Change type (`org.openrewrite.java.ChangeType` ×10)
-*** Change method name (`org.openrewrite.java.ChangeMethodName` ×2)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2025_MigrateSpringDataJpa_2025_1[Migrate the Spring Data JPA module to Spring Data 2025.1] (`io.arconia.rewrite.spring.data2025.MigrateSpringDataJpa_2025_1`)
-*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2025_MigrateSpringDataJdbc_2025_1[Migrate the Spring Data JDBC module to Spring Data 2025.1] (`io.arconia.rewrite.spring.data2025.MigrateSpringDataJdbc_2025_1`)
-*** Change type (`org.openrewrite.java.ChangeType`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2025_MigrateSpringDataMongoDb_2025_1[Migrate the Spring Data MongoDB module to Spring Data 2025.1] (`io.arconia.rewrite.spring.data2025.MigrateSpringDataMongoDb_2025_1`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2025_UseStringValueForMetaAllowDiskUse[Use a string value for the `allowDiskUse` attribute of `@Meta`] (`io.arconia.rewrite.spring.data2025.UseStringValueForMetaAllowDiskUse`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2025_MigrateSpringDataCassandra_2025_1[Migrate the Spring Data for Apache Cassandra module to Spring Data 2025.1] (`io.arconia.rewrite.spring.data2025.MigrateSpringDataCassandra_2025_1`)
-*** Change type (`org.openrewrite.java.ChangeType` ×7)
-* … and 98 more
+* … and 102 more
 ====
 
 [#io_arconia_rewrite_spring_boot4_UpgradeSpringBoot_4_1]
@@ -8305,6 +8353,7 @@ _Tags: spring, boot_
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_MigrateSpringWebMvc_7_0[Migrate the Spring Web MVC module to Spring Framework 7.0] (`io.arconia.rewrite.spring.framework7.MigrateSpringWebMvc_7_0`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_MigrateSpringRetryToSpringFramework[Migrate Spring Retry to the Spring Framework retry support] (`io.arconia.rewrite.spring.framework7.MigrateSpringRetryToSpringFramework`)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootProperties_4_0[Migrate Spring Boot properties to 4.0] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootProperties_4_0`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_MigrateSpringBootMaxAttemptsProperty[Migrate a property from maximum attempts to maximum retries] (`io.arconia.rewrite.spring.boot.properties.MigrateSpringBootMaxAttemptsProperty` ×3)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootPropertiesGenerated_4_0[Migrate Spring Boot properties to 4.0 (generated)] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootPropertiesGenerated_4_0`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×2)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×7)
@@ -8312,17 +8361,22 @@ _Tags: spring, boot_
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×18)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×5)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×5)
+** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_MigrateAspectjStarter[Migrate AspectJ Starter] (`io.arconia.rewrite.spring.boot4.MigrateAspectjStarter`)
+*** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
 ** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×2)
 ** Update a Gradle plugin by id (`org.openrewrite.gradle.plugins.UpgradePluginVersion`)
 ** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 ** Upgrade Maven plugin version (`org.openrewrite.maven.UpgradePluginVersion`)
 ** Upgrade Maven parent project version (`org.openrewrite.maven.UpgradeParentVersion`)
+** Remove redundant explicit dependency and plugin versions (`org.openrewrite.maven.RemoveRedundantDependencyVersions`)
 ** Update a Gradle plugin by id (`org.openrewrite.gradle.plugins.UpgradePluginVersion`)
 ** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 ** Update a Gradle plugin by id (`org.openrewrite.gradle.plugins.UpgradePluginVersion`)
 ** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×2)
-** Change Gradle dependency (`org.openrewrite.gradle.ChangeDependency`)
-** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×2)
+** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
+** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
+** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
+** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 ** xref:recipe-catalog/rewrite-testing.adoc#io_arconia_rewrite_testing_testcontainers_UpgradeTestcontainers_2[Migrate to Testcontainers 2.x] (`io.arconia.rewrite.testing.testcontainers.UpgradeTestcontainers_2`)
 *** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×12)
 *** Remove a Gradle or Maven dependency (`org.openrewrite.java.dependencies.RemoveDependency`)
@@ -8349,51 +8403,7 @@ _Tags: spring, boot_
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_cloud2025_UpgradeSpringCloudProperties_2025_1[Migrate Spring Cloud properties to 2025.1] (`io.arconia.rewrite.spring.cloud2025.UpgradeSpringCloudProperties_2025_1`)
 *** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×2)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_cloud2025_MigrateSpringCloudContract_5_0[Migrate Spring Cloud Contract to 5.0] (`io.arconia.rewrite.spring.cloud2025.MigrateSpringCloudContract_5_0`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UpgradeSpringAi_2_0[Migrate to Spring AI 2.0] (`io.arconia.rewrite.spring.ai2.UpgradeSpringAi_2_0`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UpgradeSpringAiProperties_2_0[Migrate Spring AI properties to 2.0] (`io.arconia.rewrite.spring.ai2.UpgradeSpringAiProperties_2_0`)
-*** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UseChatOptionsBuilder[Pass `ChatOptions.Builder` to `ChatClient` options methods] (`io.arconia.rewrite.spring.ai2.UseChatOptionsBuilder`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UseTokenTextSplitterBuilder[Use `TokenTextSplitter.builder()` instead of constructor] (`io.arconia.rewrite.spring.ai2.UseTokenTextSplitterBuilder`)
-*** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
-*** Change type (`org.openrewrite.java.ChangeType` ×3)
-*** Change method name (`org.openrewrite.java.ChangeMethodName` ×7)
-*** Change type (`org.openrewrite.java.ChangeType` ×5)
-*** Add Gradle or Maven dependency (`org.openrewrite.java.dependencies.AddDependency`)
-*** Remove a Gradle or Maven dependency (`org.openrewrite.java.dependencies.RemoveDependency`)
-*** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
-*** Rename package name (`org.openrewrite.java.ChangePackage` ×4)
-*** Change type (`org.openrewrite.java.ChangeType` ×8)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_mcp_UseTextContentBuilder[Use `McpSchema.TextContent.builder(...)` instead of constructor] (`io.arconia.rewrite.spring.ai2.mcp.UseTextContentBuilder`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_mcp_UseReadResourceResultBuilder[Use `McpSchema.ReadResourceResult.builder(...)` instead of constructor] (`io.arconia.rewrite.spring.ai2.mcp.UseReadResourceResultBuilder`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_mcp_UseGetPromptResultBuilder[Use `McpSchema.GetPromptResult.builder(...)` instead of constructor] (`io.arconia.rewrite.spring.ai2.mcp.UseGetPromptResultBuilder`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_mcp_UseProgressNotificationBuilder[Use `McpSchema.ProgressNotification.builder(...)` instead of constructor] (`io.arconia.rewrite.spring.ai2.mcp.UseProgressNotificationBuilder`)
-*** Change method name (`org.openrewrite.java.ChangeMethodName` ×2)
-*** Replace constant with another constant (`org.openrewrite.java.ReplaceConstantWithAnotherConstant` ×12)
-*** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency` ×2)
-*** … and 49 more
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_modulith2_UpgradeSpringModulith_2_0[Migrate to Spring Modulith 2.0] (`io.arconia.rewrite.spring.modulith2.UpgradeSpringModulith_2_0`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_modulith2_UpgradeSpringModulithProperties_2_0[Migrate Spring Modulith properties to 2.0] (`io.arconia.rewrite.spring.modulith2.UpgradeSpringModulithProperties_2_0`)
-*** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
-*** Change type (`org.openrewrite.java.ChangeType`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_UpgradeSpringSecurity_7_0[Migrate to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.UpgradeSpringSecurity_7_0`)
-*** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityCore_7_0[Migrate the Spring Security Core module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityCore_7_0`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityConfig_7_0[Migrate the Spring Security Config module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityConfig_7_0`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityWeb_7_0[Migrate the Spring Security Web module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityWeb_7_0`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityAccess_7_0[Migrate the legacy Spring Security Access API to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityAccess_7_0`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityOAuth2Client_7_0[Migrate the Spring Security OAuth2 Client module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityOAuth2Client_7_0`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityOAuth2ResourceServer_7_0[Migrate the Spring Security OAuth2 Resource Server module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityOAuth2ResourceServer_7_0`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecuritySaml2_7_0[Migrate the Spring Security SAML2 Service Provider module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecuritySaml2_7_0`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityCas_7_0[Migrate the Spring Security CAS module to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityCas_7_0`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_MigrateSpringSecurityKerberos_7_0[Migrate the Spring Security Kerberos extension to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.MigrateSpringSecurityKerberos_7_0`)
-** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2025_UpgradeSpringData_2025_1[Migrate to Spring Data 2025.1] (`io.arconia.rewrite.spring.data2025.UpgradeSpringData_2025_1`)
-*** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×16)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2025_MigrateSpringDataCommons_2025_1[Migrate the Spring Data Commons module to Spring Data 2025.1] (`io.arconia.rewrite.spring.data2025.MigrateSpringDataCommons_2025_1`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2025_MigrateSpringDataJpa_2025_1[Migrate the Spring Data JPA module to Spring Data 2025.1] (`io.arconia.rewrite.spring.data2025.MigrateSpringDataJpa_2025_1`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2025_MigrateSpringDataJdbc_2025_1[Migrate the Spring Data JDBC module to Spring Data 2025.1] (`io.arconia.rewrite.spring.data2025.MigrateSpringDataJdbc_2025_1`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2025_MigrateSpringDataMongoDb_2025_1[Migrate the Spring Data MongoDB module to Spring Data 2025.1] (`io.arconia.rewrite.spring.data2025.MigrateSpringDataMongoDb_2025_1`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2025_MigrateSpringDataCassandra_2025_1[Migrate the Spring Data for Apache Cassandra module to Spring Data 2025.1] (`io.arconia.rewrite.spring.data2025.MigrateSpringDataCassandra_2025_1`)
-** … and 98 more
+** … and 102 more
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootProperties_4_1[Migrate Spring Boot properties to 4.1] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootProperties_4_1`)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootPropertiesGenerated_4_1[Migrate Spring Boot properties to 4.1 (generated)] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootPropertiesGenerated_4_1`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty` ×2)
@@ -8416,7 +8426,7 @@ _Tags: spring, boot_
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×4)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×6)
-*** … and 503 more
+*** … and 505 more
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×5)
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 * Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×2)
@@ -8437,6 +8447,8 @@ _Tags: spring, boot_
 ** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2026_UpgradeSpringData_2026_0[Migrate to Spring Data 2026.0] (`io.arconia.rewrite.spring.data2026.UpgradeSpringData_2026_0`)
 ** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×16)
+* xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_MigrateSpringBootSecurityOAuth2ResourceServer_4_1[Migrate the Spring Boot Security OAuth2 Resource Server module to Spring Boot 4.1] (`io.arconia.rewrite.spring.boot4.MigrateSpringBootSecurityOAuth2ResourceServer_4_1`)
+** Change type (`org.openrewrite.java.ChangeType`)
 * Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 ====
 
@@ -8456,24 +8468,24 @@ _Tags: spring, boot_
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot3_UpgradeSpringBoot_3_5[Migrate to Spring Boot 3.5] (`io.arconia.rewrite.spring.boot3.UpgradeSpringBoot_3_5`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_UpgradeSpringFramework_7_0[Migrate to Spring Framework 7.0] (`io.arconia.rewrite.spring.framework7.UpgradeSpringFramework_7_0`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootProperties_4_0[Migrate Spring Boot properties to 4.0] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootProperties_4_0`)
+*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_MigrateAspectjStarter[Migrate AspectJ Starter] (`io.arconia.rewrite.spring.boot4.MigrateAspectjStarter`)
 *** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×2)
 *** Update a Gradle plugin by id (`org.openrewrite.gradle.plugins.UpgradePluginVersion`)
 *** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 *** Upgrade Maven plugin version (`org.openrewrite.maven.UpgradePluginVersion`)
 *** Upgrade Maven parent project version (`org.openrewrite.maven.UpgradeParentVersion`)
+*** Remove redundant explicit dependency and plugin versions (`org.openrewrite.maven.RemoveRedundantDependencyVersions`)
 *** Update a Gradle plugin by id (`org.openrewrite.gradle.plugins.UpgradePluginVersion`)
 *** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 *** Update a Gradle plugin by id (`org.openrewrite.gradle.plugins.UpgradePluginVersion`)
 *** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×2)
-*** Change Gradle dependency (`org.openrewrite.gradle.ChangeDependency`)
-*** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×2)
+*** Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
+*** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
+*** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
+*** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 *** xref:recipe-catalog/rewrite-testing.adoc#io_arconia_rewrite_testing_testcontainers_UpgradeTestcontainers_2[Migrate to Testcontainers 2.x] (`io.arconia.rewrite.testing.testcontainers.UpgradeTestcontainers_2`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_cloud2025_UpgradeSpringCloud_2025_1[Migrate to Spring Cloud 2025.1] (`io.arconia.rewrite.spring.cloud2025.UpgradeSpringCloud_2025_1`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_ai2_UpgradeSpringAi_2_0[Migrate to Spring AI 2.0] (`io.arconia.rewrite.spring.ai2.UpgradeSpringAi_2_0`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_modulith2_UpgradeSpringModulith_2_0[Migrate to Spring Modulith 2.0] (`io.arconia.rewrite.spring.modulith2.UpgradeSpringModulith_2_0`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_security7_UpgradeSpringSecurity_7_0[Migrate to Spring Security 7.0] (`io.arconia.rewrite.spring.security7.UpgradeSpringSecurity_7_0`)
-*** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2025_UpgradeSpringData_2025_1[Migrate to Spring Data 2025.1] (`io.arconia.rewrite.spring.data2025.UpgradeSpringData_2025_1`)
-*** … and 98 more
+*** … and 102 more
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootProperties_4_1[Migrate Spring Boot properties to 4.1] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootProperties_4_1`)
 *** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_UpgradeSpringBootPropertiesGenerated_4_1[Migrate Spring Boot properties to 4.1 (generated)] (`io.arconia.rewrite.spring.boot4.UpgradeSpringBootPropertiesGenerated_4_1`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×5)
@@ -8495,6 +8507,8 @@ _Tags: spring, boot_
 *** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 ** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_data2026_UpgradeSpringData_2026_0[Migrate to Spring Data 2026.0] (`io.arconia.rewrite.spring.data2026.UpgradeSpringData_2026_0`)
 *** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×16)
+** xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_boot4_MigrateSpringBootSecurityOAuth2ResourceServer_4_1[Migrate the Spring Boot Security OAuth2 Resource Server module to Spring Boot 4.1] (`io.arconia.rewrite.spring.boot4.MigrateSpringBootSecurityOAuth2ResourceServer_4_1`)
+*** Change type (`org.openrewrite.java.ChangeType`)
 ** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 * xref:recipe-catalog/rewrite-spring.adoc#io_arconia_rewrite_spring_framework7_UpgradeSpringFramework_7_1[Migrate to Spring Framework 7.1] (`io.arconia.rewrite.spring.framework7.UpgradeSpringFramework_7_1`)
 ** Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×4)
@@ -8529,7 +8543,7 @@ _Tags: spring, boot_
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey` ×6)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 *** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)
-*** … and 579 more
+*** … and 581 more
 ** xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_ChangeSpringBootPropertyValue[Change the value of a Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue`)
 * Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion` ×2)
 * Update a Gradle plugin by id (`org.openrewrite.gradle.plugins.UpgradePluginVersion`)
@@ -8603,6 +8617,30 @@ spring.modulith.events.republish-outstanding-events-on-restart=true
 spring.modulith.events.staleness.check-interval=30s
 spring.modulith.events.staleness.resubmitted=5m
 ----
+
+[#io_arconia_rewrite_spring_boot4_UseAutoConfigureRestClientInRestClientTests]
+=== Use `@AutoConfigureRestClient` in tests based on `RestClient` or `RestTemplate`
+`io.arconia.rewrite.spring.boot4.UseAutoConfigureRestClientInRestClientTests`
+
+Replace `@AutoConfigureWebClient` with `@AutoConfigureRestClient` in tests using `RestClient` or `RestTemplate`.
+
+.Recipes applied
+[%collapsible]
+====
+* Change type (`org.openrewrite.java.ChangeType`)
+====
+
+[#io_arconia_rewrite_spring_boot4_UseAutoConfigureWebClientInWebClientModules]
+=== Use the WebClient variant of `@AutoConfigureWebClient` in modules based on `WebClient`
+`io.arconia.rewrite.spring.boot4.UseAutoConfigureWebClientInWebClientModules`
+
+Move `@AutoConfigureWebClient` to the WebClient test module in modules using `WebClient`.
+
+.Recipes applied
+[%collapsible]
+====
+* Change type (`org.openrewrite.java.ChangeType`)
+====
 
 *Recipes*
 
@@ -8934,8 +8972,8 @@ repositories {
 dependencies {
     implementation "org.springframework.cloud:spring-cloud-gateway-server"
     implementation "org.springframework.cloud:spring-cloud-gateway-server-mvc"
-    implementation "org.springframework.cloud:spring-cloud-starter-gateway-server"
-    implementation "org.springframework.cloud:spring-cloud-starter-gateway-server-mvc"
+    implementation "org.springframework.cloud:spring-cloud-starter-gateway"
+    implementation "org.springframework.cloud:spring-cloud-starter-gateway-mvc"
     implementation "org.springframework.cloud:spring-cloud-gateway-mvc"
     implementation "org.springframework.cloud:spring-cloud-gateway-webflux"
 }

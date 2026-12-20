@@ -42,6 +42,7 @@ recipeList:
       oldArtifactId: spring-boot-starter-oauth2-resource-server
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-security-oauth2-resource-server
+      newVersion: 4.0.x
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

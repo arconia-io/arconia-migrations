@@ -10,9 +10,9 @@ recipeList:
 
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.data.r2dbc.R2dbcDataAutoConfiguration
-      newFullyQualifiedTypeName: org.springframework.boot.data.r2dbc.autoconfigure.R2dbcRepositoriesAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.data.r2dbc.autoconfigure.DataR2dbcAutoConfiguration
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.data.r2dbc.DataR2dbcAutoConfiguration
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.data.r2dbc.R2dbcRepositoriesAutoConfiguration
       newFullyQualifiedTypeName: org.springframework.boot.data.r2dbc.autoconfigure.DataR2dbcRepositoriesAutoConfiguration
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.data.r2dbc.AutoConfigureDataR2dbc

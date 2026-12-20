@@ -38,6 +38,7 @@ recipeList:
       oldArtifactId: spring-graphql-test
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-graphql-test
+      newVersion: 4.0.x
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

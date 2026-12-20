@@ -8,11 +8,14 @@ import org.openrewrite.java.JavaParser;
 import org.openrewrite.test.RecipeSpec;
 import org.openrewrite.test.RewriteTest;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import static org.openrewrite.gradle.Assertions.buildGradle;
 import static org.openrewrite.gradle.toolingapi.Assertions.withToolingApi;
 import static org.openrewrite.java.Assertions.java;
 import static org.openrewrite.java.Assertions.mavenProject;
 import static org.openrewrite.java.Assertions.srcMainJava;
+import static org.openrewrite.maven.Assertions.pomXml;
 
 public class UpgradeSpringAi_1_0_Tests implements RewriteTest {
 
@@ -1030,6 +1033,134 @@ public class UpgradeSpringAi_1_0_Tests implements RewriteTest {
                           }
                         }
                         """
+                )
+        );
+    }
+
+    @Test
+    void chatMemoryRetrieveSizeKey() {
+        rewriteRun(
+                //language=java
+                java(
+                        """
+                        import org.springframework.ai.chat.client.advisor.AbstractChatMemoryAdvisor;
+
+                        class Demo {
+                            String key = AbstractChatMemoryAdvisor.CHAT_MEMORY_RETRIEVE_SIZE_KEY;
+                        }
+                        """,
+                        """
+                        import org.springframework.ai.chat.client.advisor.vectorstore.VectorStoreChatMemoryAdvisor;
+
+                        class Demo {
+                            String key = VectorStoreChatMemoryAdvisor.TOP_K;
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void renamedDependencyManagedByGradlePlatform() {
+        rewriteRun(
+                spec -> spec.beforeRecipe(withToolingApi()),
+                //language=groovy
+                buildGradle(
+                        """
+                        plugins {
+                            id 'java-library'
+                        }
+
+                        repositories {
+                            mavenCentral()
+                        }
+
+                        dependencies {
+                            implementation platform("org.springframework.ai:spring-ai-bom:1.0.0-M6")
+                            implementation "org.springframework.ai:spring-ai-openai-spring-boot-starter"
+                        }
+                        """,
+                        spec -> spec.after(actual -> {
+                            assertThat(actual)
+                                    .as("BOM upgraded")
+                                    .containsPattern("org\\.springframework\\.ai:spring-ai-bom:1\\.0\\.\\d+");
+                            assertThat(actual)
+                                    .as("dependency renamed without a version")
+                                    .contains("\"org.springframework.ai:spring-ai-starter-model-openai\"");
+                            return actual;
+                        })
+                )
+        );
+    }
+
+    @Test
+    void renamedDependencyWithExplicitVersion() {
+        rewriteRun(
+                spec -> spec.beforeRecipe(withToolingApi()),
+                //language=groovy
+                buildGradle(
+                        """
+                        plugins {
+                            id 'java-library'
+                        }
+
+                        repositories {
+                            mavenCentral()
+                        }
+
+                        dependencies {
+                            implementation "org.springframework.ai:spring-ai-openai-spring-boot-starter:1.0.0-M6"
+                        }
+                        """,
+                        spec -> spec.after(actual -> {
+                            assertThat(actual)
+                                    .as("dependency renamed and upgraded")
+                                    .containsPattern("org\\.springframework\\.ai:spring-ai-starter-model-openai:1\\.0\\.\\d+");
+                            return actual;
+                        })
+                )
+        );
+    }
+
+    @Test
+    void renamedDependencyManagedByMavenBom() {
+        rewriteRun(
+                //language=xml
+                pomXml(
+                        """
+                        <project>
+                            <modelVersion>4.0.0</modelVersion>
+                            <groupId>com.example</groupId>
+                            <artifactId>demo</artifactId>
+                            <version>1.0.0</version>
+                            <dependencyManagement>
+                                <dependencies>
+                                    <dependency>
+                                        <groupId>org.springframework.ai</groupId>
+                                        <artifactId>spring-ai-bom</artifactId>
+                                        <version>1.0.0-M6</version>
+                                        <type>pom</type>
+                                        <scope>import</scope>
+                                    </dependency>
+                                </dependencies>
+                            </dependencyManagement>
+                            <dependencies>
+                                <dependency>
+                                    <groupId>org.springframework.ai</groupId>
+                                    <artifactId>spring-ai-openai-spring-boot-starter</artifactId>
+                                </dependency>
+                            </dependencies>
+                        </project>
+                        """,
+                        spec -> spec.after(actual -> {
+                            assertThat(actual)
+                                    .as("spring-ai-starter-model-openai stays managed by the BOM")
+                                    .containsPattern("<artifactId>spring-ai-starter-model-openai</artifactId>\\s*</dependency>");
+                            assertThat(actual)
+                                    .as("no resolution warnings")
+                                    .doesNotContain("~~>");
+                            return actual;
+                        })
                 )
         );
     }

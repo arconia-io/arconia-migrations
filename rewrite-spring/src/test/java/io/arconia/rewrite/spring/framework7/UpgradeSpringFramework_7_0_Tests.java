@@ -51,8 +51,8 @@ class UpgradeSpringFramework_7_0_Tests implements RewriteTest {
                     @NonNull
                     void test(@Nullable FilePatternResourceHintsRegistrar.Builder registrarBuilder) {
                         registrarBuilder.withClassPathLocations("location");
-                        System.out.println(MemberCategory.INVOKE_DECLARED_FIELDS);
-                        System.out.println(MemberCategory.INVOKE_PUBLIC_FIELDS);
+                        System.out.println(MemberCategory.ACCESS_DECLARED_FIELDS);
+                        System.out.println(MemberCategory.ACCESS_PUBLIC_FIELDS);
                     }
                 }
                 """

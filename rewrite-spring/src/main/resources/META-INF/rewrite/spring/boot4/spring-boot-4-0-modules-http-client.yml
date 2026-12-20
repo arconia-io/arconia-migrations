@@ -19,7 +19,7 @@ recipeList:
       oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.http.client.HttpClientProperties
       newFullyQualifiedTypeName: org.springframework.boot.http.client.autoconfigure.HttpClientProperties
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.http.client.ClientHttpConnectorBuilderCustomizer
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.http.client.reactive.ClientHttpConnectorBuilderCustomizer
       newFullyQualifiedTypeName: org.springframework.boot.http.client.autoconfigure.reactive.ClientHttpConnectorBuilderCustomizer
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.actuate.autoconfigure.observation.web.client.HttpClientObservationsAutoConfiguration

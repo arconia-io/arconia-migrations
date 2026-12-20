@@ -11,9 +11,37 @@ recipeList:
   - org.openrewrite.java.ChangePackage:
       oldPackageName: org.springframework.boot.actuate.cache
       newPackageName: org.springframework.boot.cache.actuate.endpoint
-  - org.openrewrite.java.ChangePackage:
-      oldPackageName: org.springframework.boot.autoconfigure.cache
-      newPackageName: org.springframework.boot.cache.autoconfigure
+  # `CacheType` stays in its original package, so the other types are moved one by one.
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.cache.Cache2kBuilderCustomizer
+      newFullyQualifiedTypeName: org.springframework.boot.cache.autoconfigure.Cache2kBuilderCustomizer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.cache.CacheAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.cache.autoconfigure.CacheAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.cache.CacheManagerCustomizer
+      newFullyQualifiedTypeName: org.springframework.boot.cache.autoconfigure.CacheManagerCustomizer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.cache.CacheManagerCustomizers
+      newFullyQualifiedTypeName: org.springframework.boot.cache.autoconfigure.CacheManagerCustomizers
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.cache.CacheProperties
+      newFullyQualifiedTypeName: org.springframework.boot.cache.autoconfigure.CacheProperties
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.cache.CouchbaseCacheManagerBuilderCustomizer
+      newFullyQualifiedTypeName: org.springframework.boot.cache.autoconfigure.CouchbaseCacheManagerBuilderCustomizer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.cache.InfinispanCacheConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.cache.autoconfigure.InfinispanCacheConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.cache.JCacheManagerCustomizer
+      newFullyQualifiedTypeName: org.springframework.boot.cache.autoconfigure.JCacheManagerCustomizer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.cache.JCachePropertiesCustomizer
+      newFullyQualifiedTypeName: org.springframework.boot.cache.autoconfigure.JCachePropertiesCustomizer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.cache.RedisCacheManagerBuilderCustomizer
+      newFullyQualifiedTypeName: org.springframework.boot.cache.autoconfigure.RedisCacheManagerBuilderCustomizer
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.actuate.autoconfigure.cache.CachesEndpointAutoConfiguration
       newFullyQualifiedTypeName: org.springframework.boot.cache.autoconfigure.CachesEndpointAutoConfiguration

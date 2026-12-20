@@ -63,4 +63,27 @@ class UpgradeSpringBootModulesServlet_4_0_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void httpExchangesFilter() {
+        rewriteRun(
+                //language=java
+                java(
+                        """
+                        import org.springframework.boot.actuate.web.exchanges.servlet.HttpExchangesFilter;
+
+                        class Demo {
+                            HttpExchangesFilter type = null;
+                        }
+                        """,
+                        """
+                        import org.springframework.boot.servlet.actuate.web.exchanges.HttpExchangesFilter;
+
+                        class Demo {
+                            HttpExchangesFilter type = null;
+                        }
+                        """
+                )
+        );
+    }
+
 }

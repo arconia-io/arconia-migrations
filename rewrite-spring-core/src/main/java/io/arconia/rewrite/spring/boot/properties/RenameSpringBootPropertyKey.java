@@ -23,6 +23,9 @@ import org.openrewrite.yaml.tree.Yaml;
  * {@link org.openrewrite.properties.ChangePropertyKey} recipes, allowing you to rename the key of a property
  * in Spring Boot configuration files at once, without needing to specify the file format.
  * <p>
+ * If the new key is already in use, its value is kept and the old property is removed. When the two values differ,
+ * the dropped one is reported in a comment.
+ * <p>
  * It relies on the {@link FindSpringBootConfigFiles} recipe to find the relevant configuration files based on
  * the provided path matchers.
  */
@@ -81,7 +84,7 @@ public class RenameSpringBootPropertyKey extends Recipe {
 
     @Override
     public String getDescription() {
-        return "Rename the key of a property in Spring Boot configuration files.";
+        return "Rename the key of a property in Spring Boot configuration files. If the new key is already in use, its value is kept and a different value of the old property is reported in a comment.";
     }
 
     @Override
@@ -114,10 +117,12 @@ public class RenameSpringBootPropertyKey extends Recipe {
                 return null;
             }
 
-            return switch (tree) {
+            Tree resolved = new PropertyKeyCollisions(oldPropertyKey, newPropertyKey, !Boolean.FALSE.equals(relaxedBinding))
+                    .resolve(tree, ctx);
+            return switch (resolved) {
                 case Yaml.Documents yamlTree -> getYamlVisitor().visit(yamlTree, ctx);
                 case Properties.File propertiesTree -> getPropertiesVisitor().visit(propertiesTree, ctx);
-                default -> tree;
+                default -> resolved;
             };
         }
 

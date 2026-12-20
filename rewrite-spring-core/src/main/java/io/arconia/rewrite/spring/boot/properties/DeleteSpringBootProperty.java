@@ -2,6 +2,8 @@ package io.arconia.rewrite.spring.boot.properties;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 
@@ -12,7 +14,10 @@ import org.openrewrite.Preconditions;
 import org.openrewrite.Recipe;
 import org.openrewrite.Tree;
 import org.openrewrite.TreeVisitor;
+import org.openrewrite.internal.ListUtils;
+import org.openrewrite.properties.search.FindProperties;
 import org.openrewrite.properties.tree.Properties;
+import org.openrewrite.yaml.search.FindProperty;
 import org.openrewrite.yaml.tree.Yaml;
 
 /**
@@ -48,8 +53,21 @@ public class DeleteSpringBootProperty extends Recipe {
     @Nullable
     private final List<String> pathExpressions;
 
-    @JsonCreator
+    @Option(displayName = "Property value",
+            description = "Only delete the property when it has this value. By default, the property is deleted whatever its value.",
+            required = false,
+            example = "true")
+    @Nullable
+    private final String propertyValue;
+
     public DeleteSpringBootProperty(String propertyKey, @Nullable Boolean relaxedBinding, @Nullable List<String> pathExpressions) {
+        this(propertyKey, relaxedBinding, pathExpressions, null);
+    }
+
+    @JsonCreator
+    public DeleteSpringBootProperty(String propertyKey, @Nullable Boolean relaxedBinding, @Nullable List<String> pathExpressions,
+            @Nullable String propertyValue) {
+        this.propertyValue = propertyValue;
         this.propertyKey = propertyKey;
         this.relaxedBinding = relaxedBinding;
         this.pathExpressions = pathExpressions;
@@ -62,23 +80,29 @@ public class DeleteSpringBootProperty extends Recipe {
 
     @Override
     public String getDescription() {
-        return "Delete a property in Spring Boot configuration files.";
+        return "Delete a property in Spring Boot configuration files. Optionally, only when it has a given value.";
     }
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {
         return Preconditions.check(
                 new FindSpringBootConfigFiles(pathExpressions).getVisitor(),
-                new DeleteSpringBootPropertyKeyVisitor(propertyKey, relaxedBinding));
+                new DeleteSpringBootPropertyKeyVisitor(propertyKey, relaxedBinding, propertyValue));
     }
 
     private static class DeleteSpringBootPropertyKeyVisitor extends TreeVisitor<Tree, ExecutionContext> {
 
+        // A temporary key that is never written to a file.
+        private static final String DELETED_KEY = "__deleted_property__";
+
         private final String propertyKey;
         @Nullable
         private final Boolean relaxedBinding;
+        @Nullable
+        private final String propertyValue;
 
-        public DeleteSpringBootPropertyKeyVisitor(String propertyKey, @Nullable Boolean relaxedBinding) {
+        public DeleteSpringBootPropertyKeyVisitor(String propertyKey, @Nullable Boolean relaxedBinding, @Nullable String propertyValue) {
+            this.propertyValue = propertyValue;
             this.propertyKey = propertyKey;
             this.relaxedBinding = relaxedBinding;
         }
@@ -90,10 +114,34 @@ public class DeleteSpringBootProperty extends Recipe {
             }
 
             return switch (tree) {
+                case Yaml.Documents yamlTree when propertyValue != null -> yamlTree.withDocuments(
+                        ListUtils.map(yamlTree.getDocuments(), document -> hasValue(document, propertyValue)
+                                ? (Yaml.Document) getYamlVisitor().visitNonNull(document, ctx)
+                                : document));
                 case Yaml.Documents yamlTree -> getYamlVisitor().visit(yamlTree, ctx);
-                case Properties.File propertiesTree -> getPropertiesVisitor().visit(propertiesTree, ctx);
+                case Properties.File propertiesTree when propertyValue != null -> deleteIfValue(propertiesTree, propertyValue, ctx);
+                case Properties.File propertiesTree -> getPropertiesVisitor(propertyKey).visit(propertiesTree, ctx);
                 default -> tree;
             };
+        }
+
+        private boolean hasValue(Yaml.Document document, String value) {
+            return FindProperty.find(document, propertyKey, relaxedBinding).stream()
+                    .anyMatch(block -> block instanceof Yaml.Scalar scalar && value.equals(scalar.getValue()));
+        }
+
+        // The entries to delete are first given a key of their own, so that the same property can be kept
+        // in the other documents of the file, where it has a different value.
+        private Tree deleteIfValue(Properties.File file, String value, ExecutionContext ctx) {
+            Set<Properties.Entry> matches = FindProperties.find(file, propertyKey, relaxedBinding).stream()
+                    .filter(entry -> value.equals(entry.getValue().getText()))
+                    .collect(Collectors.toSet());
+            if (matches.isEmpty()) {
+                return file;
+            }
+            Properties.File marked = file.withContent(ListUtils.map(file.getContent(), content ->
+                    content instanceof Properties.Entry entry && matches.contains(entry) ? entry.withKey(DELETED_KEY) : content));
+            return getPropertiesVisitor(DELETED_KEY).visitNonNull(marked, ctx);
         }
 
         private TreeVisitor<?, ExecutionContext> getYamlVisitor() {
@@ -102,7 +150,7 @@ public class DeleteSpringBootProperty extends Recipe {
             return yamlRecipe.getVisitor();
         }
 
-        private TreeVisitor<?, ExecutionContext> getPropertiesVisitor() {
+        private TreeVisitor<?, ExecutionContext> getPropertiesVisitor(String propertyKey) {
             Recipe propertiesRecipe = new org.openrewrite.properties.DeleteProperty(
                     propertyKey, !Boolean.FALSE.equals(relaxedBinding));
             return propertiesRecipe.getVisitor();
@@ -115,12 +163,12 @@ public class DeleteSpringBootProperty extends Recipe {
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         DeleteSpringBootProperty that = (DeleteSpringBootProperty) o;
-        return Objects.equals(propertyKey, that.propertyKey) && Objects.equals(relaxedBinding, that.relaxedBinding) && Objects.equals(pathExpressions, that.pathExpressions);
+        return Objects.equals(propertyKey, that.propertyKey) && Objects.equals(relaxedBinding, that.relaxedBinding) && Objects.equals(pathExpressions, that.pathExpressions) && Objects.equals(propertyValue, that.propertyValue);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), propertyKey, relaxedBinding, pathExpressions);
+        return Objects.hash(super.hashCode(), propertyKey, relaxedBinding, pathExpressions, propertyValue);
     }
 
     @Override
@@ -129,6 +177,7 @@ public class DeleteSpringBootProperty extends Recipe {
                 "propertyKey='" + propertyKey + '\'' +
                 ", relaxedBinding=" + relaxedBinding +
                 ", pathExpressions=" + pathExpressions +
+                ", propertyValue='" + propertyValue + '\'' +
                 '}';
     }
 

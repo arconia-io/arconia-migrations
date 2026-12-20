@@ -11,7 +11,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.openrewrite.gradle.Assertions.buildGradle;
 import static org.openrewrite.gradle.toolingapi.Assertions.withToolingApi;
 import static org.openrewrite.java.Assertions.java;
+import static org.openrewrite.maven.Assertions.pomXml;
+import static org.openrewrite.properties.Assertions.properties;
 import static org.openrewrite.test.SourceSpecs.text;
+import static org.openrewrite.yaml.Assertions.yaml;
 
 class UpgradeSpringBoot_4_0_Tests implements RewriteTest {
 
@@ -199,6 +202,175 @@ class UpgradeSpringBoot_4_0_Tests implements RewriteTest {
                         }
                         """
                 )
+        );
+    }
+
+    @Test
+    void aspectjStarterManagedByGradlePlugin() {
+        rewriteRun(
+                spec -> spec.beforeRecipe(withToolingApi()),
+                //language=groovy
+                buildGradle(
+                        """
+                        plugins {
+                            id 'java-library'
+                            id 'org.springframework.boot' version '3.5.16'
+                            id 'io.spring.dependency-management' version '1.1.7'
+                        }
+
+                        repositories {
+                            mavenCentral()
+                        }
+
+                        dependencies {
+                            implementation "org.springframework.boot:spring-boot-starter-aop"
+                        }
+                        """,
+                        spec -> spec.after(actual -> {
+                            assertThat(actual)
+                                    .as("starter renamed without a version")
+                                    .contains("\"org.springframework.boot:spring-boot-starter-aspectj\"");
+                            return actual;
+                        })
+                )
+        );
+    }
+
+    @Test
+    void aspectjStarterManagedByMavenParent() {
+        rewriteRun(
+                //language=xml
+                pomXml(
+                        """
+                        <project>
+                            <modelVersion>4.0.0</modelVersion>
+                            <parent>
+                                <groupId>org.springframework.boot</groupId>
+                                <artifactId>spring-boot-starter-parent</artifactId>
+                                <version>3.5.16</version>
+                                <relativePath/>
+                            </parent>
+                            <groupId>com.example</groupId>
+                            <artifactId>demo</artifactId>
+                            <version>1.0.0</version>
+                            <dependencies>
+                                <dependency>
+                                    <groupId>org.springframework.boot</groupId>
+                                    <artifactId>spring-boot-starter-aop</artifactId>
+                                </dependency>
+                            </dependencies>
+                        </project>
+                        """,
+                        spec -> spec.after(actual -> {
+                            assertThat(actual)
+                                    .as("spring-boot-starter-aspectj stays managed by the BOM")
+                                    .containsPattern("<artifactId>spring-boot-starter-aspectj</artifactId>\\s*</dependency>");
+                            assertThat(actual)
+                                    .as("no resolution warnings")
+                                    .doesNotContain("~~>");
+                            return actual;
+                        })
+                )
+        );
+    }
+
+    @Test
+    void librariesWithExplicitVersions() {
+        rewriteRun(
+                spec -> spec.beforeRecipe(withToolingApi()),
+                //language=groovy
+                buildGradle(
+                        """
+                        plugins {
+                            id 'java-library'
+                        }
+
+                        repositories {
+                            mavenCentral()
+                        }
+
+                        dependencies {
+                            implementation "org.flywaydb:flyway-core:11.20.0"
+                            implementation "org.liquibase:liquibase-core:4.30.0"
+                        }
+                        """,
+                        spec -> spec.after(actual -> {
+                            assertThat(actual)
+                                    .as("starter-flyway uses a Spring Boot version")
+                                    .containsPattern("org\\.springframework\\.boot:spring-boot-starter-flyway:4\\.0\\.\\d+");
+                            assertThat(actual)
+                                    .as("starter-liquibase uses a Spring Boot version")
+                                    .containsPattern("org\\.springframework\\.boot:spring-boot-starter-liquibase:4\\.0\\.\\d+");
+                            return actual;
+                        })
+                )
+        );
+    }
+
+    @Test
+    void jobrunrWithMaven() {
+        rewriteRun(
+                //language=xml
+                pomXml(
+                        """
+                        <project>
+                            <modelVersion>4.0.0</modelVersion>
+                            <groupId>com.example</groupId>
+                            <artifactId>demo</artifactId>
+                            <version>1.0.0</version>
+                            <dependencies>
+                                <dependency>
+                                    <groupId>org.jobrunr</groupId>
+                                    <artifactId>jobrunr-spring-boot-3-starter</artifactId>
+                                    <version>7.5.3</version>
+                                </dependency>
+                            </dependencies>
+                        </project>
+                        """,
+                        spec -> spec.after(actual -> {
+                            assertThat(actual)
+                                    .as("jobrunr starter migrated to Spring Boot 4 and upgraded to 8.x")
+                                    .containsPattern("<artifactId>jobrunr-spring-boot-4-starter</artifactId>\\s*<version>8\\.\\d+\\.\\d+</version>");
+                            return actual;
+                        })
+                )
+        );
+    }
+
+    @Test
+    void jobrunrProperties() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        org.jobrunr.background-job-server.enabled=true
+                        org.jobrunr.dashboard.port=8000
+                        logging.level.org.jobrunr=DEBUG
+                        """,
+                        """
+                        jobrunr.background-job-server.enabled=true
+                        jobrunr.dashboard.port=8000
+                        logging.level.org.jobrunr=DEBUG
+                        """,
+                        s -> s.path("src/main/resources/application.properties")),
+                //language=yaml
+                yaml(
+                        """
+                        org:
+                          jobrunr:
+                            background-job-server:
+                              enabled: true
+                            dashboard:
+                              port: 8000
+                        """,
+                        """
+                        jobrunr:
+                          background-job-server:
+                            enabled: true
+                          dashboard:
+                            port: 8000
+                        """,
+                        s -> s.path("src/main/resources/application.yml"))
         );
     }
 

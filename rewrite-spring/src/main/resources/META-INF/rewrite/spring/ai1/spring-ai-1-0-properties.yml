@@ -73,78 +73,212 @@ recipeList:
       oldPropertyKey: "spring.ai.vectorstore.observations.include-query-response"
       newPropertyKey: "spring.ai.vectorstore.observations.log-query-response"
 
+  # The `enabled` properties were replaced by `spring.ai.model.*`, which select the provider for each type of model.
+  # `true` was the default, so it can be removed. Any other value needs a decision about which provider to use.
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.anthropic.chat.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.anthropic.chat.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.chat' to the provider to use, or to 'none' to disable it."
 
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.azure.openai.audio.transcription.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.azure.openai.audio.transcription.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.audio.transcription' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.azure.openai.chat.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.azure.openai.chat.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.chat' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.azure.openai.embedding.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.azure.openai.embedding.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.embedding' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.azure.openai.image.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.azure.openai.image.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.image' to the provider to use, or to 'none' to disable it."
 
-  - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
+  # The Bedrock embedding models were disabled by default and are now enabled, so any value needs a decision.
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
       propertyKey: "spring.ai.bedrock.cohere.embedding.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.embedding' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.bedrock.converse.chat.enabled"
-  - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.bedrock.converse.chat.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.chat' to the provider to use, or to 'none' to disable it."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
       propertyKey: "spring.ai.bedrock.titan.embedding.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.embedding' to the provider to use, or to 'none' to disable it."
 
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.huggingface.chat.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.huggingface.chat.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.chat' to the provider to use, or to 'none' to disable it."
 
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.minimax.chat.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.minimax.chat.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.chat' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.minimax.embedding.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.minimax.embedding.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.embedding' to the provider to use, or to 'none' to disable it."
 
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.mistralai.chat.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.mistralai.chat.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.chat' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.mistralai.embedding.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.mistralai.embedding.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.embedding' to the provider to use, or to 'none' to disable it."
 
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.oci.genai.cohere.chat.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.oci.genai.cohere.chat.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.chat' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.oci.genai.embedding.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.oci.genai.embedding.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.embedding' to the provider to use, or to 'none' to disable it."
 
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.ollama.chat.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.ollama.chat.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.chat' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.ollama.embedding.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.ollama.embedding.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.embedding' to the provider to use, or to 'none' to disable it."
 
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.openai.audio.speech.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.openai.audio.speech.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.audio.speech' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.openai.audio.transcription.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.openai.audio.transcription.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.audio.transcription' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.openai.chat.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.openai.chat.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.chat' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.openai.embedding.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.openai.embedding.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.embedding' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.openai.image.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.openai.image.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.image' to the provider to use, or to 'none' to disable it."
 
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.postgresml.embedding.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.postgresml.embedding.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.embedding' to the provider to use, or to 'none' to disable it."
 
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.stabilityai.image.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.stabilityai.image.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.image' to the provider to use, or to 'none' to disable it."
+
+  - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
+      propertyKey: "spring.ai.embedding.transformer.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.embedding.transformer.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.embedding' to the provider to use, or to 'none' to disable it."
 
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.vertex.ai.embedding.multimodal.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.vertex.ai.embedding.multimodal.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.embedding.multimodal' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.vertex.ai.embedding.text.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.vertex.ai.embedding.text.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.embedding.text' to the provider to use, or to 'none' to disable it."
+  - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
+      propertyKey: "spring.ai.vertex.ai.gemini.chat.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.vertex.ai.gemini.chat.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.chat' to the provider to use, or to 'none' to disable it."
 
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
-      propertyKey: "spring.ai.watson.ai.chat.enabled"
+      propertyKey: "spring.ai.watsonx.ai.chat.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.watsonx.ai.chat.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.chat' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
-      propertyKey: "spring.ai.watson.ai.embedding.enabled"
+      propertyKey: "spring.ai.watsonx.ai.embedding.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.watsonx.ai.embedding.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.embedding' to the provider to use, or to 'none' to disable it."
 
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.zhipuai.chat.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.zhipuai.chat.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.chat' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.zhipuai.embedding.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.zhipuai.embedding.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.embedding' to the provider to use, or to 'none' to disable it."
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.zhipuai.image.enabled"
+      propertyValue: "true"
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "spring.ai.zhipuai.image.enabled"
+      comment: "Property removed in Spring AI 1.0. Set 'spring.ai.model.image' to the provider to use, or to 'none' to disable it."

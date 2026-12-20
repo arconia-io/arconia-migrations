@@ -50,10 +50,10 @@ recipeList:
       newMethodName: withClassPathLocations
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
       existingFullyQualifiedConstantName: org.springframework.aot.hint.MemberCategory.DECLARED_FIELDS
-      fullyQualifiedConstantName: org.springframework.aot.hint.MemberCategory.INVOKE_DECLARED_FIELDS
+      fullyQualifiedConstantName: org.springframework.aot.hint.MemberCategory.ACCESS_DECLARED_FIELDS
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
       existingFullyQualifiedConstantName: org.springframework.aot.hint.MemberCategory.PUBLIC_FIELDS
-      fullyQualifiedConstantName: org.springframework.aot.hint.MemberCategory.INVOKE_PUBLIC_FIELDS
+      fullyQualifiedConstantName: org.springframework.aot.hint.MemberCategory.ACCESS_PUBLIC_FIELDS
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

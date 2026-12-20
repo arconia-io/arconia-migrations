@@ -97,4 +97,32 @@ class UpgradeSpringBootModulesAmqp_4_0_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void retryTemplateCustomizerIsLeftToTheDeveloper() {
+        rewriteRun(
+                //language=java
+                java(
+                        """
+                        import org.springframework.boot.autoconfigure.amqp.RabbitProperties;
+                        import org.springframework.boot.autoconfigure.amqp.RabbitRetryTemplateCustomizer;
+
+                        class Demo {
+                            RabbitProperties properties = null;
+                            RabbitRetryTemplateCustomizer customizer = null;
+                        }
+                        """,
+                        """
+                        import org.springframework.boot.amqp.autoconfigure.RabbitProperties;
+                        /* Removed in Spring Boot 4.0. Use RabbitTemplateRetrySettingsCustomizer for RabbitTemplate, or RabbitListenerRetrySettingsCustomizer for message listeners. */
+                        import org.springframework.boot.autoconfigure.amqp.RabbitRetryTemplateCustomizer;
+
+                        class Demo {
+                            RabbitProperties properties = null;
+                            RabbitRetryTemplateCustomizer customizer = null;
+                        }
+                        """
+                )
+        );
+    }
+
 }

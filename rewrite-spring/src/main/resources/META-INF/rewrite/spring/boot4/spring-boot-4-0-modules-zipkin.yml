@@ -26,6 +26,7 @@ recipeList:
       oldArtifactId: zipkin-reporter-brave
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-zipkin
+      newVersion: 4.0.x
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

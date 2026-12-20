@@ -3,7 +3,7 @@
 
 // AUTO-GENERATED from the OpenRewrite recipe model. Do not edit by hand.
 
-The `rewrite-spring-core` module publishes 7 recipes across 1 category.
+The `rewrite-spring-core` module publishes 8 recipes across 1 category.
 
 [#family-spring-boot-properties]
 == spring › boot › properties
@@ -201,7 +201,7 @@ arconia:
 === Delete a Spring Boot configuration property
 `io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`
 
-Delete a property in Spring Boot configuration files.
+Delete a property in Spring Boot configuration files. Optionally, only when it has a given value.
 
 .Options
 [cols="2,1,1,4",options="header"]
@@ -224,6 +224,11 @@ _Example:_ `arconia.modes.name`
 Defaults to standard `application.yml`, `application.yaml`, and `application.properties` files (including profile-specific variants).
 Multiple patterns are OR-ed together.
 
+| `propertyValue`
+| String
+| no
+| Only delete the property when it has this value. By default, the property is deleted whatever its value. +
+_Example:_ `true`
 |===
 
 *Example*
@@ -277,11 +282,63 @@ spring.application.name=myapp
 ~~>spring.application.name=myapp
 ----
 
+[#io_arconia_rewrite_spring_boot_properties_MigrateSpringBootMaxAttemptsProperty]
+=== Migrate a property from maximum attempts to maximum retries
+`io.arconia.rewrite.spring.boot.properties.MigrateSpringBootMaxAttemptsProperty`
+
+Rename a property for the maximum number of attempts to one for the maximum number of retries, and reduce its value by one because the first call is not a retry. Values that are not numbers are marked with a comment.
+
+.Options
+[cols="2,1,1,4",options="header"]
+|===
+| Name | Type | Required | Description
+
+| `oldPropertyKey`
+| String
+| yes
+| The key of the property for the maximum number of attempts. +
+_Example:_ `spring.rabbitmq.template.retry.max-attempts`
+| `newPropertyKey`
+| String
+| yes
+| The key of the property for the maximum number of retries. +
+_Example:_ `spring.rabbitmq.template.retry.max-retries`
+| `relaxedBinding`
+| Boolean
+| no
+| Whether to match the old property key using Spring Boot relaxed binding rules. Defaults to `true`.
+| `pathExpressions`
+| List
+| no
+| Glob expressions to match Spring Boot configuration files to modify.
+Defaults to standard `application.yml`, `application.yaml`, and `application.properties` files (including profile-specific variants).
+Multiple patterns are OR-ed together.
+
+|===
+
+*Example*
+
+.Before
+[source,yaml]
+----
+demo:
+  retry:
+    max-attempts: 5
+----
+
+.After
+[source,yaml]
+----
+demo:
+  retry:
+    max-retries: 4
+----
+
 [#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey]
 === Rename Spring Boot configuration property key
 `io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`
 
-Rename the key of a property in Spring Boot configuration files.
+Rename the key of a property in Spring Boot configuration files. If the new key is already in use, its value is kept and a different value of the old property is reported in a comment.
 
 .Options
 [cols="2,1,1,4",options="header"]

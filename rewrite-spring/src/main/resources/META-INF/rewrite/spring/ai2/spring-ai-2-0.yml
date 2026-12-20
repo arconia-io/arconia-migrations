@@ -13,12 +13,55 @@ recipeList:
   # Configuration Properties
   - io.arconia.rewrite.spring.ai2.UpgradeSpringAiProperties_2_0
 
+  # Dependency Changes
+  # Renamed before the upgrade, because the new BOM no longer manages the old artifacts.
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.springframework.ai
+      oldArtifactId: spring-ai-autoconfigure-model-chat-memory-redis
+      newGroupId: org.springframework.ai
+      newArtifactId: spring-ai-autoconfigure-model-chat-memory-repository-redis
+      newVersion: 2.0.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.springframework.ai
+      oldArtifactId: spring-ai-advisors-vector-store
+      newGroupId: org.springframework.ai
+      newArtifactId: spring-ai-vector-store-advisor
+      newVersion: 2.0.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.modelcontextprotocol.sdk
+      oldArtifactId: mcp-spring-webflux
+      newGroupId: org.springframework.ai
+      newArtifactId: mcp-spring-webflux
+      newVersion: 2.0.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.modelcontextprotocol.sdk
+      oldArtifactId: mcp-spring-webmvc
+      newGroupId: org.springframework.ai
+      newArtifactId: mcp-spring-webmvc
+      newVersion: 2.0.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.springframework.ai
+      oldArtifactId: spring-ai-openai-sdk
+      newGroupId: org.springframework.ai
+      newArtifactId: spring-ai-openai
+      newVersion: 2.0.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.springframework.ai
+      oldArtifactId: spring-ai-starter-model-openai-sdk
+      newGroupId: org.springframework.ai
+      newArtifactId: spring-ai-starter-model-openai
+      newVersion: 2.0.x
+
   # Dependency Versions
   - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
       groupId: org.springframework.ai
       artifactId: "*"
       newVersion: 2.0.x
       overrideManagedVersion: false
+  # Maven needs an explicit version for a renamed dependency until the new BOM manages it.
+  - org.openrewrite.maven.RemoveRedundantDependencyVersions:
+      groupPattern: org.springframework.ai
+      onlyIfManagedVersionIs: EQ
 
   ####### Common #######
 
@@ -26,18 +69,6 @@ recipeList:
 
   # Constructor Changes
   - io.arconia.rewrite.spring.ai2.UseTokenTextSplitterBuilder
-
-  # Dependency Changes
-  - org.openrewrite.java.dependencies.ChangeDependency:
-      oldGroupId: org.springframework.ai
-      oldArtifactId: spring-ai-autoconfigure-model-chat-memory-redis
-      newGroupId: org.springframework.ai
-      newArtifactId: spring-ai-autoconfigure-model-chat-memory-repository-redis
-  - org.openrewrite.java.dependencies.ChangeDependency:
-      oldGroupId: org.springframework.ai
-      oldArtifactId: spring-ai-advisors-vector-store
-      newGroupId: org.springframework.ai
-      newArtifactId: spring-ai-vector-store-advisor
 
   # Type Changes
   - org.openrewrite.java.ChangeType:
@@ -111,17 +142,6 @@ recipeList:
   - org.openrewrite.java.dependencies.RemoveDependency:
       groupId: org.springaicommunity
       artifactId: mcp-annotations
-
-  - org.openrewrite.java.dependencies.ChangeDependency:
-      oldGroupId: io.modelcontextprotocol.sdk
-      oldArtifactId: mcp-spring-webflux
-      newGroupId: org.springframework.ai
-      newArtifactId: mcp-spring-webflux
-  - org.openrewrite.java.dependencies.ChangeDependency:
-      oldGroupId: io.modelcontextprotocol.sdk
-      oldArtifactId: mcp-spring-webmvc
-      newGroupId: org.springframework.ai
-      newArtifactId: mcp-spring-webmvc
 
   ## Package Changes
   - org.openrewrite.java.ChangePackage:
@@ -227,16 +247,6 @@ recipeList:
   ####### OpenAI #######
 
   # Dependency Changes
-  - org.openrewrite.java.dependencies.ChangeDependency:
-      oldGroupId: org.springframework.ai
-      oldArtifactId: spring-ai-openai-sdk
-      newGroupId: org.springframework.ai
-      newArtifactId: spring-ai-openai
-  - org.openrewrite.java.dependencies.ChangeDependency:
-      oldGroupId: org.springframework.ai
-      oldArtifactId: spring-ai-starter-model-openai-sdk
-      newGroupId: org.springframework.ai
-      newArtifactId: spring-ai-starter-model-openai
   - org.openrewrite.java.dependencies.RemoveDependency:
       groupId: org.springframework.ai
       artifactId: spring-ai-starter-model-azure-openai

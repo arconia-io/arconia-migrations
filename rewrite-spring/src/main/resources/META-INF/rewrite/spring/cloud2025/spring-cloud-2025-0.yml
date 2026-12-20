@@ -31,28 +31,34 @@ recipeList:
       oldArtifactId: spring-cloud-gateway-server
       newGroupId: org.springframework.cloud
       newArtifactId: spring-cloud-gateway-server-webflux
+      newVersion: 4.3.x
   - org.openrewrite.java.dependencies.ChangeDependency:
       oldGroupId: org.springframework.cloud
       oldArtifactId: spring-cloud-gateway-server-mvc
       newGroupId: org.springframework.cloud
       newArtifactId: spring-cloud-gateway-server-webmvc
+      newVersion: 4.3.x
   - org.openrewrite.java.dependencies.ChangeDependency:
       oldGroupId: org.springframework.cloud
-      oldArtifactId: spring-cloud-starter-gateway-server
+      oldArtifactId: spring-cloud-starter-gateway
       newGroupId: org.springframework.cloud
       newArtifactId: spring-cloud-starter-gateway-server-webflux
+      newVersion: 4.3.x
   - org.openrewrite.java.dependencies.ChangeDependency:
       oldGroupId: org.springframework.cloud
-      oldArtifactId: spring-cloud-starter-gateway-server-mvc
+      oldArtifactId: spring-cloud-starter-gateway-mvc
       newGroupId: org.springframework.cloud
       newArtifactId: spring-cloud-starter-gateway-server-webmvc
+      newVersion: 4.3.x
   - org.openrewrite.java.dependencies.ChangeDependency:
       oldGroupId: org.springframework.cloud
       oldArtifactId: spring-cloud-gateway-mvc
       newGroupId: org.springframework.cloud
       newArtifactId: spring-cloud-gateway-proxyexchange-webmvc
+      newVersion: 4.3.x
   - org.openrewrite.java.dependencies.ChangeDependency:
       oldGroupId: org.springframework.cloud
       oldArtifactId: spring-cloud-gateway-webflux
       newGroupId: org.springframework.cloud
       newArtifactId: spring-cloud-gateway-proxyexchange-webflux
+      newVersion: 4.3.x

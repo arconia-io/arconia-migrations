@@ -9,9 +9,49 @@ recipeList:
   - io.arconia.rewrite.spring.boot4.MigrateAmqpTest
   - io.arconia.rewrite.spring.boot4.AddAmqpStarterTest
 
-  - org.openrewrite.java.ChangePackage:
-      oldPackageName: org.springframework.boot.autoconfigure.amqp
-      newPackageName: org.springframework.boot.amqp.autoconfigure
+  # `RabbitRetryTemplateCustomizer` was removed, so the other types are moved one by one.
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.amqp.AbstractConnectionFactoryConfigurer
+      newFullyQualifiedTypeName: org.springframework.boot.amqp.autoconfigure.AbstractConnectionFactoryConfigurer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.amqp.AbstractRabbitListenerContainerFactoryConfigurer
+      newFullyQualifiedTypeName: org.springframework.boot.amqp.autoconfigure.AbstractRabbitListenerContainerFactoryConfigurer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.amqp.CachingConnectionFactoryConfigurer
+      newFullyQualifiedTypeName: org.springframework.boot.amqp.autoconfigure.CachingConnectionFactoryConfigurer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.amqp.ConnectionFactoryCustomizer
+      newFullyQualifiedTypeName: org.springframework.boot.amqp.autoconfigure.ConnectionFactoryCustomizer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.amqp.DirectRabbitListenerContainerFactoryConfigurer
+      newFullyQualifiedTypeName: org.springframework.boot.amqp.autoconfigure.DirectRabbitListenerContainerFactoryConfigurer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.amqp.EnvironmentBuilderCustomizer
+      newFullyQualifiedTypeName: org.springframework.boot.amqp.autoconfigure.EnvironmentBuilderCustomizer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.amqp.autoconfigure.RabbitAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.amqp.RabbitConnectionDetails
+      newFullyQualifiedTypeName: org.springframework.boot.amqp.autoconfigure.RabbitConnectionDetails
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.amqp.RabbitConnectionFactoryBeanConfigurer
+      newFullyQualifiedTypeName: org.springframework.boot.amqp.autoconfigure.RabbitConnectionFactoryBeanConfigurer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.amqp.RabbitProperties
+      newFullyQualifiedTypeName: org.springframework.boot.amqp.autoconfigure.RabbitProperties
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.amqp.RabbitStreamTemplateConfigurer
+      newFullyQualifiedTypeName: org.springframework.boot.amqp.autoconfigure.RabbitStreamTemplateConfigurer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.amqp.RabbitTemplateConfigurer
+      newFullyQualifiedTypeName: org.springframework.boot.amqp.autoconfigure.RabbitTemplateConfigurer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.amqp.RabbitTemplateCustomizer
+      newFullyQualifiedTypeName: org.springframework.boot.amqp.autoconfigure.RabbitTemplateCustomizer
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.amqp.SimpleRabbitListenerContainerFactoryConfigurer
+      newFullyQualifiedTypeName: org.springframework.boot.amqp.autoconfigure.SimpleRabbitListenerContainerFactoryConfigurer
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.actuate.autoconfigure.amqp.RabbitHealthContributorAutoConfiguration
       newFullyQualifiedTypeName: org.springframework.boot.amqp.autoconfigure.health.RabbitHealthContributorAutoConfiguration
@@ -24,6 +64,10 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.actuate.metrics.amqp.RabbitMetrics
       newFullyQualifiedTypeName: org.springframework.boot.amqp.metrics.RabbitMetrics
+  # Split into two interfaces with a different contract, so the choice is left to the developer.
+  - org.openrewrite.java.AddCommentToImport:
+      comment: "Removed in Spring Boot 4.0. Use RabbitTemplateRetrySettingsCustomizer for RabbitTemplate, or RabbitListenerRetrySettingsCustomizer for message listeners."
+      typePattern: org.springframework.boot.autoconfigure.amqp.RabbitRetryTemplateCustomizer
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
@@ -38,6 +82,7 @@ recipeList:
       oldArtifactId: spring-rabbit-test
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-amqp-test
+      newVersion: 4.0.x
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

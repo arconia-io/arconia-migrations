@@ -93,6 +93,7 @@ recipeList:
       oldArtifactId: spring-security-test
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-security-test
+      newVersion: 4.0.x
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

@@ -26,6 +26,7 @@ recipeList:
       oldArtifactId: gson
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-gson
+      newVersion: 4.0.x
   - org.openrewrite.java.dependencies.AddDependency:
       groupId: org.springframework.boot
       artifactId: spring-boot-starter-gson

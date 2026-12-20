@@ -26,6 +26,7 @@ recipeList:
       oldArtifactId: spring-security-saml2-service-provider
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-security-saml2
+      newVersion: 4.0.x
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

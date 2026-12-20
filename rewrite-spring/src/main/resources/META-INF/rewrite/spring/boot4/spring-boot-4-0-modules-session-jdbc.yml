@@ -29,6 +29,7 @@ recipeList:
       oldArtifactId: spring-session-jdbc
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-session-jdbc
+      newVersion: 4.0.x
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

@@ -27,9 +27,7 @@ recipeList:
       oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.web.reactive.function.client.WebClientSsl
       newFullyQualifiedTypeName: org.springframework.boot.webclient.autoconfigure.WebClientSsl
 
-  - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.web.client.AutoConfigureWebClient
-      newFullyQualifiedTypeName: org.springframework.boot.webclient.observation.AutoConfigureWebClient
+  - io.arconia.rewrite.spring.boot4.MigrateAutoConfigureWebClient
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
@@ -62,3 +60,56 @@ recipeList:
       acceptTransitive: true
       configuration: testImplementation
       scope: test
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.spring.boot4.MigrateAutoConfigureWebClient
+displayName: Migrate `@AutoConfigureWebClient` to Spring Boot 4.0
+description: Migrate `@AutoConfigureWebClient`, which used to configure `RestTemplateBuilder`, `RestClient.Builder` and `WebClient.Builder` together, to the annotation for the HTTP client in use.
+preconditions:
+  - org.openrewrite.Singleton
+recipeList:
+  # The HTTP client used in the test decides, then the one used in the module.
+  - io.arconia.rewrite.spring.boot4.UseAutoConfigureRestClientInRestClientTests
+  - io.arconia.rewrite.spring.boot4.UseAutoConfigureWebClientInWebClientModules
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.web.client.AutoConfigureWebClient
+      newFullyQualifiedTypeName: org.springframework.boot.restclient.test.autoconfigure.AutoConfigureRestClient
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.spring.boot4.UseAutoConfigureRestClientInRestClientTests
+displayName: Use `@AutoConfigureRestClient` in tests based on `RestClient` or `RestTemplate`
+description: Replace `@AutoConfigureWebClient` with `@AutoConfigureRestClient` in tests using `RestClient` or `RestTemplate`.
+preconditions:
+  - io.arconia.rewrite.spring.boot4.FindRestClientUsage
+  - org.openrewrite.Singleton
+recipeList:
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.web.client.AutoConfigureWebClient
+      newFullyQualifiedTypeName: org.springframework.boot.restclient.test.autoconfigure.AutoConfigureRestClient
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.spring.boot4.FindRestClientUsage
+displayName: Find `RestClient` and `RestTemplate` usage
+description: Find the files using `RestClient`, `RestTemplate`, or the Spring Boot support for them. A file matches when it uses any of the types.
+recipeList:
+  - org.openrewrite.java.search.HasType:
+      fullyQualifiedTypeName: org.springframework..RestClient*
+  - org.openrewrite.java.search.HasType:
+      fullyQualifiedTypeName: org.springframework..RestTemplate*
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.spring.boot4.UseAutoConfigureWebClientInWebClientModules
+displayName: Use the WebClient variant of `@AutoConfigureWebClient` in modules based on `WebClient`
+description: Move `@AutoConfigureWebClient` to the WebClient test module in modules using `WebClient`.
+preconditions:
+  - org.openrewrite.java.search.ModuleUsesType:
+      fullyQualifiedTypeName: org.springframework.web.reactive.function.client.WebClient
+  - org.openrewrite.Singleton
+recipeList:
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.web.client.AutoConfigureWebClient
+      newFullyQualifiedTypeName: org.springframework.boot.webclient.test.autoconfigure.AutoConfigureWebClient

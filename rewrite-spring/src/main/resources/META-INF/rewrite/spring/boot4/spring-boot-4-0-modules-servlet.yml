@@ -11,8 +11,8 @@ recipeList:
       newFullyQualifiedTypeName: org.springframework.boot.servlet.MultipartConfigFactory
 
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.servlet.actuate.web.exchanges.HttpExchangesFilter
-      newFullyQualifiedTypeName: org.springframework.boot.actuate.web.exchanges.servlet.HttpExchangesFilter
+      oldFullyQualifiedTypeName: org.springframework.boot.actuate.web.exchanges.servlet.HttpExchangesFilter
+      newFullyQualifiedTypeName: org.springframework.boot.servlet.actuate.web.exchanges.HttpExchangesFilter
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.actuate.web.mappings.servlet.FilterRegistrationMappingDescription
       newFullyQualifiedTypeName: org.springframework.boot.servlet.actuate.web.mappings.FilterRegistrationMappingDescription

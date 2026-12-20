@@ -50,6 +50,7 @@ recipeList:
       oldArtifactId: spring-batch-test
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-batch-test
+      newVersion: 4.0.x
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

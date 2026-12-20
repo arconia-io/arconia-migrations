@@ -23,6 +23,7 @@ recipeList:
       oldArtifactId: webjars-locator-core
       newGroupId: org.webjars
       newArtifactId: webjars-locator-lite
+      newVersion: 1.x
 
   - io.arconia.rewrite.spring.framework6.MigrateSpringBeans_6_2
   - io.arconia.rewrite.spring.framework6.MigrateSpringContext_6_2

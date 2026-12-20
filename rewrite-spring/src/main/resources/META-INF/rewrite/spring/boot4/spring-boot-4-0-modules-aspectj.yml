@@ -22,6 +22,7 @@ recipeList:
       oldArtifactId: spring-boot-starter-aop
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-aspectj
+      newVersion: 4.0.x
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

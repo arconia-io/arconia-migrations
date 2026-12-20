@@ -135,9 +135,9 @@ tags:
   - spring
   - cloud
 preconditions:
-  - org.openrewrite.maven.search.FindDependency:
-      groupId: org.springframework.cloud
-      artifactId: spring-cloud-gateway-mvc
+  - org.openrewrite.java.dependencies.search.ModuleHasDependency:
+      groupIdPattern: org.springframework.cloud
+      artifactIdPattern: spring-cloud-gateway-mvc
   - org.openrewrite.Singleton
 recipeList:
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
@@ -146,6 +146,7 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: "spring.cloud.gateway.proxy.headers"
       newPropertyKey: "spring.cloud.gateway.proxy-exchange.webmvc.headers"
+      includeSubProperties: true
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: "spring.cloud.gateway.proxy.sensitive"
       newPropertyKey: "spring.cloud.gateway.proxy-exchange.webmvc.sensitive"
@@ -162,9 +163,9 @@ tags:
   - spring
   - cloud
 preconditions:
-  - org.openrewrite.java.dependencies.FindDependency:
-      groupId: org.springframework.cloud
-      artifactId: spring-cloud-gateway-webflux
+  - org.openrewrite.java.dependencies.search.ModuleHasDependency:
+      groupIdPattern: org.springframework.cloud
+      artifactIdPattern: spring-cloud-gateway-webflux
   - org.openrewrite.Singleton
 recipeList:
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
@@ -173,6 +174,7 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: "spring.cloud.gateway.proxy.headers"
       newPropertyKey: "spring.cloud.gateway.proxy-exchange.webflux.headers"
+      includeSubProperties: true
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: "spring.cloud.gateway.proxy.sensitive"
       newPropertyKey: "spring.cloud.gateway.proxy-exchange.webflux.sensitive"

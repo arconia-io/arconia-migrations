@@ -58,4 +58,27 @@ class UpgradeSpringBootModulesHttpClient_4_0_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void reactiveClientHttpConnectorBuilderCustomizer() {
+        rewriteRun(
+                //language=java
+                java(
+                        """
+                        import org.springframework.boot.autoconfigure.http.client.reactive.ClientHttpConnectorBuilderCustomizer;
+
+                        class Demo {
+                            ClientHttpConnectorBuilderCustomizer<?> type = null;
+                        }
+                        """,
+                        """
+                        import org.springframework.boot.http.client.autoconfigure.reactive.ClientHttpConnectorBuilderCustomizer;
+
+                        class Demo {
+                            ClientHttpConnectorBuilderCustomizer<?> type = null;
+                        }
+                        """
+                )
+        );
+    }
+
 }

@@ -1,0 +1,14 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arconia.rewrite.spring.boot4.MigrateSpringBootSecurityOAuth2ResourceServer_4_1
+displayName: Migrate the Spring Boot Security OAuth2 Resource Server module to Spring Boot 4.1
+description: Migrate the auto-configuration for OAuth2 resource servers, which is no longer specific to servlet applications in Spring Boot 4.1.
+tags:
+  - spring
+  - boot
+preconditions:
+  - org.openrewrite.Singleton
+recipeList:
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.security.oauth2.server.resource.autoconfigure.servlet.OAuth2ResourceServerAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.security.oauth2.server.resource.autoconfigure.OAuth2ResourceServerAutoConfiguration

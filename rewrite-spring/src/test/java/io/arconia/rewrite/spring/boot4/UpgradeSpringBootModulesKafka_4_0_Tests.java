@@ -17,7 +17,8 @@ class UpgradeSpringBootModulesKafka_4_0_Tests implements RewriteTest {
     public void defaults(RecipeSpec spec) {
         spec.recipeFromResources("io.arconia.rewrite.spring.boot4.MigrateKafkaModule")
                 .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
-                        "spring-boot-autoconfigure-3.5", "spring-boot-actuator-autoconfigure-3.5"));
+                        "spring-boot-autoconfigure-3.5", "spring-boot-actuator-autoconfigure-3.5",
+                        "spring-beans-6.1", "spring-context-6.1", "spring-kafka-3.3"));
     }
 
     @Test
@@ -80,6 +81,45 @@ class UpgradeSpringBootModulesKafka_4_0_Tests implements RewriteTest {
                         dependencies {
                             implementation "org.springframework.boot:spring-boot-starter-kafka"
                             testImplementation "org.springframework.boot:spring-boot-starter-kafka-test"
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void streamsBuilderFactoryBeanCustomizer() {
+        rewriteRun(
+                //language=java
+                java(
+                        """
+                        import org.springframework.boot.autoconfigure.kafka.StreamsBuilderFactoryBeanCustomizer;
+                        import org.springframework.kafka.config.StreamsBuilderFactoryBean;
+
+                        class Demo implements StreamsBuilderFactoryBeanCustomizer {
+
+                            StreamsBuilderFactoryBeanCustomizer lambda = factoryBean -> factoryBean.setAutoStartup(false);
+
+                            @Override
+                            public void customize(StreamsBuilderFactoryBean factoryBean) {
+                                lambda.customize(factoryBean);
+                            }
+
+                        }
+                        """,
+                        """
+                        import org.springframework.kafka.config.StreamsBuilderFactoryBean;
+                        import org.springframework.kafka.config.StreamsBuilderFactoryBeanConfigurer;
+
+                        class Demo implements StreamsBuilderFactoryBeanConfigurer {
+
+                            StreamsBuilderFactoryBeanConfigurer lambda = factoryBean -> factoryBean.setAutoStartup(false);
+
+                            @Override
+                            public void configure(StreamsBuilderFactoryBean factoryBean) {
+                                lambda.configure(factoryBean);
+                            }
+
                         }
                         """
                 )

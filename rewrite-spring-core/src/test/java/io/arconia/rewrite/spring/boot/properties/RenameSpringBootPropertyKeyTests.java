@@ -146,4 +146,128 @@ class RenameSpringBootPropertyKeyTests implements RewriteTest {
         );
     }
 
+    @Test
+    void yamlKeyCollision() {
+        rewriteRun(
+                //language=yaml
+                yaml(
+                        """
+                        arconia:
+                          config:
+                            profiles:
+                              test: cloud
+                          dev:
+                            profiles:
+                              test: local
+                        """,
+                        """
+                        arconia:
+                          config:
+                            profiles:
+                              # Review this value: 'arconia.dev.profiles.test' was set to 'local' before the two properties were merged.
+                              test: cloud
+                        """,
+                        s -> s.path("src/main/resources/application.yml"))
+        );
+    }
+
+    @Test
+    void yamlKeyCollisionWithSameValue() {
+        rewriteRun(
+                //language=yaml
+                yaml(
+                        """
+                        arconia:
+                          config:
+                            profiles:
+                              test: local
+                          dev:
+                            profiles:
+                              test: local
+                        """,
+                        """
+                        arconia:
+                          config:
+                            profiles:
+                              test: local
+                        """,
+                        s -> s.path("src/main/resources/application.yml"))
+        );
+    }
+
+    @Test
+    void yamlKeyInSeparateDocuments() {
+        rewriteRun(
+                //language=yaml
+                yaml(
+                        """
+                        arconia.config.profiles.test: cloud
+                        ---
+                        arconia.dev.profiles.test: local
+                        """,
+                        """
+                        arconia.config.profiles.test: cloud
+                        ---
+                        arconia.config.profiles.test: local
+                        """,
+                        s -> s.path("src/main/resources/application.yml"))
+        );
+    }
+
+    @Test
+    void propertyKeyCollision() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.dev.profiles.test=local
+                        arconia.config.profiles.test=cloud
+                        server.port=8080
+                        """,
+                        """
+                        # Review this value: 'arconia.dev.profiles.test' was set to 'local' before the two properties were merged.
+                        arconia.config.profiles.test=cloud
+                        server.port=8080
+                        """,
+                        s -> s.path("src/main/resources/application.properties"))
+        );
+    }
+
+    @Test
+    void propertyKeyCollisionWithSameValue() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.config.profiles.test=local
+                        arconia.dev.profiles.test=local
+                        server.port=8080
+                        """,
+                        """
+                        arconia.config.profiles.test=local
+                        server.port=8080
+                        """,
+                        s -> s.path("src/main/resources/application.properties"))
+        );
+    }
+
+    @Test
+    void propertyKeyInSeparateDocuments() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.config.profiles.test=cloud
+                        #---
+                        arconia.dev.profiles.test=local
+                        """,
+                        """
+                        arconia.config.profiles.test=cloud
+                        #---
+                        arconia.config.profiles.test=local
+                        """,
+                        s -> s.path("src/main/resources/application.properties"))
+        );
+    }
+
 }

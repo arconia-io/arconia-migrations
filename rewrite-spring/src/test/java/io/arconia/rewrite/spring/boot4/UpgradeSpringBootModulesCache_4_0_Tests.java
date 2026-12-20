@@ -63,4 +63,31 @@ class UpgradeSpringBootModulesCache_4_0_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void cacheTypeKeepsItsPackage() {
+        rewriteRun(
+                //language=java
+                java(
+                        """
+                        import org.springframework.boot.autoconfigure.cache.CacheProperties;
+                        import org.springframework.boot.autoconfigure.cache.CacheType;
+
+                        class Demo {
+                            CacheProperties cacheProperties = null;
+                            CacheType cacheType = CacheType.CAFFEINE;
+                        }
+                        """,
+                        """
+                        import org.springframework.boot.autoconfigure.cache.CacheType;
+                        import org.springframework.boot.cache.autoconfigure.CacheProperties;
+
+                        class Demo {
+                            CacheProperties cacheProperties = null;
+                            CacheType cacheType = CacheType.CAFFEINE;
+                        }
+                        """
+                )
+        );
+    }
+
 }

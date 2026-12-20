@@ -10,6 +10,14 @@ recipeList:
   - io.arconia.rewrite.spring.boot4.MigrateKafkaTest
   - io.arconia.rewrite.spring.boot4.AddKafkaStarterTest
 
+  # Replaced by the equivalent Spring Kafka interface, which also extends `Ordered` with a default order of 0.
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: org.springframework.boot.autoconfigure.kafka.StreamsBuilderFactoryBeanCustomizer customize(..)
+      newMethodName: configure
+      matchOverrides: true
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.kafka.StreamsBuilderFactoryBeanCustomizer
+      newFullyQualifiedTypeName: org.springframework.kafka.config.StreamsBuilderFactoryBeanConfigurer
   - org.openrewrite.java.ChangePackage:
       oldPackageName: org.springframework.boot.autoconfigure.kafka
       newPackageName: org.springframework.boot.kafka.autoconfigure
@@ -30,6 +38,7 @@ recipeList:
       oldArtifactId: spring-kafka
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-kafka
+      newVersion: 4.0.x
 
 ---
 type: specs.openrewrite.org/v1beta/recipe
@@ -44,6 +53,7 @@ recipeList:
       oldArtifactId: spring-kafka-test
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-kafka-test
+      newVersion: 4.0.x
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

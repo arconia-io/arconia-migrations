@@ -115,6 +115,7 @@ recipeList:
       oldArtifactId: spring-boot-starter-web
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-webmvc
+      newVersion: 4.0.x
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

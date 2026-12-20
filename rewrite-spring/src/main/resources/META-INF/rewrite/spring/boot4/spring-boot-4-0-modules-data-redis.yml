@@ -40,10 +40,10 @@ recipeList:
       oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.data.redis.LettuceClientOptionsBuilderCustomizer
       newFullyQualifiedTypeName: org.springframework.boot.data.redis.autoconfigure.LettuceClientOptionsBuilderCustomizer
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.data.redis.RedisHealthContributorAutoConfiguration
+      oldFullyQualifiedTypeName: org.springframework.boot.actuate.autoconfigure.data.redis.RedisHealthContributorAutoConfiguration
       newFullyQualifiedTypeName: org.springframework.boot.data.redis.autoconfigure.health.DataRedisHealthContributorAutoConfiguration
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.data.redis.RedisReactiveHealthContributorAutoConfiguration
+      oldFullyQualifiedTypeName: org.springframework.boot.actuate.autoconfigure.data.redis.RedisReactiveHealthContributorAutoConfiguration
       newFullyQualifiedTypeName: org.springframework.boot.data.redis.autoconfigure.health.DataRedisReactiveHealthContributorAutoConfiguration
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.actuate.autoconfigure.metrics.redis.LettuceMetricsAutoConfiguration

@@ -9,14 +9,14 @@ recipeList:
   - io.arconia.rewrite.spring.boot4.AddDataJdbcStarterTest
 
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.data.jdbc.autoconfigure.JdbcDatabaseDialect
-      newFullyQualifiedTypeName: org.springframework.boot.autoconfigure.data.jdbc.DataJdbcDatabaseDialect
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.data.jdbc.JdbcDatabaseDialect
+      newFullyQualifiedTypeName: org.springframework.boot.data.jdbc.autoconfigure.DataJdbcDatabaseDialect
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.data.jdbc.autoconfigure.JdbcDataProperties
-      newFullyQualifiedTypeName: org.springframework.boot.autoconfigure.data.jdbc.DataJdbcProperties
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.data.jdbc.JdbcDataProperties
+      newFullyQualifiedTypeName: org.springframework.boot.data.jdbc.autoconfigure.DataJdbcProperties
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: org.springframework.boot.data.jdbc.autoconfigure.JdbcRepositoriesAutoConfiguration
-      newFullyQualifiedTypeName: org.springframework.boot.autoconfigure.data.jdbc.DataJdbcRepositoriesAutoConfiguration
+      oldFullyQualifiedTypeName: org.springframework.boot.autoconfigure.data.jdbc.JdbcRepositoriesAutoConfiguration
+      newFullyQualifiedTypeName: org.springframework.boot.data.jdbc.autoconfigure.DataJdbcRepositoriesAutoConfiguration
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: org.springframework.boot.test.autoconfigure.data.jdbc.AutoConfigureDataJdbc
       newFullyQualifiedTypeName: org.springframework.boot.data.jdbc.test.autoconfigure.AutoConfigureDataJdbc

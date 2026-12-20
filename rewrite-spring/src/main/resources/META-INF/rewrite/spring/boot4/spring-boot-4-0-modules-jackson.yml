@@ -53,6 +53,7 @@ recipeList:
       oldArtifactId: spring-boot-starter-json
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-jackson
+      newVersion: 4.0.x
   - org.openrewrite.java.dependencies.AddDependency:
       groupId: org.springframework.boot
       artifactId: spring-boot-starter-jackson

@@ -32,6 +32,7 @@ recipeList:
       oldArtifactId: spring-boot-starter-web-services
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-starter-webservices
+      newVersion: 4.0.x
 
 ---
 type: specs.openrewrite.org/v1beta/recipe

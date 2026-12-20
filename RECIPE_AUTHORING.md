@@ -78,13 +78,14 @@ recipeList:
       newPropertyValue: "always"
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "spring.ai.openai.chat.enabled"
+      propertyValue: "true"
 ```
 
 Put these in the wrapper:
 
 * Renames that change nesting depth (the metadata only records flat key replacements).
 * Value changes (`ChangeSpringBootPropertyValue`), e.g., a boolean becoming an enum.
-* Deletions (`DeleteSpringBootProperty`).
+* Deletions (`DeleteSpringBootProperty`). Set `propertyValue` when only one value is safe to delete, and follow with `CommentSpringBootProperty` for the others.
 * The conflicting keys the generator dropped (often behind a precondition that picks the right target for the user's actual modules).
 * Anything else not derivable from `spring-configuration-metadata.json`.
 

@@ -53,4 +53,46 @@ class DeleteSpringBootPropertyTests implements RewriteTest {
         );
     }
 
+    @Test
+    void deleteYamlWithValue() {
+        rewriteRun(
+                spec -> spec.recipe(new DeleteSpringBootProperty("arconia.modes.name", true, List.of(), "fantasy")),
+                //language=yaml
+                yaml(
+                        """
+                        arconia.modes.name: fantasy
+                        server.port: 8080
+                        ---
+                        arconia.modes.name: scifi
+                        """,
+                        """
+                        server.port: 8080
+                        ---
+                        arconia.modes.name: scifi
+                        """,
+                        s -> s.path("src/main/resources/application.yml"))
+        );
+    }
+
+    @Test
+    void deletePropertyWithValue() {
+        rewriteRun(
+                spec -> spec.recipe(new DeleteSpringBootProperty("arconia.modes.name", true, List.of(), "fantasy")),
+                //language=properties
+                properties(
+                        """
+                        arconia.modes.name=fantasy
+                        server.port=8080
+                        #---
+                        arconia.modes.name=scifi
+                        """,
+                        """
+                        server.port=8080
+                        #---
+                        arconia.modes.name=scifi
+                        """,
+                        s -> s.path("src/main/resources/application.properties"))
+        );
+    }
+
 }

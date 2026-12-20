@@ -87,4 +87,31 @@ class UpgradeSpringBootModulesDataRedis_4_0_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void healthAutoConfigurationTypeChanges() {
+        rewriteRun(
+                //language=java
+                java(
+                        """
+                        import org.springframework.boot.actuate.autoconfigure.data.redis.RedisHealthContributorAutoConfiguration;
+                        import org.springframework.boot.actuate.autoconfigure.data.redis.RedisReactiveHealthContributorAutoConfiguration;
+
+                        class Demo {
+                            RedisHealthContributorAutoConfiguration autoConfiguration = null;
+                            RedisReactiveHealthContributorAutoConfiguration reactiveAutoConfiguration = null;
+                        }
+                        """,
+                        """
+                        import org.springframework.boot.data.redis.autoconfigure.health.DataRedisHealthContributorAutoConfiguration;
+                        import org.springframework.boot.data.redis.autoconfigure.health.DataRedisReactiveHealthContributorAutoConfiguration;
+
+                        class Demo {
+                            DataRedisHealthContributorAutoConfiguration autoConfiguration = null;
+                            DataRedisReactiveHealthContributorAutoConfiguration reactiveAutoConfiguration = null;
+                        }
+                        """
+                )
+        );
+    }
+
 }
