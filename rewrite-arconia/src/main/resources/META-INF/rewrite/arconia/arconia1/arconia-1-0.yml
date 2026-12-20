@@ -33,6 +33,23 @@ recipeList:
   # Core - The BootstrapMode.isDev() and isTest() methods are removed
   - io.arconia.rewrite.framework.bootstrap.UseBootstrapModeDetectMethod
 
+  # Dev Services - The methods of DiscoveredContainer start with "get"
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: io.arconia.dev.services.core.registration.DiscoveredContainer containerInfo()
+      newMethodName: getContainerInfo
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: io.arconia.dev.services.core.registration.DiscoveredContainer host()
+      newMethodName: getHost
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: io.arconia.dev.services.core.registration.DiscoveredContainer mappedPort(int)
+      newMethodName: getMappedPort
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: io.arconia.dev.services.core.registration.DiscoveredContainer properties(java.lang.Class)
+      newMethodName: getProperties
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: io.arconia.dev.services.core.registration.DiscoveredContainer serviceName()
+      newMethodName: getServiceName
+
   # Dev Services - The Oracle XE Dev Service is replaced by the Oracle one, which runs Oracle Database Free
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.arconia.dev.services.oracle.xe.OracleXeDevServicesAutoConfiguration

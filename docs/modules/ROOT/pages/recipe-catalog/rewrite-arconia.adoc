@@ -1567,6 +1567,7 @@ _Tags: arconia_
 * Change Gradle or Maven dependency (`org.openrewrite.java.dependencies.ChangeDependency`)
 * Upgrade Gradle or Maven dependency versions (`org.openrewrite.java.dependencies.UpgradeDependencyVersion`)
 * xref:recipe-catalog/rewrite-arconia.adoc#io_arconia_rewrite_framework_bootstrap_UseBootstrapModeDetectMethod[Use `BootstrapMode.detect()` instead of `isDev()` and `isTest()`] (`io.arconia.rewrite.framework.bootstrap.UseBootstrapModeDetectMethod`)
+* Change method name (`org.openrewrite.java.ChangeMethodName` ×5)
 * Change type (`org.openrewrite.java.ChangeType` ×2)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_CommentSpringBootProperty[Add a comment to a Spring Boot configuration property] (`io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`)
 * xref:recipe-catalog/rewrite-spring-core.adoc#io_arconia_rewrite_spring_boot_properties_RenameSpringBootPropertyKey[Rename Spring Boot configuration property key] (`io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`)

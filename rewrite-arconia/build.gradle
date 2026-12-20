@@ -111,6 +111,8 @@ recipeDependencies {
     testParserClasspath "io.arconia:arconia-dev-services-floci:0.34.+"
     testParserClasspath "io.arconia:arconia-testcontainers-langfuse:0.34.+"
 
+    testParserClasspath "io.arconia:arconia-dev-services-api:0.35.+"
+    testParserClasspath "io.arconia:arconia-dev-services-core:0.35.+"
     testParserClasspath "io.arconia:arconia-dev-services-oracle-xe:0.35.+"
 
     testParserClasspath "org.springframework.boot:spring-boot-actuator-autoconfigure:3.5.+"

@@ -241,6 +241,42 @@ class UpgradeArconia_1_0_Tests implements RewriteTest {
     }
 
     @Test
+    void discoveredContainerMethodsRenamed() {
+        rewriteRun(
+                spec -> spec.parser(JavaParser.fromJavaVersion()
+                        .classpathFromResources(new InMemoryExecutionContext(), "arconia-dev-services-api-0.35", "arconia-dev-services-core-0.35")),
+                //language=java
+                java(
+                        """
+                        import io.arconia.dev.services.api.config.DevServicesProperties;
+                        import io.arconia.dev.services.core.registration.DiscoveredContainer;
+
+                        class Demo {
+                            String url(DiscoveredContainer container) {
+                                var properties = container.properties(DevServicesProperties.class);
+                                String id = container.containerInfo().getId();
+                                String name = container.serviceName();
+                                return "fancydb://%s:%d".formatted(container.host(), container.mappedPort(9000));
+                            }
+                        }
+                        """,
+                        """
+                        import io.arconia.dev.services.api.config.DevServicesProperties;
+                        import io.arconia.dev.services.core.registration.DiscoveredContainer;
+
+                        class Demo {
+                            String url(DiscoveredContainer container) {
+                                var properties = container.getProperties(DevServicesProperties.class);
+                                String id = container.getContainerInfo().getId();
+                                String name = container.getServiceName();
+                                return "fancydb://%s:%d".formatted(container.getHost(), container.getMappedPort(9000));
+                            }
+                        }
+                        """)
+        );
+    }
+
+    @Test
     void langfuseOtlpTracesUrlReplaced() {
         rewriteRun(
                 spec -> spec.parser(JavaParser.fromJavaVersion()
