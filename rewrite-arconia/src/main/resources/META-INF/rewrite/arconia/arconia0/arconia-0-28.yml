@@ -10,12 +10,6 @@ preconditions:
 recipeList:
   - io.arconia.rewrite.framework.UpgradeArconia_0_27
 
-  # Dependency Versions
-  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
-      groupId: io.arconia
-      artifactId: "*"
-      newVersion: 0.28.x
-
   # Dependency Changes
   - org.openrewrite.java.dependencies.ChangeDependency:
       oldGroupId: io.arconia
@@ -24,3 +18,27 @@ recipeList:
       newArtifactId: spring-cloud-bindings
       newVersion: 2.0.4
       overrideManagedVersion: true
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.arconia
+      oldArtifactId: arconia-dev-services-valkey
+      newGroupId: io.arconia
+      newArtifactId: arconia-dev-services-redis
+      newVersion: 0.28.x
+
+  # Dependency Versions
+  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
+      groupId: io.arconia
+      artifactId: "*"
+      newVersion: 0.28.x
+
+  # Dev Services - The Valkey Dev Service is replaced by the Redis one, which also runs Valkey images
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.arconia.dev.services.valkey.ValkeyDevServicesAutoConfiguration
+      newFullyQualifiedTypeName: io.arconia.dev.services.redis.RedisDevServicesAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.arconia.dev.services.valkey.ValkeyDevServicesProperties
+      newFullyQualifiedTypeName: io.arconia.dev.services.redis.RedisDevServicesProperties
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.dev.services.valkey"
+      newPropertyKey: "arconia.dev.services.redis"
+      includeSubProperties: true

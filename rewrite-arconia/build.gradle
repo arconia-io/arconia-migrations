@@ -64,6 +64,8 @@ recipeDependencies {
 
     testParserClasspath "io.arconia:arconia-dev-services-mongodb-atlas:0.17.+"
 
+    testParserClasspath "io.arconia:arconia-openinference-semantic-conventions:0.17.+"
+
     testParserClasspath "io.arconia:arconia-docling:0.18.+"
 
     testParserClasspath "io.arconia:arconia-multitenancy-core:0.25.+"
@@ -77,6 +79,8 @@ recipeDependencies {
 
     testParserClasspath "io.arconia:arconia-dev-services-core:0.21.+"
     testParserClasspath "io.arconia:arconia-dev-services-otel-collector:0.21.+"
+
+    testParserClasspath "io.arconia:arconia-dev-services-valkey:0.27.+"
 
     testParserClasspath "io.arconia:arconia-core:0.29.+"
     testParserClasspath "io.arconia:arconia-dev-services-api:0.29.+"
@@ -106,6 +110,8 @@ recipeDependencies {
 
     testParserClasspath "io.arconia:arconia-dev-services-floci:0.34.+"
     testParserClasspath "io.arconia:arconia-testcontainers-langfuse:0.34.+"
+
+    testParserClasspath "io.arconia:arconia-dev-services-oracle-xe:0.35.+"
 
     testParserClasspath "org.springframework.boot:spring-boot-actuator-autoconfigure:3.5.+"
     testParserClasspath "org.springframework.boot:spring-boot-micrometer-tracing-opentelemetry:4.0.+"

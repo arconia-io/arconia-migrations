@@ -575,4 +575,43 @@ class UpgradeArconia_0_14_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void renameLogLimitsProperties() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.otel.logs.log-limits.max-attribute-value-length=1024
+                        arconia.otel.logs.log-limits.max-number-of-attributes=128
+                        """,
+                        """
+                        arconia.otel.logs.limits.max-attribute-value-length=1024
+                        arconia.otel.logs.limits.max-number-of-attributes=128
+                        """,
+                        s -> s.path("src/main/resources/application.properties"))
+        );
+    }
+
+    @Test
+    void changeNestedOpenTelemetrySdkPackage() {
+        rewriteRun(
+                //language=java
+                java(
+                        """
+                        import io.arconia.opentelemetry.autoconfigure.sdk.exporter.otlp.Protocol;
+
+                        class Demo {
+                            Protocol protocol = null;
+                        }
+                        """,
+                        """
+                        import io.arconia.opentelemetry.autoconfigure.exporter.otlp.Protocol;
+
+                        class Demo {
+                            Protocol protocol = null;
+                        }
+                        """)
+        );
+    }
+
 }

@@ -10,6 +10,14 @@ preconditions:
 recipeList:
   - io.arconia.rewrite.framework.UpgradeArconia_0_33
 
+  # Dependency Changes
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.arconia
+      oldArtifactId: arconia-observation
+      newGroupId: io.arconia
+      newArtifactId: arconia-ai-semantic-conventions
+      newVersion: 0.34.x
+
   # Dependency Versions
   - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
       groupId: io.arconia
@@ -26,13 +34,6 @@ recipeList:
 
   # Semantic Conventions - Content capturing is configured with a single property listing the destinations
   - io.arconia.rewrite.framework.opentelemetry.MigrateGenAiContentCaptureProperties
-
-  # Semantic Conventions - Rename Modules
-  - org.openrewrite.java.dependencies.ChangeDependency:
-      oldGroupId: io.arconia
-      oldArtifactId: arconia-observation
-      newGroupId: io.arconia
-      newArtifactId: arconia-ai-semantic-conventions
 
   # Semantic Conventions - Rename Packages
   - org.openrewrite.java.ChangePackage:

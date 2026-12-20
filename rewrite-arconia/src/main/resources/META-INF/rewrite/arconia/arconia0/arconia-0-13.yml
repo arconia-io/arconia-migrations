@@ -32,3 +32,6 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
       propertyKey: "arconia.config.profiles.prod"
       comment: "Removed. Use 'spring.profiles.active' to specify the profiles to activate in production mode."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.config.profiles.production"
+      comment: "Removed. Use 'spring.profiles.active' to specify the profiles to activate in production mode."

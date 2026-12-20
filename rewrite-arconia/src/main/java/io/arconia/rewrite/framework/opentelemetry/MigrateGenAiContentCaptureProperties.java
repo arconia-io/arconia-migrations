@@ -28,11 +28,12 @@ import io.arconia.rewrite.spring.boot.properties.FindSpringBootConfigFiles;
  * Replaces the content capture properties of the OpenTelemetry AI Semantic Conventions, removed in Arconia 0.34,
  * with the {@code capture-content} property, which lists where to record the content.
  * <p>
- * Each configuration file is migrated on its own. The content is captured when the messages were, in the
- * destination the file set or on span attributes, and capturing is turned off otherwise, since the messages are the
- * most sensitive content. The switches a file leaves unset count with the default of the flavor the same file sets,
- * the opentelemetry flavor otherwise. When only some of the switches were on, the new property is marked with a
- * comment saying what changed, and the values that can't be read are marked for manual review.
+ * Each configuration file is migrated on its own. The content is captured when the messages were, in the destination
+ * the file set or on span attributes, the only destination of the flavors other than opentelemetry, and capturing is
+ * turned off otherwise, since the messages are the most sensitive content. The switches a file leaves unset count
+ * with the default of the flavor the same file sets, the opentelemetry flavor otherwise. When only some of the
+ * switches were on, the new property is marked with a comment saying what changed, and the values that can't be read
+ * are marked for manual review.
  */
 public class MigrateGenAiContentCaptureProperties extends Recipe {
 
@@ -124,7 +125,9 @@ public class MigrateGenAiContentCaptureProperties extends Recipe {
         }
         List<Boolean> effective = switches.values().stream().map(value -> value != null ? value : onByDefault).toList();
         boolean messages = effective.getFirst();
-        String value = messages ? (destination != null ? destination : "span-attributes") : emptyValue;
+        // The flavors other than opentelemetry ignored the destination, and support span attributes only.
+        String captureDestination = destination != null && !onByDefault ? destination : "span-attributes";
+        String value = messages ? captureDestination : emptyValue;
         String requiredKey = oldKeys.getFirst();
 
         tree = tree instanceof Properties.File file ? replaceEntry(file, requiredKey, value)

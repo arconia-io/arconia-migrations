@@ -10,18 +10,31 @@ preconditions:
 recipeList:
   - io.arconia.rewrite.framework.UpgradeArconia_0_34
 
-  # Dependency Versions
-  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
-      groupId: io.arconia
-      artifactId: "*"
-      newVersion: 0.35.x
-
-  # Core - Rename Modules
+  # Dependency Changes
   - org.openrewrite.java.dependencies.ChangeDependency:
       oldGroupId: io.arconia
       oldArtifactId: arconia-core-annotations
       newGroupId: io.arconia
       newArtifactId: arconia-core
+      newVersion: 0.35.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.arconia
+      oldArtifactId: arconia-dev-services-floci
+      newGroupId: io.arconia
+      newArtifactId: arconia-dev-services-floci-aws
+      newVersion: 0.35.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.arconia
+      oldArtifactId: arconia-ai-docling-document-reader
+      newGroupId: io.arconia
+      newArtifactId: arconia-docling-document-reader
+      newVersion: 0.35.x
+
+  # Dependency Versions
+  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
+      groupId: io.arconia
+      artifactId: "*"
+      newVersion: 0.35.x
 
   # Core - Profiles properties share the arconia.bootstrap.profiles prefix
   - io.arconia.rewrite.framework.bootstrap.MigrateBootstrapProfilesToArconia_0_35
@@ -35,11 +48,6 @@ recipeList:
       newPropertyKey: "arconia.dev.services.ollama.openai-compatibility.enabled"
 
   # Dev Services - Floci is now Floci AWS
-  - org.openrewrite.java.dependencies.ChangeDependency:
-      oldGroupId: io.arconia
-      oldArtifactId: arconia-dev-services-floci
-      newGroupId: io.arconia
-      newArtifactId: arconia-dev-services-floci-aws
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.arconia.dev.services.floci.FlociDevServicesAutoConfiguration
       newFullyQualifiedTypeName: io.arconia.dev.services.floci.aws.FlociAwsDevServicesAutoConfiguration
@@ -52,67 +60,44 @@ recipeList:
       includeSubProperties: true
 
   # Docling - The document reader follows the naming of the other Docling modules
-  - org.openrewrite.java.dependencies.ChangeDependency:
-      oldGroupId: io.arconia
-      oldArtifactId: arconia-ai-docling-document-reader
-      newGroupId: io.arconia
-      newArtifactId: arconia-docling-document-reader
   - org.openrewrite.java.ChangePackage:
       oldPackageName: io.arconia.ai.document.docling
       newPackageName: io.arconia.docling.document.reader
       recursive: false
 
   # Dev Services - Removed Properties (SSL support)
-  # The 'ssl' entry comments out a nested YAML block with all its keys, while the 'ssl.enabled'
-  # entry covers the properties format and flat YAML keys, where keys are only matched exactly.
   - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
       propertyKey: "arconia.dev.services.elasticsearch.ssl"
       comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
-  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
-      propertyKey: "arconia.dev.services.elasticsearch.ssl.enabled"
-      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+      includeSubProperties: true
   - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
       propertyKey: "arconia.dev.services.kafka.ssl"
       comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
-  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
-      propertyKey: "arconia.dev.services.kafka.ssl.enabled"
-      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+      includeSubProperties: true
   - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
       propertyKey: "arconia.dev.services.lgtm.ssl"
       comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
-  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
-      propertyKey: "arconia.dev.services.lgtm.ssl.enabled"
-      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+      includeSubProperties: true
   - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
       propertyKey: "arconia.dev.services.mongodb.ssl"
       comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
-  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
-      propertyKey: "arconia.dev.services.mongodb.ssl.enabled"
-      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+      includeSubProperties: true
   - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
       propertyKey: "arconia.dev.services.otel-collector.ssl"
       comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
-  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
-      propertyKey: "arconia.dev.services.otel-collector.ssl.enabled"
-      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+      includeSubProperties: true
   - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
       propertyKey: "arconia.dev.services.phoenix.ssl"
       comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
-  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
-      propertyKey: "arconia.dev.services.phoenix.ssl.enabled"
-      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+      includeSubProperties: true
   - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
       propertyKey: "arconia.dev.services.rabbitmq.ssl"
       comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
-  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
-      propertyKey: "arconia.dev.services.rabbitmq.ssl.enabled"
-      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+      includeSubProperties: true
   - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
       propertyKey: "arconia.dev.services.redis.ssl"
       comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
-  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
-      propertyKey: "arconia.dev.services.redis.ssl.enabled"
-      comment: "Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation."
+      includeSubProperties: true
 
   # Testcontainers - Langfuse default credentials are no longer public constants
   - org.openrewrite.java.ReplaceConstant:

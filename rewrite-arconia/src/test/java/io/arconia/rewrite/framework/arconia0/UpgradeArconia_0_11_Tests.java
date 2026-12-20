@@ -9,6 +9,7 @@ import org.openrewrite.test.RewriteTest;
 
 import static org.openrewrite.gradle.Assertions.buildGradle;
 import static org.openrewrite.gradle.toolingapi.Assertions.withToolingApi;
+import static org.openrewrite.properties.Assertions.properties;
 import static org.openrewrite.yaml.Assertions.yaml;
 
 class UpgradeArconia_0_11_Tests implements RewriteTest {
@@ -248,6 +249,22 @@ class UpgradeArconia_0_11_Tests implements RewriteTest {
                 """,
                 s -> s.path("src/main/resources/application.yml")
             )
+        );
+    }
+
+    @Test
+    void deleteRedisEditionProperty() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.dev.services.redis.edition=community
+                        arconia.dev.services.redis.port=6379
+                        """,
+                        """
+                        arconia.dev.services.redis.port=6379
+                        """,
+                        s -> s.path("src/main/resources/application.properties"))
         );
     }
 

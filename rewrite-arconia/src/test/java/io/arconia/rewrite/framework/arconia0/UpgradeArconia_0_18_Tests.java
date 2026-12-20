@@ -66,4 +66,32 @@ class UpgradeArconia_0_18_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void openInferencePackageChanges() {
+        rewriteRun(
+                spec -> spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
+                        "arconia-openinference-semantic-conventions-0.17")),
+                //language=java
+                java(
+                        """
+                        import io.arconia.openinference.observation.autoconfigure.OpenInferenceProperties;
+                        import io.arconia.openinference.observation.instrumentation.OpenInferenceTracingOptions;
+
+                        class Demo {
+                            OpenInferenceProperties properties = null;
+                            OpenInferenceTracingOptions options = null;
+                        }
+                        """,
+                        """
+                        import io.arconia.openinference.observation.autoconfigure.ai.OpenInferenceProperties;
+                        import io.arconia.openinference.observation.instrumentation.ai.OpenInferenceTracingOptions;
+
+                        class Demo {
+                            OpenInferenceProperties properties = null;
+                            OpenInferenceTracingOptions options = null;
+                        }
+                        """)
+        );
+    }
+
 }

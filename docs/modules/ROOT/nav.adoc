@@ -50,6 +50,7 @@
 *** xref:recipe-catalog/rewrite-arconia.adoc#family-framework-docling[framework › docling]
 *** xref:recipe-catalog/rewrite-arconia.adoc#family-framework-multitenancy[framework › multitenancy]
 *** xref:recipe-catalog/rewrite-arconia.adoc#family-framework-opentelemetry[framework › opentelemetry]
+*** xref:recipe-catalog/rewrite-arconia.adoc#family-framework-testcontainers[framework › testcontainers]
 ** xref:recipe-catalog/rewrite-docling.adoc[rewrite-docling]
 *** xref:recipe-catalog/rewrite-docling.adoc#family-docling[docling]
 ** xref:recipe-catalog/rewrite-openapi.adoc[rewrite-openapi]

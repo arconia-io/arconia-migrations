@@ -10,6 +10,38 @@ preconditions:
 recipeList:
   - io.arconia.rewrite.framework.UpgradeArconia_0_13
 
+  # Dependency Changes
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.arconia
+      oldArtifactId: arconia-dev-services-connections
+      newGroupId: io.arconia
+      newArtifactId: arconia-opentelemetry
+      newVersion: 0.14.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.arconia
+      oldArtifactId: arconia-multitenancy-spring-boot-autoconfigure
+      newGroupId: io.arconia
+      newArtifactId: arconia-multitenancy-core
+      newVersion: 0.14.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.arconia
+      oldArtifactId: arconia-opentelemetry-sdk-spring-boot-autoconfigure
+      newGroupId: io.arconia
+      newArtifactId: arconia-opentelemetry
+      newVersion: 0.14.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.arconia
+      oldArtifactId: arconia-spring-boot-autoconfigure
+      newGroupId: io.arconia
+      newArtifactId: arconia-spring-boot
+      newVersion: 0.14.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.arconia
+      oldArtifactId: arconia-opentelemetry-instrumentation-spring-boot-autoconfigure
+      newGroupId: io.arconia
+      newArtifactId: arconia-opentelemetry-spring-boot-starter
+      newVersion: 0.14.x
+
   # Dependency Versions
   - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
       groupId: io.arconia
@@ -20,13 +52,6 @@ recipeList:
   ###############################
   # Dev Services
   ###############################
-
-  # Dependency Changes
-  - org.openrewrite.java.dependencies.ChangeDependency:
-      oldGroupId: io.arconia
-      oldArtifactId: arconia-dev-services-connections
-      newGroupId: io.arconia
-      newArtifactId: arconia-opentelemetry
 
   # Type Changes
   - org.openrewrite.java.ChangeType:
@@ -40,36 +65,25 @@ recipeList:
   # Multitenancy
   ###############################
 
-  # Dependency Changes
-  - org.openrewrite.java.dependencies.ChangeDependency:
-      oldGroupId: io.arconia
-      oldArtifactId: arconia-multitenancy-spring-boot-autoconfigure
-      newGroupId: io.arconia
-      newArtifactId: arconia-multitenancy-core
-
   # Package Changes
   - org.openrewrite.java.ChangePackage:
       oldPackageName: io.arconia.multitenancy.autoconfigure.core
       newPackageName: io.arconia.multitenancy.core.autoconfigure
+      recursive: true
   - org.openrewrite.java.ChangePackage:
       oldPackageName: io.arconia.multitenancy.autoconfigure.web
       newPackageName: io.arconia.multitenancy.web.autoconfigure
+      recursive: true
 
   ###############################
   # OpenTelemetry
   ###############################
 
-  # Dependency Changes
-  - org.openrewrite.java.dependencies.ChangeDependency:
-      oldGroupId: io.arconia
-      oldArtifactId: arconia-opentelemetry-sdk-spring-boot-autoconfigure
-      newGroupId: io.arconia
-      newArtifactId: arconia-opentelemetry
-
   # Package Changes
   - org.openrewrite.java.ChangePackage:
       oldPackageName: io.arconia.opentelemetry.autoconfigure.sdk
       newPackageName: io.arconia.opentelemetry.autoconfigure
+      recursive: true
 
   # Type Changes
   - org.openrewrite.java.ChangeType:
@@ -128,6 +142,12 @@ recipeList:
       newPropertyKey: "arconia.otel.metrics.micrometer-bridge.histogram-gauges"
 
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.logs.log-limits.max-attribute-value-length"
+      newPropertyKey: "arconia.otel.logs.limits.max-attribute-value-length"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.otel.logs.log-limits.max-number-of-attributes"
+      newPropertyKey: "arconia.otel.logs.limits.max-number-of-attributes"
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: "arconia.otel.logs.logs-limits.max-attribute-value-length"
       newPropertyKey: "arconia.otel.logs.limits.max-attribute-value-length"
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
@@ -178,14 +198,3 @@ recipeList:
   - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
       propertyKey: "arconia.otel.compatibility.actuator"
       comment: "Removed. Check the OpenTelemetry Migration Guides in the Arconia documentation for alternative options."
-
-  ###############################
-  # Spring Boot
-  ###############################
-
-  # Dependency Changes
-  - org.openrewrite.java.dependencies.ChangeDependency:
-      oldGroupId: io.arconia
-      oldArtifactId: arconia-spring-boot-autoconfigure
-      newGroupId: io.arconia
-      newArtifactId: arconia-spring-boot

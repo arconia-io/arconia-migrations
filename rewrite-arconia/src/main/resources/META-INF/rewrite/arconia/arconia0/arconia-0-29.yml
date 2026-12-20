@@ -18,3 +18,36 @@ recipeList:
 
   # Property Changes
   - io.arconia.rewrite.framework.bootstrap.MigrateArconiaBootstrapProperties
+
+  # Dev Services - The services that can't be shared across applications lose the 'shared' property.
+  # The comment doesn't name the properties replacing it, since they change again in 0.31.
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.floci.shared"
+      comment: "Removed. The container is not reused by default. Check the Dev Services documentation for how to keep it running across restarts."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.lldap.shared"
+      comment: "Removed. The container is not reused by default. Check the Dev Services documentation for how to keep it running across restarts."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.mariadb.shared"
+      comment: "Removed. The container is not reused by default. Check the Dev Services documentation for how to keep it running across restarts."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.mongodb.shared"
+      comment: "Removed. The container is not reused by default. Check the Dev Services documentation for how to keep it running across restarts."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.mongodb-atlas.shared"
+      comment: "Removed. The container is not reused by default. Check the Dev Services documentation for how to keep it running across restarts."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.mysql.shared"
+      comment: "Removed. The container is not reused by default. Check the Dev Services documentation for how to keep it running across restarts."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.oracle.shared"
+      comment: "Removed. The container is not reused by default. Check the Dev Services documentation for how to keep it running across restarts."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.oracle-xe.shared"
+      comment: "Removed. The container is not reused by default. Check the Dev Services documentation for how to keep it running across restarts."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.postgresql.shared"
+      comment: "Removed. The container is not reused by default. Check the Dev Services documentation for how to keep it running across restarts."
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.redis.shared"
+      comment: "Removed. The container is not reused by default. Check the Dev Services documentation for how to keep it running across restarts."

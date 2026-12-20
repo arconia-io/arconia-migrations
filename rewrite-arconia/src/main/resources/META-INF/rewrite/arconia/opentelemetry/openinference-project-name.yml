@@ -10,7 +10,8 @@ tags:
 preconditions:
   - org.openrewrite.java.dependencies.search.ModuleHasDependency:
       groupIdPattern: io.arconia
-      artifactIdPattern: arconia-openinference-ai-semantic-conventions
+      # Includes the name of the module before 0.27.
+      artifactIdPattern: arconia-openinference-*semantic-conventions
       version: "[0,0.34)"
   # The property only ever had an effect with the starter, whose resource support set the attribute.
   - org.openrewrite.java.dependencies.search.ModuleHasDependency:
@@ -32,7 +33,8 @@ tags:
 preconditions:
   - org.openrewrite.java.dependencies.search.ModuleHasDependency:
       groupIdPattern: io.arconia
-      artifactIdPattern: arconia-openinference-ai-semantic-conventions
+      # Includes the name of the module before 0.27.
+      artifactIdPattern: arconia-openinference-*semantic-conventions
       version: "[0,0.34)"
   - org.openrewrite.java.dependencies.search.ModuleHasDependency:
       groupIdPattern: io.arconia

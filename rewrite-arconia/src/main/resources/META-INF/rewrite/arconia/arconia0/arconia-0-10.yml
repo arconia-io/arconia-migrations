@@ -8,19 +8,20 @@ tags:
 preconditions:
   - org.openrewrite.Singleton
 recipeList:
-  # Dependency Versions
-  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
-      groupId: io.arconia
-      artifactId: "*"
-      newVersion: 0.10.x
-      overrideManagedVersion: false
-
   # Dependency Changes
   - org.openrewrite.java.dependencies.ChangeDependency:
       oldGroupId: io.arconia
       oldArtifactId: arconia-dev-tools
       newGroupId: org.springframework.boot
       newArtifactId: spring-boot-devtools
+      newVersion: 3.4.x
+
+  # Dependency Versions
+  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
+      groupId: io.arconia
+      artifactId: "*"
+      newVersion: 0.10.x
+      overrideManagedVersion: false
 
   # Property Changes
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:

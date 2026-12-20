@@ -1,6 +1,8 @@
 package io.arconia.rewrite.spring.boot.properties;
 
+import java.util.LinkedHashSet;
 import java.util.Objects;
+import java.util.Set;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 
@@ -41,11 +43,26 @@ public class CommentSpringBootProperty extends Recipe {
             required = false)
     private final Boolean commentOutProperty;
 
-    @JsonCreator
+    @Option(displayName = "Include sub-properties",
+            description = """
+                    Whether to also comment the properties nested under the property key, such as `<key>.name` and `<key>[0]`. \
+                    Defaults to `false`, so that in properties files and flat YAML keys only the property key itself is commented.
+                    """,
+            required = false)
+    @Nullable
+    private final Boolean includeSubProperties;
+
     public CommentSpringBootProperty(String propertyKey, String comment, @Nullable Boolean commentOutProperty) {
+        this(propertyKey, comment, commentOutProperty, null);
+    }
+
+    @JsonCreator
+    public CommentSpringBootProperty(String propertyKey, String comment, @Nullable Boolean commentOutProperty,
+            @Nullable Boolean includeSubProperties) {
         this.propertyKey = propertyKey;
         this.comment = comment;
         this.commentOutProperty = commentOutProperty != null ? commentOutProperty : true;
+        this.includeSubProperties = includeSubProperties;
     }
 
     @Override
@@ -62,7 +79,8 @@ public class CommentSpringBootProperty extends Recipe {
     public TreeVisitor<?, ExecutionContext> getVisitor() {
         return Preconditions.check(
                 new FindSpringBootConfigFiles(null).getVisitor(),
-                new CommentSpringBootPropertyKeyVisitor(propertyKey, comment, commentOutProperty));
+                new CommentSpringBootPropertyKeyVisitor(propertyKey, comment, commentOutProperty,
+                        Boolean.TRUE.equals(includeSubProperties)));
     }
 
     private static class CommentSpringBootPropertyKeyVisitor extends TreeVisitor<Tree, ExecutionContext> {
@@ -70,11 +88,14 @@ public class CommentSpringBootProperty extends Recipe {
         private final String propertyKey;
         private final String comment;
         private final Boolean commentOutProperty;
+        private final boolean includeSubProperties;
 
-        public CommentSpringBootPropertyKeyVisitor(String propertyKey, String comment, Boolean commentOutProperty) {
+        public CommentSpringBootPropertyKeyVisitor(String propertyKey, String comment, Boolean commentOutProperty,
+                boolean includeSubProperties) {
             this.propertyKey = propertyKey;
             this.comment = comment;
             this.commentOutProperty = commentOutProperty;
+            this.includeSubProperties = includeSubProperties;
         }
 
         @Override
@@ -83,20 +104,62 @@ public class CommentSpringBootProperty extends Recipe {
                 return null;
             }
 
-            return switch (tree) {
-                case Yaml.Documents yamlTree -> getYamlVisitor().visit(yamlTree, ctx);
-                case Properties.File propertiesTree -> getPropertiesVisitor().visit(propertiesTree, ctx);
-                default -> tree;
-            };
+            Tree result = tree;
+            for (String key : includeSubProperties ? matchingKeys(tree) : Set.of(propertyKey)) {
+                result = switch (result) {
+                    case Yaml.Documents yamlTree -> getYamlVisitor(key).visit(yamlTree, ctx);
+                    case Properties.File propertiesTree -> getPropertiesVisitor(key).visit(propertiesTree, ctx);
+                    case null, default -> result;
+                };
+            }
+            return result;
         }
 
-        private TreeVisitor<?, ExecutionContext> getYamlVisitor() {
+        /**
+         * The keys in the file for the property itself and the ones nested under it. In YAML, a key with nested
+         * ones stands for all of them.
+         */
+        private Set<String> matchingKeys(Tree tree) {
+            Set<String> keys = new LinkedHashSet<>();
+            if (tree instanceof Properties.File file) {
+                for (Properties.Content content : file.getContent()) {
+                    if (content instanceof Properties.Entry entry && matches(entry.getKey())) {
+                        keys.add(entry.getKey());
+                    }
+                }
+            }
+            else if (tree instanceof Yaml.Documents documents) {
+                documents.getDocuments().forEach(document -> collectMatchingKeys(document.getBlock(), "", keys));
+            }
+            return keys;
+        }
+
+        private void collectMatchingKeys(Yaml.Block block, String prefix, Set<String> keys) {
+            if (!(block instanceof Yaml.Mapping mapping)) {
+                return;
+            }
+            for (Yaml.Mapping.Entry entry : mapping.getEntries()) {
+                String key = prefix + entry.getKey().getValue();
+                if (matches(key)) {
+                    keys.add(key);
+                }
+                else {
+                    collectMatchingKeys(entry.getValue(), key + ".", keys);
+                }
+            }
+        }
+
+        private boolean matches(String key) {
+            return key.equals(propertyKey) || key.startsWith(propertyKey + ".") || key.startsWith(propertyKey + "[");
+        }
+
+        private TreeVisitor<?, ExecutionContext> getYamlVisitor(String propertyKey) {
             Recipe yamlRecipe = new org.openrewrite.yaml.CommentOutProperty(
                     propertyKey, comment, commentOutProperty);
             return yamlRecipe.getVisitor();
         }
 
-        private TreeVisitor<?, ExecutionContext> getPropertiesVisitor() {
+        private TreeVisitor<?, ExecutionContext> getPropertiesVisitor(String propertyKey) {
             Recipe propertiesRecipe = new org.openrewrite.properties.AddPropertyComment(
                     propertyKey, comment, commentOutProperty);
             return propertiesRecipe.getVisitor();
@@ -109,12 +172,12 @@ public class CommentSpringBootProperty extends Recipe {
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         CommentSpringBootProperty that = (CommentSpringBootProperty) o;
-        return Objects.equals(propertyKey, that.propertyKey) && Objects.equals(comment, that.comment) && Objects.equals(commentOutProperty, that.commentOutProperty);
+        return Objects.equals(propertyKey, that.propertyKey) && Objects.equals(comment, that.comment) && Objects.equals(commentOutProperty, that.commentOutProperty) && Objects.equals(includeSubProperties, that.includeSubProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), propertyKey, comment, commentOutProperty);
+        return Objects.hash(super.hashCode(), propertyKey, comment, commentOutProperty, includeSubProperties);
     }
 
     @Override
@@ -123,6 +186,7 @@ public class CommentSpringBootProperty extends Recipe {
                 "propertyKey='" + propertyKey + '\'' +
                 ", comment='" + comment + '\'' +
                 ", commentOutProperty=" + commentOutProperty +
+                ", includeSubProperties=" + includeSubProperties +
                 '}';
     }
 

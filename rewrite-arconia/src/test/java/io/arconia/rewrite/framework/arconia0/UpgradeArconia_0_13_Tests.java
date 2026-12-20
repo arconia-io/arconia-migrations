@@ -25,6 +25,7 @@ class UpgradeArconia_0_13_Tests implements RewriteTest {
                 arconia.config.profiles.development=dev1, dev2, dev3
                 arconia.config.profiles.test=test1, test2
                 arconia.config.profiles.prod=prod1
+                arconia.config.profiles.production=prod2
                 """,
                 """
                 arconia.bootstrap.profiles.enabled=true
@@ -32,6 +33,8 @@ class UpgradeArconia_0_13_Tests implements RewriteTest {
                 arconia.test.profiles=test1, test2
                 # Removed. Use 'spring.profiles.active' to specify the profiles to activate in production mode.
                 # arconia.config.profiles.prod=prod1
+                # Removed. Use 'spring.profiles.active' to specify the profiles to activate in production mode.
+                # arconia.config.profiles.production=prod2
                 """,
                 s -> s.path("src/main/resources/application.properties")
             )

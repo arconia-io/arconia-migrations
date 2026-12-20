@@ -13,6 +13,7 @@ import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.jspecify.annotations.Nullable;
 import org.openrewrite.ExecutionContext;
@@ -46,6 +47,17 @@ public class MigrateArconiaBootstrapProperties extends ScanningRecipe<MigrateArc
             "arconia.bootstrap.profiles.enabled",
             "arconia.dev.profiles",
             "arconia.test.profiles");
+
+    /**
+     * The names the properties had in older releases. When the recipe runs after the ones renaming them, the scanner
+     * still sees the old names, since it runs on the original files before any recipe changes them.
+     */
+    private static final Map<String, String> OLD_PROPERTIES = Map.of(
+            "arconia.config.profiles.enabled", "arconia.bootstrap.profiles.enabled",
+            "arconia.config.profiles.development", "arconia.dev.profiles",
+            "arconia.config.profiles.test", "arconia.test.profiles",
+            "arconia.dev.profiles.development", "arconia.dev.profiles",
+            "arconia.dev.profiles.test", "arconia.test.profiles");
 
     private static final String ON_PROFILE_KEY = "spring.config.activate.on-profile";
 
@@ -108,15 +120,15 @@ public class MigrateArconiaBootstrapProperties extends ScanningRecipe<MigrateArc
                 String sourceSet = applicationConfig.group(1);
                 if (sourceFile instanceof Properties.File propertiesFile) {
                     for (Properties.Content content : propertiesFile.getContent()) {
-                        if (content instanceof Properties.Entry entry && BOOTSTRAP_PROPERTIES.contains(entry.getKey())) {
-                            recordEligibleValue(acc, sourceSet, entry.getKey(), entry.getValue().getText());
+                        if (content instanceof Properties.Entry entry && isBootstrapProperty(entry.getKey())) {
+                            recordEligibleValue(acc, sourceSet, currentKey(entry.getKey()), entry.getValue().getText());
                         }
                     }
                 }
                 else if (sourceFile instanceof Yaml.Documents documents) {
                     for (Yaml.Document document : documents.getDocuments()) {
                         if (!isProfileActivated(document)) {
-                            findBootstrapProperties(document).forEach((key, value) -> recordEligibleValue(acc, sourceSet, key, value));
+                            findBootstrapProperties(document).forEach((key, value) -> recordEligibleValue(acc, sourceSet, currentKey(key), value));
                         }
                     }
                 }
@@ -243,7 +255,7 @@ public class MigrateArconiaBootstrapProperties extends ScanningRecipe<MigrateArc
         List<Properties.Content> before = file.getContent();
         boolean[] firstRemoved = new boolean[1];
         List<Properties.Content> after = ListUtils.map(before, (index, content) -> {
-            if (!(content instanceof Properties.Entry entry) || !BOOTSTRAP_PROPERTIES.contains(entry.getKey())) {
+            if (!(content instanceof Properties.Entry entry) || !isBootstrapProperty(entry.getKey())) {
                 return content;
             }
             Properties.@Nullable Content result;
@@ -255,7 +267,7 @@ public class MigrateArconiaBootstrapProperties extends ScanningRecipe<MigrateArc
                 result = mark(entry, PLACEHOLDER_MESSAGE);
             }
             else {
-                Set<String> values = eligibleValues(acc, sourceSet, entry.getKey());
+                Set<String> values = eligibleValues(acc, sourceSet, currentKey(entry.getKey()));
                 if (values.size() > 1) {
                     result = mark(entry, CONFLICT_MESSAGE);
                 }
@@ -297,10 +309,10 @@ public class MigrateArconiaBootstrapProperties extends ScanningRecipe<MigrateArc
                     else if (containsPlaceholder(value)) {
                         messagesByKey.put(key, PLACEHOLDER_MESSAGE);
                     }
-                    else if (eligibleValues(acc, sourceSet, key).size() > 1) {
+                    else if (eligibleValues(acc, sourceSet, currentKey(key)).size() > 1) {
                         messagesByKey.put(key, CONFLICT_MESSAGE);
                     }
-                    else if (eligibleValues(acc, sourceSet, key).size() == 1) {
+                    else if (eligibleValues(acc, sourceSet, currentKey(key)).size() == 1) {
                         // Migrated to META-INF/arconia-bootstrap.properties.
                         keysToDelete.add(key);
                     }
@@ -327,7 +339,7 @@ public class MigrateArconiaBootstrapProperties extends ScanningRecipe<MigrateArc
 
     private static Map<String, String> findBootstrapProperties(Yaml.Document document) {
         Map<String, String> found = new LinkedHashMap<>();
-        collectProperties(document.getBlock(), "", BOOTSTRAP_PROPERTIES, found);
+        collectProperties(document.getBlock(), "", Stream.concat(BOOTSTRAP_PROPERTIES.stream(), OLD_PROPERTIES.keySet().stream()).toList(), found);
         return found;
     }
 
@@ -341,11 +353,9 @@ public class MigrateArconiaBootstrapProperties extends ScanningRecipe<MigrateArc
         }
         for (Yaml.Mapping.Entry entry : mapping.getEntries()) {
             String key = prefix.isEmpty() ? entry.getKey().getValue() : prefix + "." + entry.getKey().getValue();
-            if (keys.contains(key)) {
-                String value = scalarValue(entry.getValue());
-                if (value != null) {
-                    found.put(key, value);
-                }
+            String value = keys.contains(key) ? scalarValue(entry.getValue()) : null;
+            if (value != null) {
+                found.put(key, value);
             }
             else {
                 collectProperties(entry.getValue(), key, keys, found);
@@ -368,6 +378,14 @@ public class MigrateArconiaBootstrapProperties extends ScanningRecipe<MigrateArc
             return String.join(",", items);
         }
         return null;
+    }
+
+    private static boolean isBootstrapProperty(String key) {
+        return BOOTSTRAP_PROPERTIES.contains(key) || OLD_PROPERTIES.containsKey(key);
+    }
+
+    private static String currentKey(String key) {
+        return OLD_PROPERTIES.getOrDefault(key, key);
     }
 
     private static boolean containsPlaceholder(String value) {

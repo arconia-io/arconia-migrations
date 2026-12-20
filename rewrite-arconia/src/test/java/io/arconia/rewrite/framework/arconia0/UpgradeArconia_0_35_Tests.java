@@ -129,7 +129,8 @@ class UpgradeArconia_0_35_Tests implements RewriteTest {
                         """
                         # Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation.
                         # arconia.dev.services.redis.ssl.enabled=true
-                        arconia.dev.services.redis.ssl.pem.keystore.certificate=classpath:certs/redis.crt
+                        # Removed. Dev Services no longer support SSL. Check the What's New page in the Arconia documentation.
+                        # arconia.dev.services.redis.ssl.pem.keystore.certificate=classpath:certs/redis.crt
                         spring.application.name=demo
                         """,
                         s -> s.path("src/main/resources/application.properties")),

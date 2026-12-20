@@ -16,6 +16,14 @@ recipeList:
       artifactId: "*"
       newVersion: 0.18.x
 
+  # Rename Packages
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: io.arconia.openinference.observation.autoconfigure
+      newPackageName: io.arconia.openinference.observation.autoconfigure.ai
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: io.arconia.openinference.observation.instrumentation
+      newPackageName: io.arconia.openinference.observation.instrumentation.ai
+
   # Rename Properties
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
       oldPropertyKey: "arconia.observability.openinference.enabled"

@@ -9,12 +9,6 @@ preconditions:
   - org.openrewrite.Singleton
 recipeList:
   - io.arconia.rewrite.framework.UpgradeArconia_0_10
-  # Dependency Versions
-  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
-      groupId: io.arconia
-      artifactId: "*"
-      newVersion: 0.11.x
-      overrideManagedVersion: false
 
   # Dependency Changes
   - org.openrewrite.java.dependencies.ChangeDependency:
@@ -22,6 +16,14 @@ recipeList:
       oldArtifactId: arconia-dev-services-opentelemetry-lgtm
       newGroupId: io.arconia
       newArtifactId: arconia-dev-services-lgtm
+      newVersion: 0.11.x
+
+  # Dependency Versions
+  - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
+      groupId: io.arconia
+      artifactId: "*"
+      newVersion: 0.11.x
+      overrideManagedVersion: false
 
   # Property Key Changes
   - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
@@ -78,6 +80,8 @@ recipeList:
       newPropertyValue: "never"
 
   # Comment Out Deprecated Properties
+  - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
+      propertyKey: "arconia.dev.services.redis.edition"
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:
       propertyKey: "arconia.dev.services.redis.stack.environment"
   - io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty:

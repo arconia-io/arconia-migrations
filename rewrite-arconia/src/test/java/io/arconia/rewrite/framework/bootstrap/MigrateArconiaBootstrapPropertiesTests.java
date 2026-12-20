@@ -314,4 +314,36 @@ class MigrateArconiaBootstrapPropertiesTests implements RewriteTest {
         );
     }
 
+    @Test
+    void migrateOldPropertyNames() {
+        rewriteRun(
+                //language=yaml
+                yaml(
+                        """
+                        arconia:
+                          dev:
+                            profiles:
+                              development: local
+                              test: itest
+                        spring:
+                          application:
+                            name: demo
+                        """,
+                        """
+                        spring:
+                          application:
+                            name: demo
+                        """,
+                        s -> s.path("src/main/resources/application.yml")),
+                //language=properties
+                properties(
+                        null,
+                        """
+                        arconia.dev.profiles=local
+                        arconia.test.profiles=itest
+                        """,
+                        s -> s.path("src/main/resources/META-INF/arconia-bootstrap.properties"))
+        );
+    }
+
 }

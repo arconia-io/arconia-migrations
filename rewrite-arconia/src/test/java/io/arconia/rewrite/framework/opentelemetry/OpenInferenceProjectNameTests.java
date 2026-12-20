@@ -179,4 +179,42 @@ class OpenInferenceProjectNameTests implements RewriteTest {
         );
     }
 
+    @Test
+    void movesProjectNameToResourceAttributeWithTheModuleNameBefore_0_27() {
+        rewriteRun(
+                mavenProject("project",
+                        //language=groovy
+                        buildGradle(
+                                """
+                                plugins {
+                                    id "java-library"
+                                }
+
+                                repositories {
+                                    mavenCentral()
+                                }
+
+                                dependencies {
+                                    implementation "io.arconia:arconia-opentelemetry-spring-boot-starter:0.26.0"
+                                    implementation "io.arconia:arconia-openinference-semantic-conventions:0.26.0"
+                                }
+                                """
+                        ),
+                        srcMainResources(
+                                //language=properties
+                                properties(
+                                        """
+                                        spring.application.name=demo
+                                        arconia.observations.conventions.openinference.ai.project-name=my-app
+                                        """,
+                                        """
+                                        spring.application.name=demo
+                                        arconia.otel.resource.attributes.openinference.project.name=my-app
+                                        """,
+                                        s -> s.path("application.properties")
+                                )
+                        ))
+        );
+    }
+
 }

@@ -40,4 +40,47 @@ class UpgradeArconia_0_29_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void sharedPropertyRemovedFromDevServicesNotSupportingSharing() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.dev.services.artemis.shared=true
+                        arconia.dev.services.postgresql.shared=true
+                        """,
+                        """
+                        arconia.dev.services.artemis.shared=true
+                        # Removed. The container is not reused by default. Check the Dev Services documentation for how to keep it running across restarts.
+                        # arconia.dev.services.postgresql.shared=true
+                        """,
+                        s -> s.path("src/main/resources/application.properties"))
+        );
+    }
+
+    @Test
+    void bootstrapPropertiesFromBefore_0_13() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.config.profiles.enabled=false
+                        arconia.config.profiles.development=local
+                        spring.application.name=demo
+                        """,
+                        """
+                        spring.application.name=demo
+                        """,
+                        s -> s.path("src/main/resources/application.properties")),
+                //language=properties
+                properties(
+                        null,
+                        """
+                        arconia.bootstrap.profiles.enabled=false
+                        arconia.dev.profiles=local
+                        """,
+                        s -> s.path("src/main/resources/META-INF/arconia-bootstrap.properties"))
+        );
+    }
+
 }

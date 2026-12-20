@@ -436,4 +436,36 @@ class UpgradeArconia_0_27_Tests implements RewriteTest {
         );
     }
 
+    @Test
+    void observationMicrometerTypePropertyDisablesOpenInference() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.observations.conventions.type=micrometer
+                        """,
+                        """
+                        arconia.observations.conventions.openinference.ai.enabled=false
+                        """,
+                        s -> s.path("src/main/resources/application.properties")),
+                //language=yaml
+                yaml(
+                        """
+                        arconia:
+                          observations:
+                            conventions:
+                              type: micrometer
+                        """,
+                        """
+                        arconia:
+                          observations:
+                            conventions:
+                              openinference:
+                                ai:
+                                  enabled: false
+                        """,
+                        s -> s.path("src/main/resources/application.yml"))
+        );
+    }
+
 }

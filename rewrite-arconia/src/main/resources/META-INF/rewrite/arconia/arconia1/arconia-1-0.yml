@@ -10,6 +10,20 @@ preconditions:
 recipeList:
   - io.arconia.rewrite.framework.UpgradeArconia_0_35
 
+  # Dependency Changes
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: io.arconia
+      artifactId: arconia-dev-services-oidc
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: io.arconia
+      artifactId: arconia-dev-services-pulsar
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.arconia
+      oldArtifactId: arconia-dev-services-oracle-xe
+      newGroupId: io.arconia
+      newArtifactId: arconia-dev-services-oracle
+      newVersion: 1.0.x
+
   # Dependency Versions
   - org.openrewrite.java.dependencies.UpgradeDependencyVersion:
       groupId: io.arconia
@@ -19,7 +33,26 @@ recipeList:
   # Core - The BootstrapMode.isDev() and isTest() methods are removed
   - io.arconia.rewrite.framework.bootstrap.UseBootstrapModeDetectMethod
 
-  # Dev Services - The OIDC module is now part of the Keycloak Dev Service
-  - org.openrewrite.java.dependencies.RemoveDependency:
-      groupId: io.arconia
-      artifactId: arconia-dev-services-oidc
+  # Dev Services - The Oracle XE Dev Service is replaced by the Oracle one, which runs Oracle Database Free
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.arconia.dev.services.oracle.xe.OracleXeDevServicesAutoConfiguration
+      newFullyQualifiedTypeName: io.arconia.dev.services.oracle.OracleDevServicesAutoConfiguration
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.arconia.dev.services.oracle.xe.OracleXeDevServicesProperties
+      newFullyQualifiedTypeName: io.arconia.dev.services.oracle.OracleDevServicesProperties
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.oracle-xe.image-name"
+      comment: "Removed. The Oracle Dev Service runs Oracle Database Free, which needs another image than Oracle XE. Use 'arconia.dev.services.oracle.image-name' to set your own."
+  - io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey:
+      oldPropertyKey: "arconia.dev.services.oracle-xe"
+      newPropertyKey: "arconia.dev.services.oracle"
+      includeSubProperties: true
+
+  # Dev Services - The Pulsar Dev Service is removed
+  - io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty:
+      propertyKey: "arconia.dev.services.pulsar"
+      comment: "Removed. Arconia no longer provides a Pulsar Dev Service. Check the What's New page in the Arconia documentation."
+      includeSubProperties: true
+
+  # Testcontainers - The Langfuse container returns the base URL of the OTLP endpoint
+  - io.arconia.rewrite.framework.testcontainers.UseLangfuseOtlpHttpUrl

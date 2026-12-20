@@ -261,4 +261,22 @@ class MigrateGenAiContentCapturePropertiesTests implements RewriteTest {
         );
     }
 
+    @Test
+    void ignoresDestinationForOtherFlavors() {
+        rewriteRun(
+                //language=properties
+                properties(
+                        """
+                        arconia.observations.conventions.opentelemetry.ai.flavor=langsmith
+                        arconia.observations.conventions.opentelemetry.ai.capture-message-content=true
+                        arconia.observations.conventions.opentelemetry.ai.inference-content-destination=span-events
+                        """,
+                        """
+                        arconia.observations.conventions.opentelemetry.ai.flavor=langsmith
+                        arconia.observations.conventions.opentelemetry.ai.capture-content=span-attributes
+                        """,
+                        s -> s.path("src/main/resources/application.properties"))
+        );
+    }
+
 }

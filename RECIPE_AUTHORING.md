@@ -137,6 +137,15 @@ test time. After changing `recipeDependencies`, regenerate and commit them:
 
 For a recipe that migrates from one library version to another, the test parser must resolve the _before_ API while a `JavaTemplate` resolves against the _after_ API. Keep those on the correct classpath (before → parser/`testParserClasspath`, after → the recipe's `classpathFromResources`) rather than mixing both versions of the same artifact into one classpath.
 
+## Renaming modules
+
+When a release renames a module, compose `ChangeDependency` **before** the `UpgradeDependencyVersion` of the same release, and set its `newVersion` to that release:
+
+* Without `newVersion`, builds that declare the version of each dependency end up with the new name at the old version, which doesn't exist, and later upgrades can't move it.
+* After the version upgrade, the BOM no longer manages the old name, so Gradle builds importing the BOM get an explicit version added to the dependency.
+
+Removals go before the version upgrade too. Each recipe must be correct both as the final target and as a step towards a later release, so test a rename with the recipe of its own release (see `RenamedModulesTests`).
+
 ## Testing recipes
 
 Tests implement OpenRewrite's `RewriteTest`. Set the recipe under test once in `defaults`, then assert before/after with the source-spec helpers:

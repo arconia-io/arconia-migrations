@@ -105,6 +105,11 @@ _Example:_ `This property is deprecated and will be removed in future versions.`
 | Boolean
 | no
 | Whether to comment out the property. Defaults to `true`.
+| `includeSubProperties`
+| Boolean
+| no
+| Whether to also comment the properties nested under the property key, such as `<key>.name` and `<key>[0]`. Defaults to `false`, so that in properties files and flat YAML keys only the property key itself is commented.
+
 |===
 
 *Example*

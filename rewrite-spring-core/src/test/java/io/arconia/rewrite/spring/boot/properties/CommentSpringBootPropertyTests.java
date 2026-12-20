@@ -121,4 +121,67 @@ class CommentSpringBootPropertyTests implements RewriteTest {
         );
     }
 
+    @Test
+    void includeSubProperties() {
+        rewriteRun(
+                spec -> spec.recipe(new CommentSpringBootProperty(
+                        "arconia.feature.toggle",
+                        "This property has been removed from this version",
+                        true,
+                        true)),
+                //language=properties
+                properties(
+                        """
+                        arconia.feature.toggle=true
+                        arconia.feature.toggle.name=demo
+                        arconia.feature.toggle[0]=first
+                        arconia.feature.toggles=other
+                        """,
+                        """
+                        # This property has been removed from this version
+                        # arconia.feature.toggle=true
+                        # This property has been removed from this version
+                        # arconia.feature.toggle.name=demo
+                        # This property has been removed from this version
+                        # arconia.feature.toggle[0]=first
+                        arconia.feature.toggles=other
+                        """,
+                        s -> s.path("src/main/resources/application.properties")),
+                //language=yaml
+                yaml(
+                        """
+                        arconia:
+                          feature:
+                            toggle:
+                              name: demo
+                              size: 1
+                            tier: platinum
+                        """,
+                        """
+                        arconia:
+                          feature:
+                            # This property has been removed from this version
+                            # toggle:
+                            #   name: demo
+                            #   size: 1
+                            tier: platinum
+                        """,
+                        s -> s.path("src/main/resources/application.yml")),
+                //language=yaml
+                yaml(
+                        """
+                        arconia.feature.tier: platinum
+                        arconia.feature.toggle.name: demo
+                        arconia.feature.size: 1
+                        """,
+                        """
+                        arconia.feature.tier: platinum
+                        # This property has been removed from this version
+                        # arconia.feature.toggle.name: demo
+                        arconia.feature.size: 1
+                        """,
+                        s -> s.path("src/main/resources/application-flat.yml"))
+        );
+    }
+
 }
