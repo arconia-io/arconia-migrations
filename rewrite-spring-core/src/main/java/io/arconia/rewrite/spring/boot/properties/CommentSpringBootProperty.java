@@ -9,15 +9,25 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import org.jspecify.annotations.Nullable;
 import org.openrewrite.ExecutionContext;
 import org.openrewrite.Option;
-import org.openrewrite.Preconditions;
 import org.openrewrite.Recipe;
 import org.openrewrite.Tree;
 import org.openrewrite.TreeVisitor;
+import org.openrewrite.java.tree.J;
 import org.openrewrite.properties.tree.Properties;
 import org.openrewrite.yaml.tree.Yaml;
 
+import io.arconia.rewrite.spring.boot.properties.trait.DynamicPropertyRegistration;
+import io.arconia.rewrite.spring.boot.properties.trait.InlinedTestProperties;
+import io.arconia.rewrite.spring.boot.properties.trait.PropertyCondition;
+import io.arconia.rewrite.spring.boot.properties.trait.PropertyPlaceholders;
+
 /**
- * Comment a property in Spring Boot configuration files, including YAML and properties files.
+ * Comment a property in Spring Boot configuration files, including YAML and properties files, and in the places in
+ * Java code that refer to it: the properties set inline by test annotations such as {@code @SpringBootTest},
+ * the placeholders in annotations such as {@code @Value}, the properties registered through a
+ * {@code DynamicPropertyRegistry}, and the conditions of {@code @ConditionalOnProperty}.
+ * <p>
+ * In Java code, the comment is put before the string literal holding the key, and the code is never commented out.
  * <p>
  * This recipe is a convenient wrapper around the existing {@link org.openrewrite.yaml.CommentOutProperty} and
  * {@link org.openrewrite.properties.AddPropertyComment} recipes, allowing you to add a comment
@@ -72,15 +82,38 @@ public class CommentSpringBootProperty extends Recipe {
 
     @Override
     public String getDescription() {
-        return "Add a comment to a property in Spring Boot configuration files. Optionally, comment out the property itself.";
+        return "Add a comment to a property in Spring Boot configuration files and to the Java code that refers to it, such as " +
+                "test annotations, `@Value` placeholders, dynamic test properties, and `@ConditionalOnProperty` conditions. " +
+                "Optionally, comment out the property itself in the configuration files.";
     }
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {
-        return Preconditions.check(
-                new FindSpringBootConfigFiles(null).getVisitor(),
+        PropertyKeyMatcher keyMatcher = new PropertyKeyMatcher(propertyKey, false, Boolean.TRUE.equals(includeSubProperties));
+        return JavaPropertyReferences.visitor(null,
                 new CommentSpringBootPropertyKeyVisitor(propertyKey, comment, commentOutProperty,
-                        Boolean.TRUE.equals(includeSubProperties)));
+                        Boolean.TRUE.equals(includeSubProperties)),
+                keyMatcher, () -> new JavaPropertyReferences.Visitor() {
+                    @Override
+                    protected J.Annotation visitTestProperties(InlinedTestProperties properties, ExecutionContext ctx) {
+                        return properties.comment(keyMatcher, comment);
+                    }
+
+                    @Override
+                    protected J.Annotation visitCondition(PropertyCondition condition, ExecutionContext ctx) {
+                        return condition.comment(keyMatcher, comment);
+                    }
+
+                    @Override
+                    protected J.Literal visitPlaceholders(PropertyPlaceholders placeholders, ExecutionContext ctx) {
+                        return placeholders.getKeys().stream().anyMatch(keyMatcher) ? placeholders.comment(comment) : placeholders.getTree();
+                    }
+
+                    @Override
+                    protected J visitRegistration(DynamicPropertyRegistration registration, ExecutionContext ctx) {
+                        return keyMatcher.test(registration.getKey()) ? registration.comment(comment) : registration.getTree();
+                    }
+                });
     }
 
     private static class CommentSpringBootPropertyKeyVisitor extends TreeVisitor<Tree, ExecutionContext> {

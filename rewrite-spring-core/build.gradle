@@ -10,6 +10,7 @@ dependencies {
     implementation "org.slf4j:slf4j-api:${slf4jVersion}"
 
     // OpenRewrite Core
+    implementation "org.openrewrite:rewrite-java"
     implementation "org.openrewrite:rewrite-properties"
     implementation "org.openrewrite:rewrite-yaml"
 
@@ -25,6 +26,15 @@ dependencies {
     testImplementation "org.openrewrite.gradle.tooling:model"
 
     testRuntimeOnly gradleApi()
+}
+
+recipeDependencies {
+    testParserClasspath "org.springframework:spring-beans:7.0.+"
+    testParserClasspath "org.springframework:spring-context:7.0.+"
+    testParserClasspath "org.springframework:spring-test:7.0.+"
+    testParserClasspath "org.springframework.boot:spring-boot-autoconfigure:4.0.+"
+    testParserClasspath "org.springframework.boot:spring-boot-test:4.0.+"
+    testParserClasspath "org.springframework.boot:spring-boot-webmvc-test:4.0.+"
 }
 
 publishing {

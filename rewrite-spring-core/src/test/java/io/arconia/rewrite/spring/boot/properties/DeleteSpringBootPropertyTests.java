@@ -7,6 +7,7 @@ import org.openrewrite.DocumentExample;
 import org.openrewrite.test.RecipeSpec;
 import org.openrewrite.test.RewriteTest;
 
+import static org.openrewrite.java.Assertions.java;
 import static org.openrewrite.properties.Assertions.properties;
 import static org.openrewrite.yaml.Assertions.yaml;
 
@@ -92,6 +93,121 @@ class DeleteSpringBootPropertyTests implements RewriteTest {
                         arconia.modes.name=scifi
                         """,
                         s -> s.path("src/main/resources/application.properties"))
+        );
+    }
+
+    @Test
+    void javaTestPropertiesAndDynamicProperties() {
+        rewriteRun(
+                spec -> spec.parser(SpringJavaParser.create()),
+                //language=java
+                java(
+                        """
+                        import org.springframework.boot.test.context.SpringBootTest;
+                        import org.springframework.test.context.DynamicPropertyRegistry;
+                        import org.springframework.test.context.DynamicPropertySource;
+
+                        @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+                                properties = { "server.port=0", "arconia.modes.name=dev" })
+                        class DemoTests {
+                            @DynamicPropertySource
+                            static void properties(DynamicPropertyRegistry registry) {
+                                registry.add("arconia.modes.name", () -> "dev");
+                                registry.add("server.port", () -> 0);
+                            }
+                        }
+                        """,
+                        """
+                        import org.springframework.boot.test.context.SpringBootTest;
+                        import org.springframework.test.context.DynamicPropertyRegistry;
+                        import org.springframework.test.context.DynamicPropertySource;
+
+                        @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+                                properties = { "server.port=0" })
+                        class DemoTests {
+                            @DynamicPropertySource
+                            static void properties(DynamicPropertyRegistry registry) {
+                                registry.add("server.port", () -> 0);
+                            }
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void javaTestPropertyAttributeRemovedWhenEmpty() {
+        rewriteRun(
+                spec -> spec.parser(SpringJavaParser.create()),
+                //language=java
+                java(
+                        """
+                        import org.springframework.boot.test.context.SpringBootTest;
+                        import org.springframework.test.context.TestPropertySource;
+
+                        @SpringBootTest(properties = "arconia.modes.name=dev", webEnvironment = SpringBootTest.WebEnvironment.MOCK)
+                        @TestPropertySource(properties = { "arconia.modes.name=dev" })
+                        class DemoTests {
+                        }
+                        """,
+                        """
+                        import org.springframework.boot.test.context.SpringBootTest;
+                        import org.springframework.test.context.TestPropertySource;
+
+                        @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
+                        @TestPropertySource
+                        class DemoTests {
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void javaOnlyWithValue() {
+        rewriteRun(
+                spec -> spec.recipe(new DeleteSpringBootProperty("arconia.modes.name", true, List.of(), "dev"))
+                        .parser(SpringJavaParser.create()),
+                //language=java
+                java(
+                        """
+                        import org.springframework.test.context.DynamicPropertyRegistry;
+                        import org.springframework.test.context.TestPropertySource;
+
+                        @TestPropertySource(properties = \"""
+                                arconia.modes.name=dev
+                                server.port=0
+                                \""")
+                        class DevTests {
+                            static void properties(DynamicPropertyRegistry registry) {
+                                registry.add("arconia.modes.name", () -> "dev");
+                            }
+                        }
+                        """,
+                        """
+                        import org.springframework.test.context.DynamicPropertyRegistry;
+                        import org.springframework.test.context.TestPropertySource;
+
+                        @TestPropertySource(properties = \"""
+                                server.port=0
+                                \""")
+                        class DevTests {
+                            static void properties(DynamicPropertyRegistry registry) {
+                                registry.add("arconia.modes.name", () -> "dev");
+                            }
+                        }
+                        """
+                ),
+                //language=java
+                java(
+                        """
+                        import org.springframework.test.context.TestPropertySource;
+
+                        @TestPropertySource(properties = "arconia.modes.name=prod")
+                        class ProdTests {
+                        }
+                        """
+                )
         );
     }
 

@@ -10,25 +10,30 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import org.jspecify.annotations.Nullable;
 import org.openrewrite.ExecutionContext;
 import org.openrewrite.Option;
-import org.openrewrite.Preconditions;
 import org.openrewrite.Recipe;
 import org.openrewrite.Tree;
 import org.openrewrite.TreeVisitor;
 import org.openrewrite.internal.ListUtils;
+import org.openrewrite.java.tree.J;
 import org.openrewrite.properties.search.FindProperties;
 import org.openrewrite.properties.tree.Properties;
 import org.openrewrite.yaml.search.FindProperty;
 import org.openrewrite.yaml.tree.Yaml;
 
+import io.arconia.rewrite.spring.boot.properties.trait.DynamicPropertyRegistration;
+import io.arconia.rewrite.spring.boot.properties.trait.InlinedTestProperties;
+
 /**
- * Deletes a property in Spring Boot configuration files, including YAML and properties files.
+ * Deletes a property in Spring Boot configuration files, including YAML and properties files, and in the Java code
+ * that sets it: the properties set inline by test annotations such as {@code @SpringBootTest}, and the properties
+ * registered through a {@code DynamicPropertyRegistry} when no value is required.
  * <p>
  * This recipe is a convenient wrapper around the existing {@link org.openrewrite.yaml.DeleteProperty} and
  * {@link org.openrewrite.properties.DeleteProperty} recipes, allowing you to delete a property
  * in Spring Boot configuration files at once, without needing to specify the file format.
  * <p>
  * It relies on the {@link FindSpringBootConfigFiles} recipe to find the relevant configuration files based on
- * the provided path matchers.
+ * the provided path matchers. When path matchers are provided, Java code is left as it is.
  */
 public class DeleteSpringBootProperty extends Recipe {
 
@@ -80,14 +85,28 @@ public class DeleteSpringBootProperty extends Recipe {
 
     @Override
     public String getDescription() {
-        return "Delete a property in Spring Boot configuration files. Optionally, only when it has a given value.";
+        return "Delete a property in Spring Boot configuration files and in the Java code that sets it, such as test annotations " +
+                "and dynamic test properties. Optionally, only when it has a given value.";
     }
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {
-        return Preconditions.check(
-                new FindSpringBootConfigFiles(pathExpressions).getVisitor(),
-                new DeleteSpringBootPropertyKeyVisitor(propertyKey, relaxedBinding, propertyValue));
+        PropertyKeyMatcher keyMatcher = new PropertyKeyMatcher(propertyKey, !Boolean.FALSE.equals(relaxedBinding), false);
+        return JavaPropertyReferences.visitor(pathExpressions,
+                new DeleteSpringBootPropertyKeyVisitor(propertyKey, relaxedBinding, propertyValue),
+                keyMatcher, () -> new JavaPropertyReferences.Visitor() {
+                    @Override
+                    protected J.Annotation visitTestProperties(InlinedTestProperties properties, ExecutionContext ctx) {
+                        return properties.map(property -> keyMatcher.matchesKey(property.key())
+                                && (propertyValue == null || propertyValue.equals(property.value())) ? null : property);
+                    }
+
+                    // The value of a dynamic property is only known when the test runs.
+                    @Override
+                    protected boolean removeRegistration(DynamicPropertyRegistration registration, ExecutionContext ctx) {
+                        return propertyValue == null && keyMatcher.matchesKey(registration.getKey());
+                    }
+                });
     }
 
     private static class DeleteSpringBootPropertyKeyVisitor extends TreeVisitor<Tree, ExecutionContext> {

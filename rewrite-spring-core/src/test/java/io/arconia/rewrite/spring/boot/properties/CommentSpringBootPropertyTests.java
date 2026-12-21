@@ -5,6 +5,7 @@ import org.openrewrite.DocumentExample;
 import org.openrewrite.test.RecipeSpec;
 import org.openrewrite.test.RewriteTest;
 
+import static org.openrewrite.java.Assertions.java;
 import static org.openrewrite.properties.Assertions.properties;
 import static org.openrewrite.yaml.Assertions.yaml;
 
@@ -181,6 +182,56 @@ class CommentSpringBootPropertyTests implements RewriteTest {
                         arconia.feature.size: 1
                         """,
                         s -> s.path("src/main/resources/application-flat.yml"))
+        );
+    }
+
+    @Test
+    void javaReferences() {
+        rewriteRun(
+                spec -> spec.parser(SpringJavaParser.create()),
+                //language=java
+                java(
+                        """
+                        import org.springframework.beans.factory.annotation.Value;
+                        import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+                        import org.springframework.boot.test.context.SpringBootTest;
+                        import org.springframework.test.context.DynamicPropertyRegistry;
+
+                        @SpringBootTest(properties = { "server.port=0", "arconia.feature.toggle=true" })
+                        class DemoTests {
+                            @Value("${arconia.feature.toggle:false}")
+                            boolean toggle;
+
+                            @ConditionalOnProperty(prefix = "arconia.feature", name = "toggle")
+                            static class Conditional {
+                            }
+
+                            static void properties(DynamicPropertyRegistry registry) {
+                                registry.add("arconia.feature.toggle", () -> true);
+                            }
+                        }
+                        """,
+                        """
+                        import org.springframework.beans.factory.annotation.Value;
+                        import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+                        import org.springframework.boot.test.context.SpringBootTest;
+                        import org.springframework.test.context.DynamicPropertyRegistry;
+
+                        @SpringBootTest(properties = { "server.port=0", /* This property has been removed from this version */ "arconia.feature.toggle=true" })
+                        class DemoTests {
+                            @Value(/* This property has been removed from this version */ "${arconia.feature.toggle:false}")
+                            boolean toggle;
+
+                            @ConditionalOnProperty(prefix = "arconia.feature", name = /* This property has been removed from this version */ "toggle")
+                            static class Conditional {
+                            }
+
+                            static void properties(DynamicPropertyRegistry registry) {
+                                registry.add(/* This property has been removed from this version */ "arconia.feature.toggle", () -> true);
+                            }
+                        }
+                        """
+                )
         );
     }
 

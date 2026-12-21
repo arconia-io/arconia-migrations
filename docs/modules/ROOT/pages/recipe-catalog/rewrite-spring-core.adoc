@@ -84,7 +84,7 @@ spring:
 === Add a comment to a Spring Boot configuration property
 `io.arconia.rewrite.spring.boot.properties.CommentSpringBootProperty`
 
-Add a comment to a property in Spring Boot configuration files. Optionally, comment out the property itself.
+Add a comment to a property in Spring Boot configuration files and to the Java code that refers to it, such as test annotations, `@Value` placeholders, dynamic test properties, and `@ConditionalOnProperty` conditions. Optionally, comment out the property itself in the configuration files.
 
 .Options
 [cols="2,1,1,4",options="header"]
@@ -137,7 +137,7 @@ arconia:
 === Change the value of a Spring Boot configuration property key
 `io.arconia.rewrite.spring.boot.properties.ChangeSpringBootPropertyValue`
 
-Change the value of a property in Spring Boot configuration files.
+Change the value of a property in Spring Boot configuration files and in the properties set inline by test annotations.
 
 .Options
 [cols="2,1,1,4",options="header"]
@@ -201,7 +201,7 @@ arconia:
 === Delete a Spring Boot configuration property
 `io.arconia.rewrite.spring.boot.properties.DeleteSpringBootProperty`
 
-Delete a property in Spring Boot configuration files. Optionally, only when it has a given value.
+Delete a property in Spring Boot configuration files and in the Java code that sets it, such as test annotations and dynamic test properties. Optionally, only when it has a given value.
 
 .Options
 [cols="2,1,1,4",options="header"]
@@ -338,7 +338,7 @@ demo:
 === Rename Spring Boot configuration property key
 `io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKey`
 
-Rename the key of a property in Spring Boot configuration files. If the new key is already in use, its value is kept and a different value of the old property is reported in a comment.
+Rename the key of a property in Spring Boot configuration files and in the Java code that refers to it, such as test annotations, `@Value` placeholders, dynamic test properties, and `@ConditionalOnProperty` conditions. If the new key is already in use, its value is kept and a different value of the old property is reported in a comment.
 
 .Options
 [cols="2,1,1,4",options="header"]
@@ -395,7 +395,7 @@ arconia:
 === Rename a Spring Boot configuration property key if its value matches
 `io.arconia.rewrite.spring.boot.properties.RenameSpringBootPropertyKeyIfValue`
 
-Rename the key of a property in Spring Boot configuration files when its current value matches the given value.
+Rename the key of a property in Spring Boot configuration files and in the properties set inline by test annotations when its current value matches the given value.
 
 .Options
 [cols="2,1,1,4",options="header"]

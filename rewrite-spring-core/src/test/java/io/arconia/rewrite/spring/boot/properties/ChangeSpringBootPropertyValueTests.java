@@ -7,6 +7,7 @@ import org.openrewrite.DocumentExample;
 import org.openrewrite.test.RecipeSpec;
 import org.openrewrite.test.RewriteTest;
 
+import static org.openrewrite.java.Assertions.java;
 import static org.openrewrite.properties.Assertions.properties;
 import static org.openrewrite.yaml.Assertions.yaml;
 
@@ -154,6 +155,109 @@ class ChangeSpringBootPropertyValueTests implements RewriteTest {
                         arconia.service.url=https://production.example.com/api
                         """,
                         s -> s.path("src/main/resources/application.properties"))
+        );
+    }
+
+    @Test
+    void javaTestProperties() {
+        rewriteRun(
+                spec -> spec.parser(SpringJavaParser.create()),
+                //language=java
+                java(
+                        """
+                        import org.springframework.boot.test.context.SpringBootTest;
+                        import org.springframework.test.context.DynamicPropertyRegistry;
+
+                        @SpringBootTest(properties = { "arconia.feature.toggle=true", "arconia.feature.other=true" })
+                        class DemoTests {
+                            static void properties(DynamicPropertyRegistry registry) {
+                                registry.add("arconia.feature.toggle", () -> "true");
+                            }
+                        }
+                        """,
+                        """
+                        import org.springframework.boot.test.context.SpringBootTest;
+                        import org.springframework.test.context.DynamicPropertyRegistry;
+
+                        @SpringBootTest(properties = { "arconia.feature.toggle=enabled", "arconia.feature.other=true" })
+                        class DemoTests {
+                            static void properties(DynamicPropertyRegistry registry) {
+                                registry.add("arconia.feature.toggle", () -> "true");
+                            }
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void javaTestPropertiesLeftAsIsWhenNewValueNeedsEscaping() {
+        rewriteRun(
+                spec -> spec.recipe(new ChangeSpringBootPropertyValue("arconia.feature.toggle", null, "say \"hi\" in C:\\tmp", null, null, null))
+                        .parser(SpringJavaParser.create()),
+                //language=java
+                java(
+                        """
+                        import org.springframework.boot.test.context.SpringBootTest;
+
+                        @SpringBootTest(properties = "arconia.feature.toggle=true")
+                        class DemoTests {
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void javaTestPropertiesWithRegex() {
+        rewriteRun(
+                spec -> spec.recipe(new ChangeSpringBootPropertyValue("arconia.*.image", "^postgres:(.+)$", "docker.io/postgres:$1", true, true, List.of()))
+                        .parser(SpringJavaParser.create()),
+                //language=java
+                java(
+                        """
+                        import org.springframework.test.context.TestPropertySource;
+
+                        @TestPropertySource(properties = { "arconia.postgres.image=postgres:18", "arconia.redis.image=redis:8" })
+                        class DemoTests {
+                        }
+                        """,
+                        """
+                        import org.springframework.test.context.TestPropertySource;
+
+                        @TestPropertySource(properties = { "arconia.postgres.image=docker.io/postgres:18", "arconia.redis.image=redis:8" })
+                        class DemoTests {
+                        }
+                        """
+                )
+        );
+    }
+
+    @Test
+    void javaTestPropertiesInTextBlockWithTrailingWhitespace() {
+        rewriteRun(
+                spec -> spec.parser(SpringJavaParser.create()),
+                //language=java
+                java(
+                        """
+                        import org.springframework.test.context.TestPropertySource;
+
+                        @TestPropertySource(properties = \"""
+                                arconia.feature.toggle=true\s\s
+                                \""")
+                        class DemoTests {
+                        }
+                        """,
+                        """
+                        import org.springframework.test.context.TestPropertySource;
+
+                        @TestPropertySource(properties = \"""
+                                arconia.feature.toggle=enabled\s\s
+                                \""")
+                        class DemoTests {
+                        }
+                        """
+                )
         );
     }
 

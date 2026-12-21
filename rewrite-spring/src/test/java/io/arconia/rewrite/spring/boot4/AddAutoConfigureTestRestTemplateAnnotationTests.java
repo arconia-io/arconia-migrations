@@ -281,4 +281,78 @@ class AddAutoConfigureTestRestTemplateAnnotationTests implements RewriteTest {
         );
     }
 
+    @Test
+    void existingAnnotationsKeepTheirFormatting() {
+        rewriteRun(
+            //language=java
+            java(
+                """
+                import org.springframework.beans.factory.annotation.Autowired;
+                import org.springframework.boot.resttestclient.TestRestTemplate;
+                import org.springframework.boot.test.context.SpringBootTest;
+                import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+
+                @SpringBootTest(webEnvironment = RANDOM_PORT,
+                \t\tproperties = { "server.error.include-message=ALWAYS", "management.endpoints.access.default=none" })
+                class MyControllerTest {
+                \t@Autowired
+                \tprivate TestRestTemplate testRestTemplate;
+                }
+                """,
+                """
+                import org.springframework.beans.factory.annotation.Autowired;
+                import org.springframework.boot.resttestclient.TestRestTemplate;
+                import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
+                import org.springframework.boot.test.context.SpringBootTest;
+                import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+
+                @AutoConfigureTestRestTemplate
+                @SpringBootTest(webEnvironment = RANDOM_PORT,
+                \t\tproperties = { "server.error.include-message=ALWAYS", "management.endpoints.access.default=none" })
+                class MyControllerTest {
+                \t@Autowired
+                \tprivate TestRestTemplate testRestTemplate;
+                }
+                """
+            )
+        );
+    }
+
+    @Test
+    void annotationInsertedBetweenExistingAnnotations() {
+        rewriteRun(
+            //language=java
+            java(
+                """
+                import org.springframework.beans.factory.annotation.Autowired;
+                import org.springframework.boot.resttestclient.TestRestTemplate;
+                import org.springframework.boot.test.context.SpringBootTest;
+                import org.springframework.test.context.ActiveProfiles;
+
+                @ActiveProfiles( "test" )
+                @SpringBootTest
+                public class MyControllerTest {
+                  @Autowired
+                  private TestRestTemplate testRestTemplate;
+                }
+                """,
+                """
+                import org.springframework.beans.factory.annotation.Autowired;
+                import org.springframework.boot.resttestclient.TestRestTemplate;
+                import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
+                import org.springframework.boot.test.context.SpringBootTest;
+                import org.springframework.test.context.ActiveProfiles;
+
+                @ActiveProfiles( "test" )
+                @AutoConfigureTestRestTemplate
+                @SpringBootTest
+                public class MyControllerTest {
+                  @Autowired
+                  private TestRestTemplate testRestTemplate;
+                }
+                """
+            )
+        );
+    }
+
 }

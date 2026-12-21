@@ -2,6 +2,7 @@ package io.arconia.rewrite.spring.boot.properties;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.regex.Pattern;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -9,15 +10,24 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import org.jspecify.annotations.Nullable;
 import org.openrewrite.ExecutionContext;
 import org.openrewrite.Option;
-import org.openrewrite.Preconditions;
 import org.openrewrite.Recipe;
 import org.openrewrite.Tree;
 import org.openrewrite.TreeVisitor;
+import org.openrewrite.internal.NameCaseConvention;
+import org.openrewrite.java.tree.J;
 import org.openrewrite.properties.tree.Properties;
 import org.openrewrite.yaml.tree.Yaml;
 
+import io.arconia.rewrite.spring.boot.properties.trait.DynamicPropertyRegistration;
+import io.arconia.rewrite.spring.boot.properties.trait.InlinedTestProperties;
+import io.arconia.rewrite.spring.boot.properties.trait.PropertyCondition;
+import io.arconia.rewrite.spring.boot.properties.trait.PropertyPlaceholders;
+
 /**
- * Renames a property key in Spring Boot configuration files, including YAML and properties files.
+ * Renames a property key in Spring Boot configuration files, including YAML and properties files, and in the places
+ * in Java code that refer to it: the properties set inline by test annotations such as {@code @SpringBootTest},
+ * the placeholders in annotations such as {@code @Value}, the properties registered through a
+ * {@code DynamicPropertyRegistry}, and the conditions of {@code @ConditionalOnProperty}.
  * <p>
  * This recipe is a convenient wrapper around the existing {@link org.openrewrite.yaml.ChangePropertyKey} and
  * {@link org.openrewrite.properties.ChangePropertyKey} recipes, allowing you to rename the key of a property
@@ -27,7 +37,7 @@ import org.openrewrite.yaml.tree.Yaml;
  * the dropped one is reported in a comment.
  * <p>
  * It relies on the {@link FindSpringBootConfigFiles} recipe to find the relevant configuration files based on
- * the provided path matchers.
+ * the provided path matchers. When path matchers are provided, Java code is left as it is.
  */
 public class RenameSpringBootPropertyKey extends Recipe {
 
@@ -84,15 +94,85 @@ public class RenameSpringBootPropertyKey extends Recipe {
 
     @Override
     public String getDescription() {
-        return "Rename the key of a property in Spring Boot configuration files. If the new key is already in use, its value is kept and a different value of the old property is reported in a comment.";
+        return "Rename the key of a property in Spring Boot configuration files and in the Java code that refers to it, " +
+                "such as test annotations, `@Value` placeholders, dynamic test properties, and `@ConditionalOnProperty` conditions. " +
+                "If the new key is already in use, its value is kept and a different value of the old property is reported in a comment.";
     }
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {
-        return Preconditions.check(
-                new FindSpringBootConfigFiles(pathExpressions).getVisitor(),
+        PropertyKeyMatcher keyMatcher = new PropertyKeyMatcher(oldPropertyKey, !Boolean.FALSE.equals(relaxedBinding),
+                Boolean.TRUE.equals(includeSubProperties));
+        return JavaPropertyReferences.visitor(pathExpressions,
                 new RenameSpringBootPropertyKeyVisitor(oldPropertyKey, newPropertyKey, relaxedBinding,
-                        Boolean.TRUE.equals(includeSubProperties)));
+                        Boolean.TRUE.equals(includeSubProperties)),
+                keyMatcher, () -> new RenameJavaPropertyReferencesVisitor(keyMatcher, newPropertyKey));
+    }
+
+    private static class RenameJavaPropertyReferencesVisitor extends JavaPropertyReferences.Visitor {
+
+        private final PropertyKeyMatcher keyMatcher;
+        private final String newPropertyKey;
+
+        RenameJavaPropertyReferencesVisitor(PropertyKeyMatcher keyMatcher, String newPropertyKey) {
+            this.keyMatcher = keyMatcher;
+            this.newPropertyKey = newPropertyKey;
+        }
+
+        @Override
+        protected J.Annotation visitTestProperties(InlinedTestProperties properties, ExecutionContext ctx) {
+            J.Annotation annotation = resolveCollision(properties);
+            return testProperties(annotation)
+                    .map(resolved -> resolved.map(property ->
+                            new InlinedTestProperties.Property(keyMatcher.rename(property.key(), newPropertyKey), property.value())))
+                    .orElse(annotation);
+        }
+
+        /**
+         * When the annotation already sets the new key, its value is kept and the old property is removed, like in
+         * the configuration files. A different value of the old property is reported in a comment.
+         */
+        private J.Annotation resolveCollision(InlinedTestProperties properties) {
+            // The same property in a different format is not a collision.
+            if (keyMatcher.matchesKey(newPropertyKey)) {
+                return properties.getTree();
+            }
+            List<InlinedTestProperties.Property> all = properties.getProperties();
+            Optional<InlinedTestProperties.Property> newProperty = all.stream().filter(property -> isNewKey(property.key())).findFirst();
+            Optional<InlinedTestProperties.Property> oldProperty = all.stream().filter(property -> keyMatcher.matchesKey(property.key())).findFirst();
+            if (newProperty.isEmpty() || oldProperty.isEmpty()) {
+                return properties.getTree();
+            }
+            J.Annotation annotation = properties.map(property -> keyMatcher.matchesKey(property.key()) ? null : property);
+            String oldValue = oldProperty.get().value();
+            if (oldValue.equals(newProperty.get().value())) {
+                return annotation;
+            }
+            return testProperties(annotation)
+                    .map(remaining -> remaining.comment(this::isNewKey, PropertyKeyCollisions.comment(keyMatcher.key(), oldValue)))
+                    .orElse(annotation);
+        }
+
+        private boolean isNewKey(String key) {
+            return keyMatcher.relaxedBinding() ? NameCaseConvention.equalsRelaxedBinding(key, newPropertyKey) : key.equals(newPropertyKey);
+        }
+
+        @Override
+        protected J.Annotation visitCondition(PropertyCondition condition, ExecutionContext ctx) {
+            return condition.renameKeys(key -> keyMatcher.rename(key, newPropertyKey));
+        }
+
+        @Override
+        protected J.Literal visitPlaceholders(PropertyPlaceholders placeholders, ExecutionContext ctx) {
+            return placeholders.renameKeys(key -> keyMatcher.rename(key, newPropertyKey));
+        }
+
+        @Override
+        protected J visitRegistration(DynamicPropertyRegistration registration, ExecutionContext ctx) {
+            String newKey = keyMatcher.rename(registration.getKey(), newPropertyKey);
+            return newKey.equals(registration.getKey()) ? registration.getTree() : registration.withKey(newKey);
+        }
+
     }
 
     private static class RenameSpringBootPropertyKeyVisitor extends TreeVisitor<Tree, ExecutionContext> {

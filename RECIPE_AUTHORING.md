@@ -91,6 +91,15 @@ Put these in the wrapper:
 
 The wrapper is then composed into the version aggregate recipe (for example `UpgradeSpringAi_1_0`). Because bespoke logic lives only in the wrapper, regenerating the generated file is always safe.
 
+The property building blocks also update the Java code that refers to a property, so neither the generator nor the wrapper needs anything extra for it:
+
+* `RenameSpringBootPropertyKey` renames the key in the properties set inline by test annotations (`@SpringBootTest`, `@TestPropertySource`, and the test slices), in `${...}` placeholders in annotations such as `@Value`, in `DynamicPropertyRegistry.add(...)` calls, and in `@ConditionalOnProperty`/`@ConditionalOnBooleanProperty` conditions.
+* `RenameSpringBootPropertyKeyIfValue` and `ChangeSpringBootPropertyValue` change the properties set inline by test annotations, the only Java code where the value is known.
+* `DeleteSpringBootProperty` removes the properties set inline by test annotations and, without a `propertyValue`, the `DynamicPropertyRegistry.add(...)` statements.
+* `CommentSpringBootProperty` puts the comment before the string literal holding the key, in all the places above, and never comments out Java code.
+
+Setting `pathExpressions` restricts a recipe to the matching configuration files and leaves Java code as it is.
+
 ## The `Singleton` precondition
 
 Every composite recipe (generated file, wrapper, and version aggregate) declares the `org.openrewrite.Singleton` precondition:

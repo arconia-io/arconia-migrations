@@ -1,7 +1,5 @@
 package io.arconia.rewrite.spring.boot4;
 
-import java.util.Comparator;
-
 import org.openrewrite.ExecutionContext;
 import org.openrewrite.Preconditions;
 import org.openrewrite.Recipe;
@@ -61,14 +59,11 @@ public class AddAutoConfigureRestTestClientAnnotation extends Recipe {
 
                     private J.ClassDeclaration addMissingAnnotation(J.ClassDeclaration c, ExecutionContext ctx) {
                         maybeAddImport(FQN_AUTO_CONFIGURE_REST_TEST_CLIENT);
-                        return JavaTemplate.builder("@" + AUTO_CONFIGURE_REST_TEST_CLIENT)
+                        JavaTemplate template = JavaTemplate.builder("@" + AUTO_CONFIGURE_REST_TEST_CLIENT)
                                 .imports(FQN_AUTO_CONFIGURE_REST_TEST_CLIENT)
                                 .javaParser(JavaParser.fromJavaVersion().classpathFromResources(ctx, "spring-boot-resttestclient-4.0"))
-                                .build()
-                                .apply(
-                                        getCursor(),
-                                        c.getCoordinates().addAnnotation(Comparator.comparing(J.Annotation::getSimpleName))
-                                );
+                                .build();
+                        return ClassAnnotations.add(c, getCursor(), template, FQN_AUTO_CONFIGURE_REST_TEST_CLIENT);
                     }
 
                     private boolean isApplicableClass(J.ClassDeclaration classDeclaration) {

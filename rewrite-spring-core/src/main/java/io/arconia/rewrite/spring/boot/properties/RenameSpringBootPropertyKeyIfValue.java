@@ -9,21 +9,24 @@ import org.jspecify.annotations.Nullable;
 import org.openrewrite.ExecutionContext;
 import org.openrewrite.InMemoryExecutionContext;
 import org.openrewrite.Option;
-import org.openrewrite.Preconditions;
 import org.openrewrite.Recipe;
 import org.openrewrite.Tree;
 import org.openrewrite.TreeVisitor;
+import org.openrewrite.java.tree.J;
 import org.openrewrite.properties.tree.Properties;
 import org.openrewrite.yaml.tree.Yaml;
 
+import io.arconia.rewrite.spring.boot.properties.trait.InlinedTestProperties;
+
 /**
- * Renames a property key in Spring Boot configuration files only when its current value matches a given value.
+ * Renames a property key in Spring Boot configuration files only when its current value matches a given value,
+ * including in the properties set inline by test annotations such as {@code @SpringBootTest}.
  * <p>
  * This is useful when the same property key is used for multiple purposes and only a value-specific subset
  * should be migrated to a new key name.
  * <p>
  * It relies on the {@link FindSpringBootConfigFiles} recipe to find the relevant configuration files based on
- * the provided path matchers.
+ * the provided path matchers. When path matchers are provided, Java code is left as it is.
  */
 public class RenameSpringBootPropertyKeyIfValue extends Recipe {
 
@@ -74,14 +77,23 @@ public class RenameSpringBootPropertyKeyIfValue extends Recipe {
 
     @Override
     public String getDescription() {
-        return "Rename the key of a property in Spring Boot configuration files when its current value matches the given value.";
+        return "Rename the key of a property in Spring Boot configuration files and in the properties set inline by test annotations " +
+                "when its current value matches the given value.";
     }
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {
-        return Preconditions.check(
-                new FindSpringBootConfigFiles(pathExpressions).getVisitor(),
-                new RenameIfValueVisitor(oldPropertyKey, propertyValue, newPropertyKey, relaxedBinding));
+        PropertyKeyMatcher keyMatcher = new PropertyKeyMatcher(oldPropertyKey, !Boolean.FALSE.equals(relaxedBinding), false);
+        return JavaPropertyReferences.visitor(pathExpressions,
+                new RenameIfValueVisitor(oldPropertyKey, propertyValue, newPropertyKey, relaxedBinding),
+                keyMatcher, () -> new JavaPropertyReferences.Visitor() {
+                    @Override
+                    protected J.Annotation visitTestProperties(InlinedTestProperties properties, ExecutionContext ctx) {
+                        return properties.map(property -> keyMatcher.matchesKey(property.key()) && propertyValue.equals(property.value())
+                                ? new InlinedTestProperties.Property(newPropertyKey, property.value())
+                                : property);
+                    }
+                });
     }
 
     private static class RenameIfValueVisitor extends TreeVisitor<Tree, ExecutionContext> {

@@ -7,6 +7,7 @@ import org.openrewrite.DocumentExample;
 import org.openrewrite.test.RecipeSpec;
 import org.openrewrite.test.RewriteTest;
 
+import static org.openrewrite.java.Assertions.java;
 import static org.openrewrite.properties.Assertions.properties;
 import static org.openrewrite.yaml.Assertions.yaml;
 
@@ -158,6 +159,40 @@ class RenameSpringBootPropertyKeyIfValueTests implements RewriteTest {
                         arconia.feature.advanced-mode=advanced
                         """,
                         s -> s.path("src/main/resources/application-custom.properties"))
+        );
+    }
+
+    @Test
+    void javaTestProperties() {
+        rewriteRun(
+                spec -> spec.parser(SpringJavaParser.create()),
+                //language=java
+                java(
+                        """
+                        import org.springframework.test.context.TestPropertySource;
+
+                        @TestPropertySource(properties = "arconia.feature.mode=advanced")
+                        class AdvancedTests {
+                        }
+                        """,
+                        """
+                        import org.springframework.test.context.TestPropertySource;
+
+                        @TestPropertySource(properties = "arconia.feature.advanced-mode=advanced")
+                        class AdvancedTests {
+                        }
+                        """
+                ),
+                //language=java
+                java(
+                        """
+                        import org.springframework.test.context.TestPropertySource;
+
+                        @TestPropertySource(properties = "arconia.feature.mode=basic")
+                        class BasicTests {
+                        }
+                        """
+                )
         );
     }
 

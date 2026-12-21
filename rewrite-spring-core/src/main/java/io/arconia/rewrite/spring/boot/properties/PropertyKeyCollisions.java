@@ -144,6 +144,10 @@ final class PropertyKeyCollisions {
     }
 
     private String comment(String oldValue) {
+        return comment(oldPropertyKey, oldValue);
+    }
+
+    static String comment(String oldPropertyKey, String oldValue) {
         return "Review this value: '%s' was set to '%s' before the two properties were merged."
                 .formatted(oldPropertyKey, oldValue);
     }

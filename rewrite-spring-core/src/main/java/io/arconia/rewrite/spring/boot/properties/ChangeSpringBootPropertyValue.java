@@ -2,28 +2,33 @@ package io.arconia.rewrite.spring.boot.properties;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 
 import org.jspecify.annotations.Nullable;
 import org.openrewrite.ExecutionContext;
 import org.openrewrite.Option;
-import org.openrewrite.Preconditions;
 import org.openrewrite.Recipe;
 import org.openrewrite.Tree;
 import org.openrewrite.TreeVisitor;
+import org.openrewrite.java.tree.J;
 import org.openrewrite.properties.tree.Properties;
 import org.openrewrite.yaml.tree.Yaml;
 
+import io.arconia.rewrite.spring.boot.properties.trait.InlinedTestProperties;
+
 /**
- * Changes a property value in Spring Boot configuration files, including YAML and properties files.
+ * Changes a property value in Spring Boot configuration files, including YAML and properties files, and in the
+ * properties set inline by test annotations such as {@code @SpringBootTest}.
  * <p>
  * This recipe is a convenient wrapper around the existing {@link org.openrewrite.yaml.ChangePropertyValue} and
  * {@link org.openrewrite.properties.ChangePropertyValue} recipes, allowing you to change the value of a property
  * in Spring Boot configuration files at once, without needing to specify the file format.
  * <p>
  * It relies on the {@link FindSpringBootConfigFiles} recipe to find the relevant configuration files based on
- * the provided path matchers.
+ * the provided path matchers. When path matchers are provided, Java code is left as it is.
  */
 public class ChangeSpringBootPropertyValue extends Recipe {
 
@@ -87,14 +92,34 @@ public class ChangeSpringBootPropertyValue extends Recipe {
 
     @Override
     public String getDescription() {
-        return "Change the value of a property in Spring Boot configuration files.";
+        return "Change the value of a property in Spring Boot configuration files and in the properties set inline by test annotations.";
     }
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {
-        return Preconditions.check(
-                new FindSpringBootConfigFiles(pathExpressions).getVisitor(),
-                new ChangeSpringBootPropertyValueVisitor(propertyKey, oldPropertyValue, newPropertyValue, useRegex, relaxedBinding));
+        PropertyKeyMatcher keyMatcher = new PropertyKeyMatcher(propertyKey, !Boolean.FALSE.equals(relaxedBinding), false);
+        return JavaPropertyReferences.visitor(pathExpressions,
+                new ChangeSpringBootPropertyValueVisitor(propertyKey, oldPropertyValue, newPropertyValue, useRegex, relaxedBinding),
+                keyMatcher, () -> new JavaPropertyReferences.Visitor() {
+                    @Override
+                    protected J.Annotation visitTestProperties(InlinedTestProperties properties, ExecutionContext ctx) {
+                        return properties.map(property -> keyMatcher.matchesKey(property.key())
+                                ? new InlinedTestProperties.Property(property.key(), newValue(property.value()))
+                                : property);
+                    }
+                });
+    }
+
+    // The new value, with the matching portions replaced when using regular expressions, like in the configuration files.
+    private String newValue(String value) {
+        if (oldPropertyValue == null) {
+            return newPropertyValue;
+        }
+        if (Boolean.TRUE.equals(useRegex)) {
+            Matcher matcher = Pattern.compile(oldPropertyValue).matcher(value);
+            return matcher.find() ? matcher.replaceAll(newPropertyValue) : value;
+        }
+        return oldPropertyValue.equals(value) ? newPropertyValue : value;
     }
 
     private static class ChangeSpringBootPropertyValueVisitor extends TreeVisitor<Tree, ExecutionContext> {
